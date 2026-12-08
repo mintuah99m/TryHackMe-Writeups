@@ -81,13 +81,43 @@ Locate Chrome's User Data directory (`Users/vera/AppData/Local/Google/Chrome/Use
 ```bash
 find . -type f -iname "Login Data" 2>/dev/null
 ```
-
 1. Extract the `encrypted_key` from the `Local State` JSON file.
 2. Decrypt the `encrypted_key` using the DPAPI Master Key to obtain the AES-256-GCM key.
 3. Decrypt the `password_value` blobs stored inside the `Default/Login Data` SQLite database:
 
 ```bash
 python3 chrome_decrypt.py
+```
+```bash
+import base64, json, sqlite3
+from impacket.dpapi import DPAPI_BLOB
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+master_key = bytes.fromhex("5e5715ec9b6df5a86e97902692a66d28e691f05d5bc1e04d0159cfe960e94c978c07e5004a0179d3a96df2468885a28175b0b02cc064445f116a752d2b3e9d40")
+
+local_state_path = "./management-wants-a-word-forensics-hh-day-14/KAPE/C/Users/vera/AppData/Local/Google/Chrome For Testing/User Data/Local State"
+login_data_path = "./management-wants-a-word-forensics-hh-day-14/KAPE/C/Users/vera/AppData/Local/Google/Chrome For Testing/User Data/Default/Login Data"
+
+with open(local_state_path, "r", encoding="utf-8") as f:
+    encrypted_key_b64 = json.load(f)["os_crypt"]["encrypted_key"]
+
+dpapi_blob = DPAPI_BLOB(base64.b64decode(encrypted_key_b64)[5:])
+aes_key = dpapi_blob.decrypt(master_key)
+print(f"[+] Chrome AES Key (64-char): {aes_key.hex()}\n")
+
+conn = sqlite3.connect(login_data_path)
+cursor = conn.cursor()
+cursor.execute("SELECT origin_url, username_value, password_value FROM logins")
+
+aesgcm = AESGCM(aes_key)
+for url, user, enc_pass in cursor.fetchall():
+    if enc_pass.startswith(b"v10") or enc_pass.startswith(b"v11"):
+        iv = enc_pass[3:15]
+        ciphertext_and_tag = enc_pass[15:]
+        decrypted_pass = aesgcm.decrypt(iv, ciphertext_and_tag, None).decode("utf-8")
+        print(f"[+] URL: {url}\n    User: {user}\n    Password: {decrypted_pass}\n")
+
+conn.close()
 ```
 
 - **Recovered Password from Chrome:** `<INSERT_CHROME_PASSWORD_HERE>`
