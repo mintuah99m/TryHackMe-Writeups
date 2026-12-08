@@ -4,7 +4,7 @@
 - **Platform:** TryHackMe
 - **Room Name:** Management Wants a Word
 - **Category:** Digital Forensics / Cryptography
- **Author:** MD.SYFUL HAQUE
+` **Author:** MD.SYFUL HAQUE
 - **Tools Used:** `impacket-secretsdump`, `hashcat` / `john`, `dpapick3` / `mimikatz`, `sqlite3`, `VeraCrypt`
 
 ---
