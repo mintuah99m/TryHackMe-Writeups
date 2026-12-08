@@ -28,7 +28,7 @@ Initial reconnaissance reveals a Python Flask/Werkzeug web application running o
 
 ---
 
-## 🔍 Phase 1: Reconnaissance
+## 🔍 Phase 1:  Reconnaissance & Enumeration
 
 ### Port Scanning
 We begin with an `nmap` service and version scan against the target IP (`<TARGET_IP>`) to identify exposed services:
