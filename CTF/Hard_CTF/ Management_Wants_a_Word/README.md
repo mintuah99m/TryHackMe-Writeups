@@ -26,9 +26,6 @@ The goal of this investigation is to reconstruct Vera's activities and uncover e
 > **Key Takeaway:** Offline access to Windows registry hives compromises the entire DPAPI dependency chain, allowing deterministic decryption of browser-stored secrets and secondary encrypted containers.
 
 
-## 🎯 Scenario Overview
-We are provided with a KAPE triage acquisition from user `vera`'s workstation. The objective is to recover her local credentials, decrypt her DPAPI-protected Chrome database, unlock an encrypted VeraCrypt container, and retrieve the hidden flag.
-
 ---
 
 ## 🔍 Walkthrough
