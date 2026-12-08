@@ -5,10 +5,10 @@
 ![Event](https://shields.io)
 ![Platform](https://shields.io)
 
-> **Room URL:** [TryHackMe | The Bandit Surfer](https://tryhackme.com/room/surfingyetiiscomingtotown)  
-> **Target OS:** Linux (Ubuntu)  
-> **Attack Vectors:** SQL Injection (SQLi), Server-Side Request Forgery (SSRF), Local File Disclosure (LFD), Werkzeug Console PIN Bypass, Linux PATH Hijacking
-
+- **Room URL:** [TryHackMe | The Bandit Surfer](https://tryhackme.com/room/surfingyetiiscomingtotown)  
+- **Target OS:** Linux (Ubuntu)  
+- **Attack Vectors:** SQL Injection (SQLi), Server-Side Request Forgery (SSRF), Local File Disclosure (LFD), Werkzeug Console PIN Bypass, Linux PATH Hijacking
+- **Author:** MD:SYFUL HAQUE
 ---
 
 ## 📋 Executive Summary
