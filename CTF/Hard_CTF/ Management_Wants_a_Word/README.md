@@ -9,6 +9,29 @@
 
 ---
 
+## 📋 Executive Summary
+
+| Attribute | Details |
+| :--- | :--- |
+| **Room** | [Management Wants a Word](https://tryhackme.com) (Hacker Holidays 2026 – Day 14) |
+| **Difficulty** | Hard |
+| **Domain** | Digital Forensics & Incident Response (DFIR), Windows Forensics, Cryptography |
+| **Key Techniques** | Offline Registry Analysis, DPAPI Master Key Decryption, Chrome Credential Recovery, VeraCrypt Forensics |
+
+### Overview
+Following an early checkout at *The Byte Lotus Hotel*, housekeeping recovered an abandoned laptop from Room 214 registered to a guest named **Vera**. Before wiping the device, IT captured a full Windows forensic triage image. 
+
+The goal of this investigation is to reconstruct Vera's activities and uncover exfiltrated data by exploiting Windows' cryptographic trust chain rather than relying on brute force:
+
+1. **Registry Extraction:** Dumped local account secrets from offline `SAM`, `SYSTEM`, and `SECURITY` registry hives.
+2. **DPAPI Unlocking:** Used the recovered user password to decrypt the Windows Data Protection API (DPAPI) Master Key.
+3. **Browser Forensics:** Decrypted Chrome's AES master key (`Local State`) via DPAPI to extract saved passwords from the `Login Data` database.
+4. **Container Decryption:** Mounted a disguised VeraCrypt volume (`backup`) using the recovered browser credentials.
+5. **Data Recovery:** Audited the mounted volume's files and unallocated space to recover exfiltrated records and the final flag.
+
+> **Key Takeaway:** Offline access to Windows registry hives compromises the entire DPAPI dependency chain, allowing deterministic decryption of browser-stored secrets and secondary encrypted containers.
+
+
 ## 🎯 Scenario Overview
 We are provided with a KAPE triage acquisition from user `vera`'s workstation. The objective is to recover her local credentials, decrypt her DPAPI-protected Chrome database, unlock an encrypted VeraCrypt container, and retrieve the hidden flag.
 
