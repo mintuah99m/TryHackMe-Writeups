@@ -1,7 +1,7 @@
 
 # 🎯 TryHackMe: The Bandit Surfer — Penetration Testing Writeup
 
-📋## Room Information ##
+## 📋Room Information
 
 - **Platform:** TryHackMe
 - **Room Name:** The Bandit Surfer
