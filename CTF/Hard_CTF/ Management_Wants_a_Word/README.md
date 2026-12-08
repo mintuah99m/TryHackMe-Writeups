@@ -101,8 +101,15 @@ sudo cryptsetup open --type tcrypt --veracrypt Users/vera/Documents/backup vaaau
 
 ```bash
 sudo mkdir -p /mnt/v
+```
+```bash
 sudo mount -o ro /dev/mapper/vaaault /mnt/v
-cd /mnt/v/secret_financial_documents && ls -la
+```
+```bash
+cd /mnt/v/secret_financial_documents
+```
+```bash
+ls -la
 ```
 
 3. Open the exfiltrated invoice PDF to retrieve the flag:
