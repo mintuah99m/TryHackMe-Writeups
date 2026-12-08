@@ -17,6 +17,15 @@ We are provided with a KAPE triage acquisition from user `vera`'s workstation. T
 
 ### 1. Extracting Local Password Hashes (SAM & SYSTEM)
 Navigate to the registry hives inside the KAPE triage folder (`Windows/System32/config/`) and dump the local NTLM hashes using `impacket-secretsdump`:
+```bash
+find . -type f -iname "Login Data" 2>/dev/null
+```
+```bash
+impacket-secretsdump -sam Windows/System32/config/SAM \
+-security Windows/System32/config/SECURITY \
+-system Windows/System32/config/SYSTEM \
+LOCAL
+```
 
 ```bash
 impacket-secretsdump -sam SAM -system SYSTEM LOCAL
@@ -47,6 +56,14 @@ dpapick3-masterkey -s <VERA_SID> -p '<CRACKED_PASSWORD>' <MASTERKEY_FILE>
 ```
 *(Alternatively, you can use `impacket-dpapi` with `-sid` and `-password` flags).*
 
+```bash
+impacket-dpapi masterkey \
+-file "Users/vera/AppData/Roaming/Microsoft/Protect/S-1-5-21-2529683458-431225740-1723070931-1000/c90719ef-5b98-474e-b934-136d606a702a" \
+-sid "S-1-5-21-2529683458-431225740-1723070931-1000" \
+-password "minivera"
+```
+
+
 * **Decrypted Master Key:** `<INSERT_MASTER_KEY_HEX>`
 
 ---
@@ -71,15 +88,47 @@ Inside `Users/vera/Documents/`, there is a 100 MB file named `backup` with no fi
 
 1. Open **VeraCrypt** (or use `veracrypt` CLI on Linux).
 2. Select the `backup` file and mount it to a slot using the password recovered from Chrome:
-   ```bash
-   veracrypt --text --mount /path/to/backup /mnt/veracrypt
-   ```
-3. Browse the mounted volume and open the document/spreadsheet inside.
+
+```bash
+sudo cryptsetup open --type tcrypt Users/vera/Documents/backup vaaault
+```
+or
+```bash
+sudo cryptsetup open --type tcrypt --veracrypt Users/vera/Documents/backup vaaault
+```
+
+Mount
+
+ ```bash
+sudo mkdir -p /mnt/veracrypt
+```
+```bash
+veracrypt --text --mount /path/to/backup /mnt/veracrypt
+```
+```bash
+sudo mount -o ro /dev/mapper/vaaault /mnt/v
+```
+
+
+4. Browse the mounted volume and open the document/spreadsheet inside.
+
+```bash
+ls -l /dev/mapper/
+```
+```bash
+cd /mnt/v
+ls
+cd secret_financial_documents
+ls
+```
+```bash
+xdg-open important_invoice_byte_lotus.pdf
+```
 
 ---
 
 ## 🚩 Flag
 ```text
-THM{1t_w4s_V3r4_A11_Al0ng?!}
+THM{1t_w4s_--------------------}
 ```
 
