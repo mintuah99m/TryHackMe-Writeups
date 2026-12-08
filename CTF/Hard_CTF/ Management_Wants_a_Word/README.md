@@ -3,20 +3,14 @@
 ## 📋 Room Information
 - **Platform:** TryHackMe
 - **Room Name:** Management Wants a Word
-- **Category:** Digital Forensics / Cryptography
+- **Difficulty:** Hard 
+- **Category / Domain:** Digital Forensics / Cryptography
 - **Author:** MD.SYFUL HAQUE
 - **Tools Used:** `impacket-secretsdump`, `hashcat` / `john`, `dpapick3` / `mimikatz`, `sqlite3`, `VeraCrypt`
 
 ---
 
 ## 📋 Executive Summary
-
-| Attribute | Details |
-| :--- | :--- |
-| **Room** | [Management Wants a Word](https://tryhackme.com) (Hacker Holidays 2026 – Day 14) |
-| **Difficulty** | Hard |
-| **Domain** | Digital Forensics & Incident Response (DFIR), Windows Forensics, Cryptography |
-| **Key Techniques** | Offline Registry Analysis, DPAPI Master Key Decryption, Chrome Credential Recovery, VeraCrypt Forensics |
 
 ### Overview
 Following an early checkout at *The Byte Lotus Hotel*, housekeeping recovered an abandoned laptop from Room 214 registered to a guest named **Vera**. Before wiping the device, IT captured a full Windows forensic triage image. 
