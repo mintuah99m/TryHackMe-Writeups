@@ -6,7 +6,7 @@
 - **Platform:** TryHackMe
 - **Room Name:** The Bandit Surfer
 - **Room URL:** [TryHackMe | The Bandit Surfer](https://tryhackme.com/room/surfingyetiiscomingtotown)  
-- **Category:**Hard  
+- **Category:** Hard  
 - **Target OS:** Linux (Ubuntu)  
 - **Attack Vectors:** SQL Injection (SQLi), Server-Side Request Forgery (SSRF), Local File Disclosure (LFD), Werkzeug Console PIN Bypass, Linux PATH Hijacking
 - **Author:** MD:SYFUL HAQUE
