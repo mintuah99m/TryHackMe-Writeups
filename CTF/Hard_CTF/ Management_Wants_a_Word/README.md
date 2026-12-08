@@ -86,7 +86,7 @@ find . -type f -iname "Login Data" 2>/dev/null
 3. Decrypt the `password_value` blobs stored inside the `Default/Login Data` SQLite database:
 
 ```bash
-python3 chrome_decrypt.py
+python3 chrome_decrypt6.py
 ```
 ```bash
 import base64, json, sqlite3
@@ -120,7 +120,7 @@ for url, user, enc_pass in cursor.fetchall():
 conn.close()
 ```
 
-- **Recovered Password from Chrome:** `<INSERT_CHROME_PASSWORD_HERE>`
+- **Recovered Password from Chrome:** `Wh4t1sV3raD0inG0nTh1sH0st`
 
 ---
 
