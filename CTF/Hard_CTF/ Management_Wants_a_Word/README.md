@@ -51,7 +51,7 @@ Use `hashcat` with `rockyou.txt` to crack the extracted NTLM hash:
 hashcat -m 1000 hash.txt /usr/share/wordlists/rockyou.txt
 ```
 
-- **Recovered Windows Password:** `<INSERT_CRACKED_PASSWORD_HERE>`
+- **Recovered Windows Password:** `minivera`
 
 ---
 
