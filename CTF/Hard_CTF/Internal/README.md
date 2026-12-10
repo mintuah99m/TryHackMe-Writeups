@@ -46,14 +46,18 @@ nmap -sS -sV -sC -vv -T5 10.48.151.143 -oN scan.txt -A
 ```
 >**Output**
 
->22/tcp open  ssh     syn-ack ttl 62 OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0)
+> 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0)
 
->80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.29 ((Ubuntu))
+> 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.29 ((Ubuntu))
+
 
 
 ### Web Directory Enumeration
 Navigating to `http://internal.thm` displayed the default Apache2 Ubuntu page. Directory fuzzing with `gobuster` revealed hidden paths:
 
+```bash
+http://internal.thm/
+```
 ```bash
 gobuster dir -u http://internal.thm -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt
 ```
