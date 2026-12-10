@@ -127,7 +127,7 @@ python3 -c 'import pty; pty.spawn("/bin/bash")'
 
 During manual filesystem enumeration, a leftover text file was found inside `/opt`:
 
-* **Discovered Credentials:** `aubreanna : <REDACTED_PASSWORD>`
+* **Discovered Credentials:** `aubreanna : bubb13guM!@#123`
 
 ```bash
 cd /opt
@@ -145,21 +145,11 @@ cd aubreanna
 ls -la
 cat user.txt
 ```
-FLAG:THM{int3*************}
+* **User Flag:** `THM{int3rna1********}`
 
 
 Using these credentials, an SSH session was established as `aubreanna`, granting access to the first flag:
 
-```bash
-ssh aubreanna@internal.thm
-cat ~/user.txt
-```
-
-* **User Flag:** `THM{<REDACTED>}`
-
-![User Flag](PoC/03-user-flag.png)
-
----
 
 ## 🚇 4. Internal Enumeration & Pivoting
 
