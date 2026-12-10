@@ -159,6 +159,9 @@ cat user.txt
 Using these credentials, an SSH session was established as `aubreanna`, granting access to the first flag:
 
 
+
+
+
 ## 🚇 4. Internal Enumeration & Pivoting
 
 Checking network interfaces and active connections revealed an internal Docker subnet (`172.17.0.0/16`) with an internal service listening on `172.17.0.2:8080`:
