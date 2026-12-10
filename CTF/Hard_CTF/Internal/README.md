@@ -59,7 +59,7 @@ Navigating to `http://internal.thm` displayed the default Apache2 Ubuntu page. D
 http://10.49.171.185/
 ```
 ```bash
-gobuster dir -u http://internal.thm -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt
+gobuster dir -u http://10.49.171.185 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt
 ```
 
 * **`/blog`** — WordPress CMS installation
