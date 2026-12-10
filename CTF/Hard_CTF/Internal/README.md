@@ -5,10 +5,9 @@
 - **Platform:** TryHackMe
 - **Room Name:** Internal
 - **Difficulty:** Hard
-- **Category / Domain:** Digital Forensics / Cryptography
+- **Category / Domain:** Penetration Testing / Web Exploitation / Privilege Escalation
 - **Author:** MD.SYFUL HAQUE
-- **Tools Used:** 
-
+- **Tools Used:** • Nmap, Gobuster, WPScan, Hydra, SSH (Port Forwarding), Netcat, LinPEAS
 ---
 
 
