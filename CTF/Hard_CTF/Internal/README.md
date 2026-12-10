@@ -136,7 +136,7 @@ cat wp-save.txt
 ```
 ```bash
 su aubreanna
-Passwords:
+Password:
 ```
 ```bash
 cd /home
@@ -145,8 +145,16 @@ cd aubreanna
 ls -la
 cat user.txt
 ```
-* **User Flag:** `THM{int3rna1********}`
+Use SSH
+```bash
+ssh aubreanna@10.49.171.185
+Password:
+cd /home
+ls -la
+cat user.txt
+```
 
+* **User Flag:** `THM{int3rna1********}`
 
 Using these credentials, an SSH session was established as `aubreanna`, granting access to the first flag:
 
