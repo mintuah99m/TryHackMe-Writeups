@@ -131,7 +131,8 @@ During manual filesystem enumeration, a leftover text file was found inside `/op
 
 ```bash
 cd /opt
-cat /opt/wp-save.txt
+ls -la
+cat wp-save.txt
 ```
 ```bash
 su aubreanna
