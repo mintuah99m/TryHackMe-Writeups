@@ -56,7 +56,7 @@ nmap -sS -sV -sC -vv -T5 10.48.151.143 -oN scan.txt -A
 Navigating to `http://internal.thm` displayed the default Apache2 Ubuntu page. Directory fuzzing with `gobuster` revealed hidden paths:
 
 ```bash
-http://internal.thm/
+http://10.49.171.185/
 ```
 ```bash
 gobuster dir -u http://internal.thm -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt
@@ -65,7 +65,6 @@ gobuster dir -u http://internal.thm -w /usr/share/wordlists/dirbuster/directory-
 * **`/blog`** — WordPress CMS installation
 * **`/phpmyadmin`** — phpMyAdmin login portal
 
-![Directory Enumeration](PoC/01-gobuster-enum.png)
 
 ---
 
