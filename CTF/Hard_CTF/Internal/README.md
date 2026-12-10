@@ -7,7 +7,7 @@
 - **Difficulty:** Hard
 - **Category / Domain:** Penetration Testing / Web Exploitation / Privilege Escalation
 - **Author:** MD.SYFUL HAQUE
-- **Tools Used:** • Nmap, Gobuster, WPScan, Hydra, SSH (Port Forwarding), Netcat, LinPEAS
+- **Tools Used:** Nmap, Gobuster, WPScan, Hydra, SSH (Port Forwarding), Netcat, LinPEAS
 ---
 
 
