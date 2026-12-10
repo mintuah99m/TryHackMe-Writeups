@@ -127,11 +127,25 @@ python3 -c 'import pty; pty.spawn("/bin/bash")'
 
 During manual filesystem enumeration, a leftover text file was found inside `/opt`:
 
+* **Discovered Credentials:** `aubreanna : <REDACTED_PASSWORD>`
+
 ```bash
+cd /opt
 cat /opt/wp-save.txt
 ```
+```bash
+su aubreanna
+Passwords:
+```
+```bash
+cd /home
+ls -la
+cd aubreanna
+ls -la
+cat user.txt
+```
+FLAG:THM{int3*************}
 
-* **Discovered Credentials:** `aubreanna : <REDACTED_PASSWORD>`
 
 Using these credentials, an SSH session was established as `aubreanna`, granting access to the first flag:
 
