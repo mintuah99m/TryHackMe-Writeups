@@ -88,6 +88,15 @@ wpscan --url http://internal.thm/blog -U admin -P /usr/share/wordlists/rockyou.t
 * **Discovered Credentials:** `admin : my2boys`
 
 ### Reverse Shell via Theme Editor
+
+```bash
+http://10.49.171.185/blog/wp-login.php
+```
+or
+```bash
+http://10.49.171.185/blog/wp-admin
+```
+Then
 1. Authenticated to `http://internal.thm`.
 2. Navigated to **Appearance > Theme Editor** and selected the active theme's `404.php` template.
 3. Replaced the template contents with a PHP reverse shell pointing to the attacker IP on port `4444`.
