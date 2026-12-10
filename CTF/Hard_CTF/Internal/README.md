@@ -42,7 +42,7 @@ This report documents a black-box penetration test conducted against the **Inter
 An initial Nmap scan was performed to identify open ports and running services:
 
 ```bash
-nmap -sC -sV -oN nmap_initial.txt internal.thm
+nmap -sS -sV -sC -vv -T5 10.48.151.143 -oN scan.txt -A
 ```
 
 | Port | State | Service | Version |
