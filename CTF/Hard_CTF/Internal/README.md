@@ -1,11 +1,16 @@
 # 🛡️ TryHackMe: Internal — Penetration Testing Write-Up
 
-![Platform](https://shields.io)
-![Difficulty](https://shields.io)
-![Category](https://shields.io)
-![Status](https://shields.io)
+
+## 📋 Room Information
+- **Platform:** TryHackMe
+- **Room Name:** Management Wants a Word
+- **Difficulty:** Hard
+- **Category / Domain:** Digital Forensics / Cryptography
+- **Author:** MD.SYFUL HAQUE
+- **Tools Used:** 
 
 ---
+
 
 ## 📋 Executive Summary
 
