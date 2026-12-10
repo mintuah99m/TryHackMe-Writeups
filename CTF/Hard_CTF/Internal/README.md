@@ -102,7 +102,7 @@ After Admin page Login
 1. Authenticated to `http://internal.thm`.
 2. Navigated to **Appearance > Theme Editor** and selected the active theme's `404.php` template.
 3. Replaced the template contents with a PHP reverse shell pointing to the attacker IP on port `4444`.
-4. Started a Netcat listener (`nc -lvnp 4444`) and triggered the payload by visiting `http://internal.thm`.
+4. Started a Netcat listener (`nc -lvnp 1234`) and triggered the payload by visiting `http://internal.thm`.
 
 Start Netcate
 
