@@ -178,7 +178,7 @@ ssh -L 8080:172.17.0.2:8080 aubreanna@internal.thm
 ```
 
 Navigating to `http://127.0.0.1:8080` in a local browser revealed a **Jenkins** login dashboard.
----
+
 
 ## 🚀 5. Privilege Escalation (Container ➔ Host `root`)
 
