@@ -3,7 +3,7 @@
 
 ## 📋 Room Information
 - **Platform:** TryHackMe
-- **Room Name:** Management Wants a Word
+- **Room Name:** Internal
 - **Difficulty:** Hard
 - **Category / Domain:** Digital Forensics / Cryptography
 - **Author:** MD.SYFUL HAQUE
