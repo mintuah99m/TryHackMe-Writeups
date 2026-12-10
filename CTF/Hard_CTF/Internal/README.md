@@ -31,7 +31,7 @@ This report documents a black-box penetration test conducted against the **Inter
 * **Primary Objectives:** Capture `user.txt` and `root.txt`
 * **Host Configuration:**
   ```bash
-  echo "<TARGET_IP> internal.thm" | sudo tee -a /etc/hosts
+  echo "10.48.151.143 internal.thm" | sudo tee -a /etc/hosts
   ```
 
 ---
