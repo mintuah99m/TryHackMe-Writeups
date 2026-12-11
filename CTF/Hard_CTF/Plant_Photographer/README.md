@@ -11,8 +11,10 @@
 - **Tools Used:** `Nmap`, `cURL` / `Burp Suite`, `FFUF` / `Gobuster`, `Python` (Werkzeug Console PIN Generator)
 
 
-### 📖 Scenario
-একজন বোটানিস্ট ও ফটোগ্রাফার তার দুর্লভ গাছের ছবির পোর্টফোলিও দেখানোর জন্য স্ক্র্যাচ থেকে একটি ওয়েবসাইট তৈরি করেছেন। আমাদের কাজ হলো অ্যাপ্লিকেশনটির সিকিউরিটি অডিট করা, ব্যাকএন্ডের দুর্বলতাগুলো খুঁজে বের করা এবং সিস্টেমের ভেতরে লুকানো ফ্ল্যাগগুলো সংগ্রহ করা।
+## 📋 Executive Summary
+
+A botanist and photographer has built a website from scratch to showcase a portfolio of images featuring rare plants. Our task is to conduct a security audit of the application, identify backend vulnerabilities, and retrieve the flags hidden within the system.
+
 
 ---
 
