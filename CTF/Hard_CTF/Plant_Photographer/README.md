@@ -1,14 +1,20 @@
 
-# 🌿 TryHackMe: Plant Photographer — Walkthrough & Writeup
+# 🌿 TryHackMe: Plant Photographer – Walkthrough & Writeup
 
-![Platform](https://shields.io)
-![Difficulty](https://shields.io)
-![Category](https://shields.io)
-![Focus](https://shields.io)
+## 📋 Room Information
+
+- **Platform:** TryHackMe
+- **Room Name:** Plant Photographer
+- **Difficulty:** Hard
+- **Category / Domain:** Web Exploitation / SSRF / Remote Code Execution (RCE)
+- **Author:** MD.SYFUL HAQUE
+- **Tools Used:** `Nmap`, `cURL` / `Burp Suite`, `FFUF` / `Gobuster`, `Python` (Werkzeug Console PIN Generator)
 
 ## 📌 Room Overview
 
-* **Room Name:** Plant Photographer
+## 📌 Room Overview
+
+* **Room Name:** 
 * **Room URL:** [TryHackMe - Plant Photographer](https://tryhackme.com/room/plantphotographer)
 * **Target Tech Stack:** Python 3.10.7, Flask, Werkzeug 0.16.0
 * **Key Vulnerabilities:** Verbose Error Disclosure, Server-Side Request Forgery (SSRF), Arbitrary Local File Read (`file://` wrapper bypass), Werkzeug Debug PIN Bypass (RCE)
