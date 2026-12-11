@@ -20,20 +20,21 @@ A botanist and photographer has built a website from scratch to showcase a portf
 
 ## 🛠️ Methodology & Attack Chain
 
-1. **Reconnaissance & Enumeration:** পোর্ট স্ক্যানিং এবং ডিরেক্টরি ব্রুটফোর্সিংয়ের মাধ্যমে লুকানো এন্ডপয়েন্ট খুঁজে বের করা।
-2. **Error-Based Information Disclosure:** `/download` এন্ডপয়েন্টে ভুল প্যারামিটার পাঠিয়ে ডিবাগ এরর থেকে API Key ও ফাইল পাথ বের করা।
-3. **SSRF & Arbitrary File Read:** `file://` প্রোটোকল এবং URL-encoded fragment (`%23`) ব্যবহার করে লোকাল ফাইল রিড করা।
-4. **Werkzeug Debug PIN Generation & RCE:** সিস্টেম ইনফরমেশন (MAC address, Machine ID, Path) সংগ্রহ করে Werkzeug PIN জেনারেট করা এবং Remote Code Execution (RCE) অর্জন করা।
+1. **Reconnaissance & Enumeration:** Discovering hidden endpoints through port scanning and directory brute-forcing.
+2. **Error-Based Information Disclosure:** Extracting API keys and file paths from debug errors by sending incorrect parameters to the `/download` endpoint.
+3. **SSRF & Arbitrary File Read:** Reading local files by utilizing the `file://` protocol and a URL-encoded fragment (`%23`).
+4. **Werkzeug Debug PIN Generation & RCE:** Generating a Werkzeug PIN by collecting system information (MAC address, Machine ID, path) to achieve Remote Code Execution (RCE).
 
 ---
 
 ## 🔍 1. Reconnaissance & Enumeration
 
 ### Port Scanning
-প্রথমে `nmap` ব্যবহার করে টার্গেট মেশিনের ওপেন পোর্ট এবং সার্ভিসগুলো চিহ্নিত করা হয়:
+
+First, `nmap` is used to identify the open ports and services on the target machine:
 
 ```bash
-nmap -sC -sV -p- <TARGET_IP>
+nmap -sS -sV -sC -vv -T5 10.16.64.80 -oN Scane.txt -A
 ```
 
 **Findings:**
