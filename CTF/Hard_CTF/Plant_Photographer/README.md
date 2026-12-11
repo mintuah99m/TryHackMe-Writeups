@@ -10,14 +10,6 @@
 - **Author:** MD.SYFUL HAQUE
 - **Tools Used:** `Nmap`, `cURL` / `Burp Suite`, `FFUF` / `Gobuster`, `Python` (Werkzeug Console PIN Generator)
 
-## 📌 Room Overview
-
-## 📌 Room Overview
-
-* **Room Name:** 
-* **Room URL:** [TryHackMe - Plant Photographer](https://tryhackme.com/room/plantphotographer)
-* **Target Tech Stack:** Python 3.10.7, Flask, Werkzeug 0.16.0
-* **Key Vulnerabilities:** Verbose Error Disclosure, Server-Side Request Forgery (SSRF), Arbitrary Local File Read (`file://` wrapper bypass), Werkzeug Debug PIN Bypass (RCE)
 
 ### 📖 Scenario
 একজন বোটানিস্ট ও ফটোগ্রাফার তার দুর্লভ গাছের ছবির পোর্টফোলিও দেখানোর জন্য স্ক্র্যাচ থেকে একটি ওয়েবসাইট তৈরি করেছেন। আমাদের কাজ হলো অ্যাপ্লিকেশনটির সিকিউরিটি অডিট করা, ব্যাকএন্ডের দুর্বলতাগুলো খুঁজে বের করা এবং সিস্টেমের ভেতরে লুকানো ফ্ল্যাগগুলো সংগ্রহ করা।
