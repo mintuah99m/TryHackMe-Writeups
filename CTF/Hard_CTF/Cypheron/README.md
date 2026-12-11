@@ -7,10 +7,9 @@
 
 ---
 
-## ১. এক্সিকিউটিভ সামারি (Executive Summary)
-**Cypheron** একটি অ্যাডভান্সড ল্যাব যেখানে একটি AI-চালিত ইনফ্রাস্ট্রাকচারের সাপ্লাই চেইন এবং ওয়ার্কফ্লো অটোমেশন সিস্টেমের একাধিক জটিল দুর্বলতা বিশ্লেষণ করা হয়েছে। এই এসেসমেন্টে PyTorch মডেলের ভেতরে লুকানো নিউরাল ব্যাকডোর শনাক্তকরণ, অনিরাপদ Pickle ডিসিরিয়ালাইজেশনের মাধ্যমে রিমোট কোড এক্সিকিউশন (RCE), এবং **n8n (v1.120.4)**-এর **CVE-2026-21858** (LFI) দুর্বলতা কাজে লাগিয়ে JWT ফরজারি ও কন্টেইনার এস্কেপের মাধ্যমে সম্পূর্ণ সিস্টেমের `root` অ্যাক্সেস অর্জন করা হয়েছে।
+## ১. (Executive Summary)
+Cypheron is an advanced laboratory environment where multiple complex vulnerabilities within an AI-driven infrastructure—spanning its supply chain and workflow automation systems—have been analyzed. This assessment involved identifying neural backdoors hidden within PyTorch models, achieving Remote Code Execution (RCE) via insecure Pickle deserialization, and exploiting the CVE-2026-21858 (LFI) vulnerability in n8n (v1.120.4) to perform JWT forgery and container escape, ultimately gaining full root access to the entire system.
 
----
 
 ## ২. রিকন এবং নেটওয়ার্ক এনুমারেশন (Reconnaissance & Scanning)
 প্রাথমিক ধাপে টার্গেট সিস্টেমের অ্যাটাক সারফেস (Attack Surface) নির্ধারণ করতে Nmap ব্যবহার করে সার্ভিস ও ভার্সন স্ক্যান পরিচালনা করা হয়:
