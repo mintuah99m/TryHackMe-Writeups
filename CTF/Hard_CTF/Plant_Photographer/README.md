@@ -53,10 +53,10 @@ gobuster dir -u http://<TARGET_IP> -w /usr/share/wordlists/SecLists/Discovery/We
 ```
 
 **Discovered Endpoints:**
-* `/admin` — শুধুমাত্র `localhost` থেকে অ্যাক্সেসযোগ্য।
-* `/console` — Werkzeug Interactive Debugger (PIN দ্বারা সুরক্ষিত)।
-* `/download` — ফাইল ডাউনলোড ফিচার।
 
+* `/admin` — Accessible only from `localhost`.
+* `/console` — Werkzeug Interactive Debugger (protected by a PIN).
+* `/download` — File download feature.
 
 ---
 
@@ -89,17 +89,19 @@ An **API Key** for communicating with the internal storage service, as well as *
 
 ## 🌐 3. SSRF Exploitation & Flag 2
 
-`/download` এন্ডপয়েন্টটি ব্যাকএন্ড থেকে ইউজারের দেওয়া URL ফেচ করে, যা **Server-Side Request Forgery (SSRF)** দুর্বলতা তৈরি করে। এর মাধ্যমে লোকালহোস্টে সীমাবদ্ধ `/admin` পেজটি অ্যাক্সেস করা সম্ভব হয়:
+The `/download` endpoint fetches a user-supplied URL from the backend, which creates a **Server-Side Request Forgery (SSRF)** vulnerability. This makes it possible to access the `/admin` page—which is restricted to localhost—through this vulnerability.
+
+
+When you run this perameter on url a picture will be download and you will get 2nd flag on picture
 
 ```bash
-curl "http://<TARGET_IP>/download?url=http://127.0.0"
+http://10.48.177.46/download?server=localhost:8087/admin?&id=123
 ```
 
-এর রেসপন্স থেকে অ্যাডমিন প্যানেলের তথ্য এবং **Flag 2** পাওয়া যায়।
+The response contains information about the admin panel as well as **Flag 2**.
 
-> **Flag 2:** `THM{REDACTED}`
+> **Flag 2:** `THM{***************}`
 
-![SSRF Admin Access](PoC/04_ssrf_admin.png)
 
 ---
 
