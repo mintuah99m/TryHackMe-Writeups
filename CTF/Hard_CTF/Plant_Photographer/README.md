@@ -38,10 +38,12 @@ nmap -sS -sV -sC -vv -T5 10.16.64.80 -oN Scane.txt -A
 ```
 
 **Findings:**
-* `22/tcp` — OpenSSH
-* `80/tcp` — HTTP (Werkzeug/0.16.0 Python/3.10.7)
 
-![Nmap Scan Result](PoC/01_nmap_scan.png)
+> 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.2 (Ubuntu Linux; protocol 2.0)
+
+> 80/tcp open  http    syn-ack ttl 61 Werkzeug httpd 0.16.0 (Python 3.10.7)
+
+
 
 ### Directory Enumeration
 ওয়েব অ্যাপ্লিকেশনের লুকানো পাথগুলো খুঁজে বের করতে `gobuster` বা `ffuf` চালানো হয়:
