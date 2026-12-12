@@ -43,8 +43,11 @@ nmap -sS -sV -sC -vv -T5 10.49.171.136 -oN scan.txt -A
 rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt 
 ```
 ***Output***
+
 > 22/tcp   open  ssh      syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0)
+
 > 25/tcp   open  smtp     syn-ack ttl 61 Postfix smtpd
+
 > 8443/tcp open  ssl/http syn-ack ttl 61 nginx 1.29.3
 
 
