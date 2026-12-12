@@ -79,7 +79,10 @@ requirements.txt     (Status: 200) [Size: 44]
 
 ### 1.3 Https Enumeration
 
-
+When you run this URL you will get first flag and some hidden directory
+```bash
+https://10.49.135.149:8443/main.py
+```
 
 
 ### 1.3 Client-Side JavaScript Analysis (`main.js`)
