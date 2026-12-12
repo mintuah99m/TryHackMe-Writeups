@@ -83,9 +83,15 @@ When you run this URL you will get first flag and some hidden directory
 ```bash
 https://10.49.135.149:8443/main.py
 ```
+```bash
+https://10.49.135.149:8443//hopflix-874297.db
+```
+```bash
+https://10.49.135.149:8443/requirements.txt
+```
 
 
-### 1.3 Client-Side JavaScript Analysis (`main.js`)
+### 1.4 Client-Side JavaScript Analysis (`main.js`)
 Inspecting the application's JavaScript bundle (`main.js`) revealed critical backend API endpoints and authentication workflows:
 1. **Hopflix Login (`/api/check-credentials`):** Uses a `checkCredentials(email, password)` function that measures execution time via `performance.now()` and pre-populates the target email: `sbreachblocker@easterbunnies.thm`.
 2. **HopSec Bank Login (`/api/bank-login`):** Uses `bankLoginHandler()` to validate an Account ID and PIN before triggering an OTP delivery workflow.
