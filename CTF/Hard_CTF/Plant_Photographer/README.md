@@ -73,16 +73,16 @@ Start Netcat
 ```bash
 nc -lvnp 1234
 ```
-Perameter
+Parameter
 
-> You can see the perameter go to inspect(Q) of website page and click the Downloads options of website page and refresh the inspect(Q) then you will see the perameter
+> You can see the parameter go to inspect(Q) of website page and click the downloads options of website page and refresh the inspect(Q) then you will see the parameter
 
 Http Visit
 
 ```bash
 http://10.48.177.46/download?server=192.168.128.231:1234&id=75482342
 ```
-> When you run this perameter on url you will get access shell in netcat and also saw first flag
+> When you run this parameter on url you will get access shell in netcat and also saw first flag
 
 **Key Findings from Traceback:**
 
@@ -98,7 +98,7 @@ An **API Key** for communicating with the internal storage service, as well as *
 The `/download` endpoint fetches a user-supplied URL from the backend, which creates a **Server-Side Request Forgery (SSRF)** vulnerability. This makes it possible to access the `/admin` page—which is restricted to localhost—through this vulnerability.
 
 
-When you run this perameter on url a picture will be download and you will get 2nd flag on picture
+When you run this parameter on url a picture will be download and you will get 2nd flag on picture
 
 ```bash
 http://10.48.177.46/download?server=localhost:8087/admin?&id=123
