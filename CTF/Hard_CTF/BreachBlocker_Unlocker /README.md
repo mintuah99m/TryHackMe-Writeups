@@ -50,7 +50,6 @@ rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 
 > 8443/tcp open  ssl/http syn-ack ttl 61 nginx 1.29.3
 
-
 ### 1.2 Directory & File Discovery
 
 Navigating to `https://10.49.135.149:8443/` displays a simulated smartphone interface containing several applications:
@@ -60,22 +59,37 @@ Navigating to `https://10.49.135.149:8443/` displays a simulated smartphone inte
 * **Messages & Photos**
 * **Settings & Authenticator**
 
-
 Using `gobuster` and `feroxbuster` to enumerate hidden endpoints and static assets:
 
 ```bash
 gobuster dir -u https://10.49.135.149:8443 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x .txt,js,html,conf,zip,bak,py -k
 ```
+
 ```bash
 feroxbuster -u https://10.49.135.149:8443/ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x txt,js,html,conf,zip,bak,py -k
 ```
-***Output***
+
+**Output:**
+
+```text
+index.html            (Status: 200) [Size: 117357]
+main.py               (Status: 200) [Size: 6514]
+main.js               (Status: 200) [Size: 24510]
+requirements.txt      (Status: 200) [Size: 44]
 ```
-index.html           (Status: 200) [Size: 117357]
-main.py              (Status: 200) [Size: 6514]
-main.js              (Status: 200) [Size: 24510]
-requirements.txt     (Status: 200) [Size: 44]
+
+---
+
+### 1.3 Source Code & Database Disclosure
+
+Accessing the discovered `main.py` file exposes the backend Python source code, revealing the first flag along with hidden database and configuration endpoints:
+
+```text
+https://10.49.135
+https://10.49.135
+https://10.49.135
 ```
+
 
 ### 1.3 Https Enumeration
 
