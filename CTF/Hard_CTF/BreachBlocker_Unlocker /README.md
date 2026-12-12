@@ -52,7 +52,17 @@ rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 
 
 ### 1.2 Directory & File Discovery
+
+Navigating to `https://10.49.135.149:8443/` displays a simulated smartphone interface containing several applications:
+
+* **Hopflix** (Streaming application)
+* **HopSec Bank** (Banking portal)
+* **Messages & Photos**
+* **Settings & Authenticator**
+
+
 Using `feroxbuster` to enumerate hidden endpoints and static assets:
+
 ```bash
 gobuster dir -u https://10.49.135.149:8443 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x .txt,js,html,conf,zip,bak,py -k
 ```
@@ -68,11 +78,6 @@ requirements.txt     (Status: 200) [Size: 44]
 ```
 
 
-Navigating to `https://10.49.135.149:8443/` displays a simulated smartphone interface containing several applications:
-* **Hopflix** (Streaming application)
-* **HopSec Bank** (Banking portal)
-* **Messages & Photos**
-* **Settings & Authenticator**
 
 ### 1.3 Client-Side JavaScript Analysis (`main.js`)
 Inspecting the application's JavaScript bundle (`main.js`) revealed critical backend API endpoints and authentication workflows:
