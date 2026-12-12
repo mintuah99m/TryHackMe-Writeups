@@ -157,32 +157,34 @@ if __name__ == "__main__":
 
 ```
 
-* **Result:** Successfully recovered Sir BreachBlocker's Hopflix password, unlocking the streaming app and revealing **Flag 1** along with clues pointing toward the banking credentials.
+* **Result:** Successfully recovered Sir BreachBlocker's Hopflix password, unlocking the streaming app and along with clues pointing toward the banking credentials.
 
 ---
 
-## Phase 2.2 Hopflix Account Access & Flag Retrieval
+## Phase 2.2 Password Recovery via Timing Attack & Hopflix Account Access
 
-In this phase, we use the password recovered from the `hopflix-874297.db` database during Phase 1 to gain access to the Hopflix application and retrieve the first flag.
+In this phase, we recover the user's password by exploiting a timing side-channel vulnerability using `timing_attack.py`, and then use the recovered credentials to log into the Hopflix application and retrieve the second flag.
 
-### 2.3 Launching the Hopflix Application
+### 2.3 Recovering the Password (`timing_attack.py`)
+By analyzing the response times of the authentication endpoint, we execute the `timing_attack.py` script to brute-force the 12-character password character by character based on server delay differences.
+
+*(Add your `timing_attack.py` command/output snippet or code block here)*
+
+### 2.4 Launching the Hopflix Application
 From the device's home screen, click on the **Hopflix** app icon to launch the application.
 
 
-
-### 2.3 Logging in with Recovered Credentials
-On the login screen, enter the target user's email address along with the 12-character password decoded from the custom SHA-1 hash, then click **Sign In**:
+### 2.5 Logging in with Recovered Credentials
+On the login screen, enter the target user's email address along with the 12-character password recovered from the timing attack, then click **Sign In**:
 
 * **Email:** `sbreachblocker@easterbunnies.thm`
-* **Password:** `malharerocks`
+* **Password:** `<recovered_password>`
 
 
-### 2.5 Retrieving the First Flag (Flag 1)
-Upon successful authentication, the first flag is displayed under the **Continue Watching** section on the Hopflix dashboard.
+### 2.6 Retrieving the Second Flag (Flag 2)
+Upon successful authentication, the second flag is displayed under the **Continue Watching** section on the Hopflix dashboard.
 
-* **Flag:** `THM{fluffier_t***********}`
-
-
+* **Flag:** `THM{fluffier_t*************}`
 
 
 
