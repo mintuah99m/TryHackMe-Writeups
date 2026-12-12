@@ -169,7 +169,6 @@ if __name__ == "__main__":
 
 `By analyzing the response times of the authentication endpoint, we execute the `timing_attack.py` script to brute-force the 12-character password character by character based on server delay differences.`
 
-*(Add your `timing_attack.py` command/output snippet or code block here)*
 
 ### 2.4 Launching the Hopflix Application
 
