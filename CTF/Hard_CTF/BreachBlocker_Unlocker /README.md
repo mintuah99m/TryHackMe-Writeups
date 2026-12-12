@@ -53,13 +53,13 @@ rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 
 ### 1.2 Directory & File Discovery
 Using `feroxbuster` to enumerate hidden endpoints and static assets:
-
+```bash
+gobuster dir -u https://10.49.135.149:8443 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x .txt,js,html,conf,zip,bak,py -k
+```
 ```bash
 feroxbuster -u https://10.49.135.149:8443/ -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-list-lowercase-2.3-medium.txt -k
 ```
-```bash
-dirb https://10.49.135.149:8443
-```
+
 
 Navigating to `https://<TARGET_IP>:8443/` displays a simulated smartphone interface containing several applications:
 * **Hopflix** (Streaming application)
