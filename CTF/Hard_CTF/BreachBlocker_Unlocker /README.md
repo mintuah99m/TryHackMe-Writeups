@@ -59,6 +59,13 @@ gobuster dir -u https://10.49.135.149:8443 -w /usr/share/wordlists/dirbuster/dir
 ```bash
 feroxbuster -u https://10.49.135.149:8443/ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x txt,js,html,conf,zip,bak,py -k
 ```
+***Output***
+>
+index.html           (Status: 200) [Size: 117357]
+main.py              (Status: 200) [Size: 6514]
+main.js              (Status: 200) [Size: 24510]
+requirements.txt     (Status: 200) [Size: 44]
+>
 
 
 Navigating to `https://<TARGET_IP>:8443/` displays a simulated smartphone interface containing several applications:
