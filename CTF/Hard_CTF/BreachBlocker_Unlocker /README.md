@@ -1,16 +1,14 @@
 # TryHackMe: BreachBlocker Unlocker — Penetration Testing Write-Up
 
 ## 📋 Room Information
-- **Platform:** TryHackMe
-- **Room Name:** BreachBlocker_Unlocker
-- **Difficulty:** Hard
-- **Category / Domain:** Digital Forensics / Cryptography
-- **Author:** MD.SYFUL HAQUE
-- **Tools Used:** `impacket-secretsdump`, `hashcat`, `impacket-dpapi` / `dpapick3`, `cryptsetup` / `VeraCrypt`
 
----
+* **Platform:** TryHackMe
+* **Room Name:** BreachBlocker Unlocker (AoC 2025 Side Quest 4)
+* **Difficulty:** Hard
+* **Category / Domain:** Web Exploitation / Cryptography / Authentication Bypass
+* **Author:** MD. SYFUL HAQUE
+* **Tools Used:** `nmap` / `rustscan`, `feroxbuster` / `gobuster`, `curl`, `python3` (Custom Timing & Hash Cracking Scripts), `sqlite3`, `Burp Suite`
 
----
 
 ## 📋 Executive Summary
 
