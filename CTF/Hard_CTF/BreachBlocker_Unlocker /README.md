@@ -84,16 +84,6 @@ requirements.txt      (Status: 200) [Size: 44]
 
 Accessing the discovered `main.py` file exposes the backend Python source code, revealing the first flag along with hidden database and configuration endpoints:
 
-```text
-https://10.49.135
-https://10.49.135
-https://10.49.135
-```
-
-
-### 1.3 Https Enumeration
-
-When you run this URL you will get first flag and some hidden directory
 ```bash
 https://10.49.135.149:8443/main.py
 ```
