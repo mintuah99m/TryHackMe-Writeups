@@ -161,9 +161,9 @@ if __name__ == "__main__":
 
 ---
 
-## Phase 2.2 Password Recovery via Timing Attack & Hopflix Account Access
+  Password Recovery via Timing Attack & Hopflix Account Access
 
-In this phase, we recover the user's password by exploiting a timing side-channel vulnerability using `timing_attack.py`, and then use the recovered credentials to log into the Hopflix application and retrieve the second flag.
+`In this phase, we recover the user's password by exploiting a timing side-channel vulnerability using `timing_attack.py`, and then use the recovered credentials to log into the Hopflix application and retrieve the second flag.`
 
 ### 2.3 Recovering the Password (`timing_attack.py`)
 By analyzing the response times of the authentication endpoint, we execute the `timing_attack.py` script to brute-force the 12-character password character by character based on server delay differences.
@@ -178,7 +178,7 @@ From the device's home screen, click on the **Hopflix** app icon to launch the a
 On the login screen, enter the target user's email address along with the 12-character password recovered from the timing attack, then click **Sign In**:
 
 * **Email:** `sbreachblocker@easterbunnies.thm`
-* **Password:** `<recovered_password>`
+* **Password:** `malharerocks`
 
 
 ### 2.6 Retrieving the Second Flag (Flag 2)
