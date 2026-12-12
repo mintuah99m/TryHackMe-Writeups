@@ -1,8 +1,14 @@
-# 🔐 TryHackMe: BreachBlocker Unlocker — Penetration Testing Write-Up
+# TryHackMe: BreachBlocker Unlocker — Penetration Testing Write-Up
 
-![TryHackMe](https://shields.io)
-![Event](https://shields.io)
-![Category](https://shields.io)
+## 📋 Room Information
+- **Platform:** TryHackMe
+- **Room Name:** BreachBlocker_Unlocker
+- **Difficulty:** Hard
+- **Category / Domain:** Digital Forensics / Cryptography
+- **Author:** MD.SYFUL HAQUE
+- **Tools Used:** `impacket-secretsdump`, `hashcat`, `impacket-dpapi` / `dpapick3`, `cryptsetup` / `VeraCrypt`
+
+---
 
 ---
 
