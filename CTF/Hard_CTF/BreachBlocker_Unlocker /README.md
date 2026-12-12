@@ -57,7 +57,7 @@ Using `feroxbuster` to enumerate hidden endpoints and static assets:
 gobuster dir -u https://10.49.135.149:8443 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x .txt,js,html,conf,zip,bak,py -k
 ```
 ```bash
-feroxbuster -u https://10.49.135.149:8443/ -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-list-lowercase-2.3-medium.txt -k
+feroxbuster -u https://10.49.135.149:8443/ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x txt,js,html,conf,zip,bak,py -k
 ```
 
 
