@@ -161,6 +161,33 @@ if __name__ == "__main__":
 
 ---
 
+## Phase 2.2 Hopflix Account Access & Flag Retrieval
+
+In this phase, we use the password recovered from the `hopflix-874297.db` database during Phase 1 to gain access to the Hopflix application and retrieve the first flag.
+
+### 2.3 Launching the Hopflix Application
+From the device's home screen, click on the **Hopflix** app icon to launch the application.
+
+
+
+### 2.3 Logging in with Recovered Credentials
+On the login screen, enter the target user's email address along with the 12-character password decoded from the custom SHA-1 hash, then click **Sign In**:
+
+* **Email:** `sbreachblocker@easterbunnies.thm`
+* **Password:** `malharerocks`
+
+
+### 2.5 Retrieving the First Flag (Flag 1)
+Upon successful authentication, the first flag is displayed under the **Continue Watching** section on the Hopflix dashboard.
+
+* **Flag:** `THM{fluffier_t***********}`
+
+
+
+
+
+
+
 ### 2.2 Database Extraction & Custom Hash Analysis
 Further exploration of internal endpoints and exposed backups yielded access to an underlying SQLite database containing user records, banking Account IDs, and PIN hashes.
 
