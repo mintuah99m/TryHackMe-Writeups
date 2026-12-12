@@ -88,7 +88,7 @@ Accessing the discovered `main.py` file exposes the backend Python source code, 
 https://10.49.135.149:8443/main.py
 ```
 ```bash
-https://10.49.135.149:8443//hopflix-874297.db
+https://10.49.135.149:8443/hopflix-874297.db
 ```
 ```bash
 https://10.49.135.149:8443/requirements.txt
