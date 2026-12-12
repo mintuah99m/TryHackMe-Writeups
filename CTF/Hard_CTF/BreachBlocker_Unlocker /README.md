@@ -68,7 +68,7 @@ requirements.txt     (Status: 200) [Size: 44]
 ```
 
 
-Navigating to `https://<TARGET_IP>:8443/` displays a simulated smartphone interface containing several applications:
+Navigating to `https://10.49.135.149:8443/` displays a simulated smartphone interface containing several applications:
 * **Hopflix** (Streaming application)
 * **HopSec Bank** (Banking portal)
 * **Messages & Photos**
