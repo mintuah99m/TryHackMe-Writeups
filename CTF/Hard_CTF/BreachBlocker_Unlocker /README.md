@@ -37,7 +37,10 @@
 Initial reconnaissance against the target IP revealed an HTTPS web service running on port `8443` hosting an emulated mobile operating system interface:
 
 ```bash
-nmap -sC -sV -p 8443 <TARGET_IP>
+nmap -sS -sV -sC -vv -T5 10.49.171.136 -oN scan.txt -A
+```
+```bash
+rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt 
 ```
 
 ### 1.2 Directory & File Discovery
