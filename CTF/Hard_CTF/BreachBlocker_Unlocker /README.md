@@ -55,7 +55,10 @@ rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 Using `feroxbuster` to enumerate hidden endpoints and static assets:
 
 ```bash
-feroxbuster -u https://<TARGET_IP>:8443/ -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-list-lowercase-2.3-medium.txt -k
+feroxbuster -u https://10.49.135.149:8443/ -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-list-lowercase-2.3-medium.txt -k
+```
+```bash
+dirb https://10.49.135.149:8443
 ```
 
 Navigating to `https://<TARGET_IP>:8443/` displays a simulated smartphone interface containing several applications:
