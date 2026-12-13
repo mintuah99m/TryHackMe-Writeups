@@ -1,14 +1,13 @@
 # TryHackMe: Scheme Catcher (Advent of Cyber Side Quest 2)
 
 ## 📋 Room Information
-- **Platform:** TryHackMe
-- **Room Name:**  Scheme Catcher
-- **Difficulty:** Hard / Insane
-- **Category / Domain:** Digital Forensics / Cryptography
-- **Author:** MD.SYFUL HAQUE
-- **Tools Used:** `impacket-secretsdump`, `hashcat`, `impacket-dpapi` / `dpapick3`, `cryptsetup` / `VeraCrypt`
 
----
+* **Platform:** TryHackMe
+* **Room Name:** Scheme Catcher (Advent of Cyber 2025 - Side Quest 2)
+* **Difficulty:** Insane
+* **Category / Domain:** Reverse Engineering / Binary Exploitation (Pwn) / Privilege Escalation
+* **Author:** MD.SYFUL HAQUE
+* **Tools Used:** `nmap`, `gobuster`, `strings`, `file`, `checksec`, `readelf`, `objdump`, `gdb`, `tcpdump`, `nc`, `python3` (`pwntools`), `gcc`
 
 
 ## Room Overview
