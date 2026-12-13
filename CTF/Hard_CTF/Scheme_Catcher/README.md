@@ -62,6 +62,11 @@ Navigation
 
 ```text
 http://10.48.172.244/dev
+unzip 4.2.0.zip
+ls
+cd latest
+ls
+beacon.bin
 ```
 
 ---
