@@ -49,11 +49,7 @@ gobuster dir -u http://10.48.172.244 -w /usr/share/wordlists/dirb/common.txt -x 
 
 - Found `/dev/` containing a downloadable archive with the first binary: `beacon.bin`.
 
-Navigation  
 
-```bash
-http://10.48.172.244/dev
-```
 
 
 ## 2. Reverse Engineering (`beacon.bin`)
