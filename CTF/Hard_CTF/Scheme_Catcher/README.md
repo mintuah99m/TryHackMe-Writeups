@@ -58,9 +58,11 @@ gobuster dir -u http://10.48.172.244 -w /usr/share/wordlists/dirb/common.txt -x 
 Inspect the binary architecture and protections:
 * Found `/dev/` containing a downloadable archive with the first binary: `beacon.bin`.
 
-Navigation
+Navigate to the discovered web directory
 
 ```text
+curl http://10.48.172.24/dev
+or
 http://10.48.172.244/dev
 unzip 4.2.0.zip
 ls
@@ -69,23 +71,17 @@ ls
 beacon.bin
 strings beacon.bin
 ```
+When you run strings Command you will get first flag here
 
 ---
 
-## 2. Reverse Engineering (`beacon.bin`)
-
-### File & Security Check
-
-Execute the binary locally to observe its behavior:
+Execute the binary locally to observe its behavior
 
 ```bash
 ./beacon.bin
 Enter key: EastMass
 ```
-
-## 3. Local Server & Listener Setup
-
-### Start Local HTTP Server
+Start Local HTTP Server
 
 Host files locally on the loopback interface:
 
@@ -99,10 +95,9 @@ Serving HTTP on 127.0.0.1 port 80 (http://127.0.0.1:80/) ...
 127.0.0.1 - - [13/Dec/2026 16:21:40] "GET /7ln6Z1X9EF HTTP/1.1" 404 -
 
 
+ Start Netcat Listener
 
-### Start Netcat Listener
-
-Listen for incoming connections on port `444`:
+Listen for incoming connections on port `4444`:
 
 ```bash
 nc 127.0.0.1 444
@@ -116,7 +111,9 @@ nc 127.0.0.1 444
 Navigate to the newly discovered web directory:
 
 ```bash
-curl http://<TARGET_IP>/7ln6Z1X9EF/
+curl http://10.48.172.24/7ln6Z1X9EF
+or
+http://10.48.172.244/7ln6Z1X9EF
 ```
 
 **Directory Contents:**
