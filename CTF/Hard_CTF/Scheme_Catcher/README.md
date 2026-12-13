@@ -54,7 +54,7 @@ Navigation
 ```bash
 http://10.48.172.244/dev
 ```
----
+
 
 ## 2. Reverse Engineering (`beacon.bin`)
 
