@@ -1,10 +1,15 @@
 # TryHackMe: Scheme Catcher (Advent of Cyber Side Quest 2)
 
-- **Room URL:** [Scheme Catcher](https://tryhackme.com/room/sq2-aoc2025-JxiOKUSD9R)
-- **Difficulty:** Insane
-- **Category:** Reverse Engineering, Binary Exploitation, Privilege Escalation
+## 📋 Room Information
+- **Platform:** TryHackMe
+- **Room Name:**  Scheme Catcher
+- **Difficulty:** Hard / Insane
+- **Category / Domain:** Digital Forensics / Cryptography
+- **Author:** MD.SYFUL HAQUE
+- **Tools Used:** `impacket-secretsdump`, `hashcat`, `impacket-dpapi` / `dpapick3`, `cryptsetup` / `VeraCrypt`
 
 ---
+
 
 ## Room Overview
 
