@@ -31,13 +31,13 @@ rustscan -a 10.48.172.244 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 
 **Discovered Ports:**
 
- `22/tcp   open  ssh     syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0)`
+`22/tcp   open  ssh     syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0)`
 
-` 80/tcp   open  http    syn-ack ttl 62 Apache httpd 2.4.58 ((Ubuntu))`
+`80/tcp   open  http    syn-ack ttl 62 Apache httpd 2.4.58 ((Ubuntu))`
  
-` 9004/tcp open  unknown syn-ack ttl 61 `
+`9004/tcp open  unknown syn-ack ttl 61`
 
-` 21337/tcp– Custom service`
+`21337/tcp– Custom service`
 
 
 ### Directory Fuzzing
