@@ -90,9 +90,9 @@ python3 -m http.server --bind 127.0.0.1
 ```
 ***output***
 
-Serving HTTP on 127.0.0.1 port 80 (http://127.0.0.1:80/) ...
+`Serving HTTP on 127.0.0.1 port 80 (http://127.0.0.1:80/) ...
 127.0.0.1 - - [13/Dec/2026 16:21:40] code 404, message File not found
-127.0.0.1 - - [13/Dec/2026 16:21:40] "GET /7ln6Z1X9EF HTTP/1.1" 404 -
+127.0.0.1 - - [13/Dec/2026 16:21:40] "GET /7ln6Z1X9EF HTTP/1.1" 404 -`
 
 
  Start Netcat Listener
