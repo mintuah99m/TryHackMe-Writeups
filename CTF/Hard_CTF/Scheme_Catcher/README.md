@@ -67,6 +67,7 @@ ls
 cd latest
 ls
 beacon.bin
+strings beacon.bin
 ```
 
 ---
