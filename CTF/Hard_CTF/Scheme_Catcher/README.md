@@ -44,11 +44,16 @@ rustscan -a 10.48.172.244 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 Enumerate hidden directories on the web server using `gobuster`:
 
 ```bash
-gobuster dir -u http://<TARGET_IP> -w /usr/share/wordlists/dirb/common.txt -x zip,bin,txt
+gobuster dir -u http://10.48.172.244 -w /usr/share/wordlists/dirb/common.txt -x zip,bin,txt
 ```
 
 - Found `/dev/` containing a downloadable archive with the first binary: `beacon.bin`.
 
+Navigation  
+
+```bash
+http://10.48.172.244/dev
+```
 ---
 
 ## 2. Reverse Engineering (`beacon.bin`)
