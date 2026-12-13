@@ -19,11 +19,15 @@
 ## 1. Reconnaissance & Enumeration
 
 ### Port Scan
-Run an `nmap` scan to identify open ports and running services:
+Run an `nmap` and `rustscan` scan to identify open ports and running services:
 
 ```bash
-nmap -sC -sV -p- <TARGET_IP>
+nmap -sS -sV -sC -vv -T5 10.48.172.244 -oN scan.txt -A
 ```
+```bash
+rustscan -a 10.48.172.244 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
+```
+
 
 **Discovered Ports:**
 - `80/tcp` – HTTP (Apache)
