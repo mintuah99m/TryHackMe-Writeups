@@ -60,36 +60,52 @@ http://10.48.172.244/dev
 
 ### File & Security Check
 Inspect the binary architecture and protections:
+* Found `/dev/` containing a downloadable archive with the first binary: `beacon.bin`.
 
-```bash
-file beacon.bin
-checksec --file=beacon.bin
-strings beacon.bin
+Navigation
+
+```text
+http://10.48.172.244/dev
 ```
 
-- **Architecture:** 64-bit ELF (`x86-64`)
-- **Protections:** NX Enabled, No Canary, No PIE
-- **Hidden Flag 1:** Found inside the binary strings/encrypted section (`THM{Welcom3_to_th3_eastmass_pwnland}`).
+---
 
-### Dynamic Analysis with GDB
-Disassembling `main` reveals a self-decrypting stub in the `.easter` section (`0x401370` to `0x401bc4`) that XORs each byte with the key `0x0D` at runtime.
+## 2. Reverse Engineering (`beacon.bin`)
 
-1. Launch `beacon.bin` in GDB and set a breakpoint right after the decryption loop (`*0x804027`):
-   ```bash
-   gdb ./beacon.bin
-   (gdb) break *0x804027
-   (gdb) run
-   ```
-2. Disassemble the newly decrypted `payload_load()` function:
-   ```bash
-   (gdb) disas payload_load
-   ```
-3. Inspect the hardcoded hex values constructed for the HTTP `GET` request (`0x58315a366e6c372f` and `0x464539`). Decoding them from little-endian reveals a hidden endpoint:
-   ```python
-   import struct
-   path = struct.pack('<Q', 0x58315a366e6c372f) + struct.pack('<I', 0x464539)[:3]
-   print(path.decode()) # Output: /7ln6Z1X9EF
-   ```
+### File & Security Check
+
+Execute the binary locally to observe its behavior:
+
+```bash
+./beacon.bin
+Enter key: EastMass
+```
+
+## 3. Local Server & Listener Setup
+
+### Start Local HTTP Server
+
+Host files locally on the loopback interface:
+
+```bash
+python3 -m http.server --bind 127.0.0.1
+```
+***output***
+
+Serving HTTP on 127.0.0.1 port 80 (http://127.0.0.1:80/) ...
+127.0.0.1 - - [13/Dec/2026 16:21:40] code 404, message File not found
+127.0.0.1 - - [13/Dec/2026 16:21:40] "GET /7ln6Z1X9EF HTTP/1.1" 404 -
+
+
+
+### Start Netcat Listener
+
+Listen for incoming connections on port `444`:
+
+```bash
+nc 127.0.0.1 444
+2
+```
 
 ---
 
