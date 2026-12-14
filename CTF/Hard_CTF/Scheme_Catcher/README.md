@@ -81,6 +81,7 @@ Execute the binary locally to observe its behavior
 ./beacon.bin
 Enter key: EastMass
 ```
+
 Start Local HTTP Server
 
 Host files locally on the loopback interface:
@@ -97,7 +98,10 @@ python3 -m http.server --bind 127.0.0.1
 `127.0.0.1 - - [13/Dec/2026 16:21:40] "GET /7ln6Z1X9EF HTTP/1.1" 404 -`
 
 
+
  Start Netcat Listener
+
+
 
 Listen for incoming connections on port `4444`:
 
