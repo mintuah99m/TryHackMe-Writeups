@@ -133,10 +133,9 @@ http://10.48.172.244/7ln6Z1X9EF
 
 🔍 4. Initial Access via Python Script & User Flag (user.txt)
 
-After identifying an exposed internal status endpoint on the target host during enumeration, a short Python script automated the request sequence to establish user-level access and retrieve user.txt.
+Using `pwntools`, the `exploit.py` script interacts with the target service to gain user-level access and read `user.txt`.
 
-Script (exploit.py)
-
+### Script (`exploit.py`)
 ```bash
 python
 #!/usr/bin/env python3
