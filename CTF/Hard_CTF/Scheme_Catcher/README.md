@@ -71,7 +71,11 @@ ls
 beacon.bin
 strings beacon.bin
 ```
+ - `beacon.bin` – Contains the first flag `THM{byp4ss_**********}`
+
 When you run strings Command you will get first flag here
+
+
 
 ---
 
@@ -123,5 +127,5 @@ http://10.48.172.244/7ln6Z1X9EF
 ```
 
 **Directory Contents:**
-- `foothold.txt` – Contains the second flag (`THM{byp4ss_and_pack_is_p
+ - `foothold.txt` – Contains the second flag `THM{byp4ss_**********}`
 
