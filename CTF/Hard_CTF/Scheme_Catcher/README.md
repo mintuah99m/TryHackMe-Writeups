@@ -277,10 +277,10 @@ server
 user.txt
 
 $ cat user.txt
-THM{theres_someth1g_in_th3_w4t3r_that_cannot_l3ak}
+THM{theres_someth1g_in_th3_************************}
 ```
  
-User Flag: THM{theres_someth1g_in_th3_w4t3r_that_cannot_l3ak}
+User Flag: THM{theres_someth1g_in_th3_*************}
 
 
 
@@ -342,10 +342,10 @@ drwxr-xr-x 22 root root  4096 Dec 13 19:53 ..
 drwxr-xr-x  5 root root  4096 Sep  1  2024 snap
 
 $ cat /mnt/host/root/root.txt
-THM{final-boss_defeat3d-yay}
+THM{final-boss_*******************}
 ```
 
-• Root Flag: THM{final-boss_defeat3d-yay}
+• Root Flag: THM{final-boss_**************}
 
 
 
