@@ -137,7 +137,7 @@ Using `pwntools`, the `exploit.py` script interacts with the target service to g
 
 ### Script (`exploit.py`)
 ```bash
-python
+```python
 #!/usr/bin/env python3
 
 from pwn import *
