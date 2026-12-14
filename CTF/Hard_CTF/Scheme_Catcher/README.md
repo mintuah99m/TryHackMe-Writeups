@@ -263,15 +263,11 @@ for heap_brute in range(16):
    continue
 ```                                              
 
-
-
-
+### ⚡ 5. Command Execution & System Enumeration
 
 After exploiting the target server binary (via leakless heap exploitation / House of Apple2) to gain a foothold inside the container environment, listing the current working directory revealed the SSH keys, shared libraries (libc.so.6, ld-linux-x86-64.so.2), the server binary, and the user flag.
 
-Commands Executed:
-
-bash
+```bash
 $ ls
 id_rsa
 id_rsa.pub
@@ -282,8 +278,11 @@ user.txt
 
 $ cat user.txt
 THM{theres_someth1g_in_th3_w4t3r_that_cannot_l3ak}
-সতর্ক হয়ে কোড ব্যবহার করুন।
-• User Flag: THM{theres_someth1g_in_th3_w4t3r_that_cannot_l3ak}
+```
+ 
+User Flag: THM{theres_someth1g_in_th3_w4t3r_that_cannot_l3ak}
+
+
 
 🚀 2. Privilege Escalation & Container Escape (root.txt)
 
