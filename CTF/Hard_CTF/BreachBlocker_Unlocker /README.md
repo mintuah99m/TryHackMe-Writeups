@@ -191,36 +191,6 @@ if __name__ == "__main__":
 
 
 
-
-
-### 2.2 Database Extraction & Custom Hash Analysis
-Further exploration of internal endpoints and exposed backups yielded access to an underlying SQLite database containing user records, banking Account IDs, and PIN hashes.
-
-```bash
-sqlite3 database.db ".tables"
-sqlite3 database.db "SELECT * FROM users;"
-```
-
-Analyzing the custom hashing function identified in the application logic allowed offline brute-forcing of the numeric PIN associated with the **HopSec Bank** account:
-
-```python
-import hashlib
-
-target_hash = "<EXTRACTED_HASH>"
-
-for pin in range(10000):
-    candidate = f"{pin:04d}"
-    # Adjust hashing logic based on discovered custom algorithm
-    hashed = hashlib.sha256(candidate.encode()).hexdigest()
-    if hashed == target_hash:
-        print(f"[+] Valid Bank PIN Found: {candidate}")
-        break
-```
-
-* **Result:** Recovered the Account ID and 4-digit PIN, granting access to the second stage of HopSec Bank authentication and **Flag 2**.
-
----
-
 ### 2.3 OTP Delivery Path Abuse & SMTP Interception
 After submitting valid bank credentials to `/api/bank-login`, the application prompts for a One-Time Password (OTP) sent to a registered email address.
 
