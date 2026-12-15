@@ -50,6 +50,11 @@ rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 
 > 8443/tcp open  ssl/http syn-ack ttl 61 nginx 1.29.3
 
+
+![2FA Inspection](PoC/Screenshot_11.png)
+![2FA Inspection](PoC/Screenshot_14.png)
+
+
 ### 1.2 Directory & File Discovery
 
 Navigating to `https://10.49.135.149:8443/` displays a simulated smartphone interface containing several applications:
@@ -78,7 +83,11 @@ main.js               (Status: 200) [Size: 24510]
 requirements.txt      (Status: 200) [Size: 44]
 ```
 
----
+
+![2FA Inspection](PoC/Screenshot_11.png)
+![2FA Inspection](PoC/Screenshot_14.png)
+
+
 
 ### 1.3 Source Code & Database Disclosure
 
@@ -93,6 +102,11 @@ https://10.49.135.149:8443/hopflix-874297.db
 ```bash
 https://10.49.135.149:8443/requirements.txt
 ```
+
+
+![2FA Inspection](PoC/Screenshot_11.png)
+![2FA Inspection](PoC/Screenshot_14.png)
+
 
 
 ### 1.4 Client-Side JavaScript Analysis (`main.js`)
