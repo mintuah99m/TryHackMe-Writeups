@@ -108,6 +108,7 @@ https://10.49.135.149:8443/requirements.txt
 
 ![2FA Inspection](PoC/Screenshot_19.png)
 ![2FA Inspection](PoC/Screenshot_16.png)
+![2FA Inspection](PoC/Screenshot_21.png)
 ![2FA Inspection](PoC/Screenshot_8.png)
 
 
@@ -207,7 +208,7 @@ if __name__ == "__main__":
 * **Flag:** `THM{fluffier_t*************}`
 
 
-![2FA Inspection](PoC/Screenshot_21.png)
+
 ![2FA Inspection](PoC/Screenshot_20.png)
 ![2FA Inspection](PoC/Screenshot_22.png)
 ![2FA Inspection](PoC/Screenshot_23.png)
