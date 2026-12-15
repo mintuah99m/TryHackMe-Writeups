@@ -207,6 +207,10 @@ if __name__ == "__main__":
 * **Flag:** `THM{fluffier_t*************}`
 
 
+![2FA Inspection](PoC/Screenshot_21.png)
+![2FA Inspection](PoC/Screenshot_20.png)
+![2FA Inspection](PoC/Screenshot_9.png)
+
 
 
 ### 🔐 Two-Factor Authentication (2FA) & Client-Side Inspection
