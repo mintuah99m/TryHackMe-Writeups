@@ -1,16 +1,13 @@
 # TryHackMe: The Great Disappearing Act (AoC 2025 - Side Quest 1)
 
-![TryHackMe](https://shields.io)
-![Difficulty](https://shields.io)
-![Event](https://shields.io)
+## 📋 Room Information
 
-## 📌 Room Overview
-* **Room Name:** The Great Disappearing Act
-* **Event:** Advent of Cyber 2025 (Side Quest 1)
-* **Category:** OSINT, API Exploitation, Container Escape, Privilege Escalation
-* **Objective:** Help Hopper escape from HopSec Asylum across multiple security layers and retrieve all hidden flags.
+* **Platform:** TryHackMe
+* **Room Name:**  The Great Disappearing Act
+* **Difficulty:** Hard
+* **Category / Domain:** OSINT, API Exploitation, Container Escape, Privilege Escalation
+* **Author:** MD. SYFUL HAQUE
 
----
 
 ## 🛠️ Tools Used
 * `Nmap` & `Ffuf` (Port Scanning & Directory Fuzzing)
@@ -19,6 +16,11 @@
 * `Docker` & `Python` (Privilege Escalation & SCADA Terminal Interaction)
 
 ---
+
+## 🎯 Executive Summary
+This write-up documents the complete penetration testing and exploitation process for the **"The Great Disappearing Act"** challenge on TryHackMe. The engagement involves initial OSINT reconnaissance, enumerating hidden endpoints, exploiting API vulnerabilities via timing attacks, extracting and cracking credentials from SQLite databases, breaking out of an isolated container environment, and escalating privileges to `root`.
+
+
 
 ## 🔍 1. Reconnaissance & Initial Access
 
