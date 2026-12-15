@@ -84,7 +84,7 @@ requirements.txt      (Status: 200) [Size: 44]
 ```
 
 
-![2FA Inspection](PoC/Screenshot_11.png)
+![2FA Inspection](PoC/Screenshot_6.png)
 ![2FA Inspection](PoC/Screenshot_14.png)
 
 
