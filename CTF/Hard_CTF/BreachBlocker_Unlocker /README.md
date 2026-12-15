@@ -219,7 +219,7 @@ While analyzing the application's **Two-Factor Authentication (2FA)** page, the 
 ```
 
 #### 📸 Proof of Concept (PoC):
-![2FA Inspection](PoC/2fa_inspection.png)
+![2FA Inspection](PoC/Screenshot_11.png)
 
 ---
 
