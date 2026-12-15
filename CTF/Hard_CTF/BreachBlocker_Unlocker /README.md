@@ -94,6 +94,9 @@ requirements.txt      (Status: 200) [Size: 44]
 Accessing the discovered `main.py` file exposes the backend Python source code, revealing the first flag along with hidden database and configuration endpoints:
 
 ```bash
+https://10.49.135.149:8443
+```
+```bash
 https://10.49.135.149:8443/main.py
 ```
 ```bash
@@ -103,7 +106,7 @@ https://10.49.135.149:8443/hopflix-874297.db
 https://10.49.135.149:8443/requirements.txt
 ```
 
-
+![2FA Inspection](PoC/Screenshot_19.png)
 ![2FA Inspection](PoC/Screenshot_16.png)
 ![2FA Inspection](PoC/Screenshot_8.png)
 
