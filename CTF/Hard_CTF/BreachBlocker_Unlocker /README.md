@@ -104,8 +104,8 @@ https://10.49.135.149:8443/requirements.txt
 ```
 
 
-![2FA Inspection](PoC/Screenshot_11.png)
-![2FA Inspection](PoC/Screenshot_14.png)
+![2FA Inspection](PoC/Screenshot_16.png)
+![2FA Inspection](PoC/Screenshot_8.png)
 
 
 
