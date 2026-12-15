@@ -191,23 +191,58 @@ if __name__ == "__main__":
 
 
 
-### 2.3 OTP Delivery Path Abuse & SMTP Interception
-After submitting valid bank credentials to `/api/bank-login`, the application prompts for a One-Time Password (OTP) sent to a registered email address.
 
-1. **Intercepting the OTP Request:** Using Burp Suite or Inspect(Q), the destination parameter for the OTP delivery request was inspected and redirected to an attacker-controlled SMTP listener on the VPN interface (`tun0`).
-2. **Capturing the Token:** Running a lightweight local SMTP debugging server captured the incoming OTP email in plaintext:
+### 🔐 Two-Factor Authentication (2FA) & Client-Side Inspection
 
-```bash
-python3 -m aiosmtpd -n -l 0.0.0.0:25 -c aiosmtpd.handlers.Debugging stdout
+While analyzing the application's **Two-Factor Authentication (2FA)** page, the browser's **Developer Tools (Inspector)** was used to inspect hidden HTML elements in the DOM.
+
+#### 🔍 Key Findings:
+* **Target Portal:** HOPSEC BANK (`Secure Banking Portal`)
+* **Hidden DOM Element:** A hidden form element (`div#bankOtpForm.hidden`) was discovered in the page source.
+* **Exposed Email Addresses:** Two valid email addresses were found hardcoded inside the `<select id="otpEmailSelect" name="email">` dropdown menu:
+  * `carrotbane@easterbunnies.thm`
+  * `malhare@easterbunnies.thm`
+* **OTP Verification Status:** Initiated the verification process (`Verifying...`) by submitting the 6-digit OTP code (`820178`).
+
+#### 💻 Extracted HTML Snippet:
+```html
+<div class="account-card">
+  <div style="text-align: center; margin-bottom: 20px;">...</div>
+  <div class="form-group">
+    <label for="email">Email</label>
+    <select id="otpEmailSelect" name="email">
+      <option value="carrotbane@easterbunnies.thm">carrotbane@easterbunnies.thm</option>
+      <option value="malhare@easterbunnies.thm">malhare@easterbunnies.thm</option>
+    </select>
+  </div>
+</div>
 ```
-or
-```bash
-aiosmtpd -n -l 0.0.0.0:25 -c aiosmtpd.handlers.Debugging stdout
-```
 
-3. **Completing Authentication:** Submitting the intercepted OTP token bypassed the 2FA barrier, granting full control over the HopSec Bank account and revealing the final flag (**Flag 3**).
+#### 📸 Proof of Concept (PoC):
+![2FA Inspection](PoC/2fa_inspection.png
 
 ---
+
+### ✉️ 2FA Bypass via OTP Interception & SMTP Redirection
+
+After submitting valid bank credentials to `/api/bank-login`, the application prompts for a **One-Time Password (OTP)** sent to a registered email address.
+
+#### ⚙️ Exploitation Steps:
+1. **Intercepting the OTP Request:** Using **Burp Suite** or browser **Inspect (`Q`)**, the destination parameter for the OTP delivery request was inspected and redirected to an attacker-controlled SMTP listener on the VPN interface (`tun0`).
+2. **Capturing the Token:** Running a lightweight local SMTP debugging server captured the incoming OTP email in plaintext:
+   ```bash
+   python3 -m smtpd -n -c DebuggingServer 0.0.0.0:25
+   ```
+3. **Completing Authentication:** Submitting the intercepted OTP token bypassed the 2FA barrier, granting full control over the **HopSec Bank** account and revealing the final flag (**Flag 3**).
+
+#### 📸 Proof of Concept (PoC):
+![OTP Interception](PoC/otp_interception.png)
+
+
+
+
+
+
 
 ## 🏁 Captured Flags
 
