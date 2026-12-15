@@ -202,7 +202,9 @@ While analyzing the application's **Two-Factor Authentication (2FA)** page, the 
 * **Exposed Email Addresses:** Two valid email addresses were found hardcoded within the `<select id="otpEmailSelect" name="email">` dropdown menu:
 * `carrotbane@easterbunnies.thm`
 * `malhare@easterbunnies.thm`
-* **OTP Verification Status:** The verification process (`Verifying...`) was initiated by entering a 6-digit OTP code (`820178`). #### 💻 Extracted HTML Snippet:
+* **OTP Verification Status:** The verification process (`Verifying...`) was initiated by entering a 6-digit OTP code (`820178`).
+
+#### 💻 Extracted HTML Snippet:
 ```html
 <div class="account-card">
 <div style="text-align: center; margin-bottom: 20px;">...</div>
