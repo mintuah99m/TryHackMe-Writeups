@@ -51,8 +51,8 @@ rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 > 8443/tcp open  ssl/http syn-ack ttl 61 nginx 1.29.3
 
 
-![2FA Inspection](PoC/Screenshot_11.png)
-![2FA Inspection](PoC/Screenshot_14.png)
+![2FA Inspection](PoC/Screenshot_1.png)
+![2FA Inspection](PoC/Screenshot_2.png)
 
 
 ### 1.2 Directory & File Discovery
@@ -85,8 +85,8 @@ requirements.txt      (Status: 200) [Size: 44]
 
 
 ![2FA Inspection](PoC/Screenshot_6.png)
-![2FA Inspection](PoC/Screenshot_14.png)
-
+![2FA Inspection](PoC/Screenshot_17.png)
+![2FA Inspection](PoC/Screenshot_18.png)
 
 
 ### 1.3 Source Code & Database Disclosure
