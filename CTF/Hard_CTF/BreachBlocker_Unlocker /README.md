@@ -248,21 +248,6 @@ aiosmtpd -n -l 0.0.0.0:25 -c aiosmtpd.handlers.Debugging stdout
 ![OTP Interception](PoC/otp_interception.png)
 
 
-
-
-
-
-
-## 🏁 Captured Flags
-
-| Stage | Target Component | Flag |
-| :--- | :--- | :--- |
-| **Flag 1** | Hopflix Account / Timing Attack | `THM{REDACTED}` |
-| **Flag 2** | SQLite & Custom Hash Cracking | `THM{REDACTED}` |
-| **Flag 3** | HopSec Bank 2FA Bypass | `THM{REDACTED}` |
-
----
-
 ## 🛡️ Remediation & Security Recommendations
 
 1. **Enforce Constant-Time Comparison:** Use cryptographically secure, constant-time comparison functions (such as `hmac.compare_digest()` in Python or `crypto.timingSafeEqual()` in Node.js) for credential verification to eliminate timing side-channels.
