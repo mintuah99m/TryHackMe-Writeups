@@ -231,8 +231,14 @@ After submitting valid bank credentials to `/api/bank-login`, the application pr
 1. **Intercepting the OTP Request:** Using **Burp Suite** or browser **Inspect (`Q`)**, the destination parameter for the OTP delivery request was inspected and redirected to an attacker-controlled SMTP listener on the VPN interface (`tun0`).
 2. **Capturing the Token:** Running a lightweight local SMTP debugging server captured the incoming OTP email in plaintext:
    ```bash
-   python3 -m smtpd -n -c DebuggingServer 0.0.0.0:25
+   python3 -m aiosmtpd -n -l 0.0.0.0:25 -c aiosmtpd.handlers.Debugging stdout
    ```
+or
+```bash
+aiosmtpd -n -l 0.0.0.0:25 -c aiosmtpd.handlers.Debugging stdout
+```
+
+
 3. **Completing Authentication:** Submitting the intercepted OTP token bypassed the 2FA barrier, granting full control over the **HopSec Bank** account and revealing the final flag (**Flag 3**).
 
 #### 📸 Proof of Concept (PoC):
