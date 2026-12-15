@@ -239,6 +239,7 @@ or
 ```bash
 aiosmtpd -n -l 0.0.0.0:25 -c aiosmtpd.handlers.Debugging stdout 
 ```
+![2FA Inspection](PoC/Screenshot_13.png)
 
 3. **Completing Authentication:** By submitting the intercepted OTP token, the 2FA barrier is successfully bypassed. This grants full control over the **HopSec Bank** account and reveals the final flag (**Flag 3**).
 
