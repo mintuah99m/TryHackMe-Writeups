@@ -209,8 +209,8 @@ if __name__ == "__main__":
 
 ![2FA Inspection](PoC/Screenshot_21.png)
 ![2FA Inspection](PoC/Screenshot_20.png)
-![2FA Inspection](PoC/Screenshot_9.png)
-
+![2FA Inspection](PoC/Screenshot_22.png)
+![2FA Inspection](PoC/Screenshot_23.png)
 
 
 ### 🔐 Two-Factor Authentication (2FA) & Client-Side Inspection
