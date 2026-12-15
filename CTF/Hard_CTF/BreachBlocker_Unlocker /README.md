@@ -241,7 +241,9 @@ aiosmtpd -n -l 0.0.0.0:25 -c aiosmtpd.handlers.Debugging stdout
 3. **Completing Authentication:** By submitting the intercepted OTP token, the 2FA barrier is successfully bypassed. This grants full control over the **HopSec Bank** account and reveals the final flag (**Flag 3**).
 
 #### 📸 Proof of Concept (PoC):
-![OTP Interception](PoC/otp_interception.png)
+![OTP Interception](PoC/Screenshot_7.png)
+
+
 
 ## 🛡️ Remediation & Security Recommendations
 
