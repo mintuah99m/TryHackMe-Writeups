@@ -50,10 +50,12 @@ rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 
 > 8443/tcp open  ssl/http syn-ack ttl 61 nginx 1.29.3
 
-
+```bash
 ![2FA Inspection](PoC/Screenshot_1.png)
+```
+```bash
 ![2FA Inspection](PoC/Screenshot_2.png)
-
+```
 
 ### 1.2 Directory & File Discovery
 
