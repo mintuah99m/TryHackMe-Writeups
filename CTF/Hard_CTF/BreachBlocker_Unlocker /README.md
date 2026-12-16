@@ -87,12 +87,16 @@ requirements.txt      (Status: 200) [Size: 44]
 
 
 ![2FA Inspection](PoC/Screenshot_6.png)
+
 *Figure 3: Web directory and file enumeration via Gobuster uncovering `main.py`, `main.js`, and `requirements.txt` on port 8443.*
 
 ![2FA Inspection](PoC/Screenshot_17.png)
+
 *Figure 4: Feroxbuster command execution and configuration parameters targeting port 8443 with custom file extensions.*
 
 ![2FA Inspection](PoC/Screenshot_18.png)
+
+*Figure 5: Feroxbuster enumeration results uncovering `hopflix-874297.db`, `main.py`, `main.js`, and `requirements.txt` on port 8443.*
 
 
 ### 1.3 Source Code & Database Disclosure
