@@ -274,7 +274,11 @@ While analyzing the application's **Two-Factor Authentication (2FA)** page, the 
 ```
 
 #### 📸 Proof of Concept (PoC):
+
 ![2FA Inspection](PoC/Screenshot_11.png)
+
+*Inspecting the page source in the browser's Inspector tab reveals a hidden `bankOtpForm` element containing hardcoded email options (`carrotbane@easterbunnies.thm` and `malhare@easterbunnies.thm`) for two-factor authentication.*
+
 ![2FA Inspection](PoC/Screenshot_14.png)
 
 
