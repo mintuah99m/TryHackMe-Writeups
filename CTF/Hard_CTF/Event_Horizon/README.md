@@ -55,6 +55,13 @@ The phishing email includes an attached PowerShell script (`eventhorizon.ps1`) e
 
 ### 4. Extracting the Initial AES Key for C2 Traffic
 Inspecting the HTTP traffic in `traffic.pcapng` (around packet `4722`) shows the download of `radius.ps1`. Inside `radius.ps1`, a compressed and Base64-encoded .NET assembly (`evidence.exe`) is loaded reflectively into memory.
+```bash
+tshark -r traffic.pcapng -Y 'http.request.uri contains "radius"' -T fields -e tcp.stream | head -n 1 | xargs -I {} tshark -r traffic.pcapng -q -z follow,tcp,raw,{} | python3 -c 'import sys, re, base64, zlib; raw_hex = "".join(line.strip() for line in sys.stdin if re.fullmatch(r"[0-9a-fA-F]+", line.strip())); text = bytes.fromhex(raw_hex).decode("latin1"); b64 = max(re.findall(r"[A-Za-z0-9+/=]{100,}", text), key=len); open("evidence.exe", "wb").write(zlib.decompress(base64.b64decode(b64), -zlib.MAX_WBITS))'
+```
+```bash
+strings -el evidence.exe | grep -E "^[A-Za-z0-9+/]{43}=$"
+```
+
 
 1. **Extract & Decompress:** Copy the Base64 blob from `radius.ps1` into CyberChef using `From Base64` followed by `Raw Inflate`, then save the output as `evidence.exe`.
 2. **Decompile Assembly:** Open `evidence.exe` in **ILSpy** (or JetBrains dotPeek / VS Code ILSpy extension).
