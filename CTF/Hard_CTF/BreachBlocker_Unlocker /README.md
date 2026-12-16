@@ -51,9 +51,11 @@ rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 > 8443/tcp open  ssl/http syn-ack ttl 61 nginx 1.29.3
 
 ![2FA Inspection](PoC/Screenshot_1.png)
-Figure:1
+*Figure 1: Initial port enumeration via RustScan revealing open ports 22, 25, and 8443.*
+
 ![2FA Inspection](PoC/Screenshot_2.png)
-Figure:2
+*Figure 2: Nmap service and version enumeration identifying SSH, SMTP, and HTTPS (Nginx).*
+
 
 ### 1.2 Directory & File Discovery
 
