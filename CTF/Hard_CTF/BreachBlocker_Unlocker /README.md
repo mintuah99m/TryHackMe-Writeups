@@ -307,11 +307,18 @@ or
 ```bash
 aiosmtpd -n -l 0.0.0.0:25 -c aiosmtpd.handlers.Debugging stdout 
 ```
+
+#### 📸 Proof of Concept (PoC):
+
 ![2FA Inspection](PoC/Screenshot_13.png)
+
+Figure 15: Running a local Python `aiosmtpd` debugging listener on port 25 intercepts the incoming email addressed to `jalil@`, revealing the HopsecBank two-factor authentication OTP (`820178`).
+
 
 3. **Completing Authentication:** By submitting the intercepted OTP token, the 2FA barrier is successfully bypassed. This grants full control over the **HopSec Bank** account and reveals the final flag (**Flag 3**).
 
 #### 📸 Proof of Concept (PoC):
+
 ![OTP Interception](PoC/Screenshot_15.png)
 
 
