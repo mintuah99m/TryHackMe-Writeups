@@ -289,7 +289,7 @@ Figure 13: Inspecting the page source in the browser's Inspector tab reveals a h
 
 ![2FA Inspection](PoC/Screenshot_14.png)
 
-
+Figure 14: Editing the `<option>` value attribute inside the `otpEmailSelect` dropdown via the browser's Inspector to `jalil@(@easterbunnies.thm` to redirect the two-factor authentication OTP email to an attacker-controlled IP address.
 
 ---
 
