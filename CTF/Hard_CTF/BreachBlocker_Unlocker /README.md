@@ -51,10 +51,12 @@ rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 > 8443/tcp open  ssl/http syn-ack ttl 61 nginx 1.29.3
 
 ![2FA Inspection](PoC/Screenshot_1.png)
-*Figure 1: Initial port enumeration via RustScan revealing open ports 22, 25, and 8443.*
+
+Figure 1: Initial port enumeration via RustScan revealing open ports 22, 25, and 8443.
 
 ![2FA Inspection](PoC/Screenshot_2.png)
-*Figure 2: Nmap service and version enumeration identifying SSH, SMTP, and HTTPS (Nginx).*
+
+Figure 2: Nmap service and version enumeration identifying SSH, SMTP, and HTTPS (Nginx).
 
 
 ### 1.2 Directory & File Discovery
@@ -88,15 +90,15 @@ requirements.txt      (Status: 200) [Size: 44]
 
 ![2FA Inspection](PoC/Screenshot_6.png)
 
-*Figure 3: Web directory and file enumeration via Gobuster uncovering `main.py`, `main.js`, and `requirements.txt` on port 8443.*
+Figure 3: Web directory and file enumeration via Gobuster uncovering `main.py`, `main.js`, and `requirements.txt` on port 8443.
 
 ![2FA Inspection](PoC/Screenshot_17.png)
 
-*Figure 4: Feroxbuster command execution and configuration parameters targeting port 8443 with custom file extensions.*
+Figure 4: Feroxbuster command execution and configuration parameters targeting port 8443 with custom file extensions.
 
 ![2FA Inspection](PoC/Screenshot_18.png)
 
-*Figure 5: Feroxbuster enumeration results uncovering `hopflix-874297.db`, `main.py`, `main.js`, and `requirements.txt` on port 8443.*
+Figure 5: Feroxbuster enumeration results uncovering `hopflix-874297.db`, `main.py`, `main.js`, and `requirements.txt` on port 8443.
 
 
 ### 1.3 Source Code & Database Disclosure
@@ -118,19 +120,19 @@ https://10.49.135.149:8443/requirements.txt
 
 ![2FA Inspection](PoC/Screenshot_19.png)
 
-*Figure 6: Simulated mobile interface hosted on `https://10.48.143.219:8443` displaying target applications (HopFlix, Hopsec Bank, Mail, and Authenticator).*
+Figure 6: Simulated mobile interface hosted on `https://10.48.143.219:8443` displaying target applications (HopFlix, Hopsec Bank, Mail, and Authenticator).
 
 ![2FA Inspection](PoC/Screenshot_16.png)
 
-*Figure 7: Exposed `main.py` source code on port 8443 revealing a hardcoded flag (`CODE_FLAG`), `BANK_ACCOUNT_ID`, and AES-GCM encryption logic.*
+Figure 7: Exposed `main.py` source code on port 8443 revealing a hardcoded flag (`CODE_FLAG`), `BANK_ACCOUNT_ID`, and AES-GCM encryption logic.
 
 ![2FA Inspection](PoC/Screenshot_21.png)
 
-*Figure 8: Inspection of the exposed `hopflix-874297.db` SQLite database revealing user email (`sbreachblocker@easterbunnies.thm`) and password hash.*
+Figure 8: Inspection of the exposed `hopflix-874297.db` SQLite database revealing user email (`sbreachblocker@easterbunnies.thm`) and password hash.
 
 ![2FA Inspection](PoC/Screenshot_8.png)
 
-*Figure 9: Publicly accessible `requirements.txt` on port 8443 revealing backend Python dependencies (`Flask 3.0.0`, `flask-cors 4.0.0`, and `pycryptodome`).*
+Figure 9: Publicly accessible `requirements.txt` on port 8443 revealing backend Python dependencies (`Flask 3.0.0`, `flask-cors 4.0.0`, and `pycryptodome`).
 
 
 
@@ -242,7 +244,7 @@ Figure 11: Authenticating into HopFlix using the extracted email (`sbreachblocke
 
 ![2FA Inspection](PoC/Screenshot_23.png)
 
-
+Figure 12 : Successfully retrieving the final flag (`THM{fluffier_things_season_4}`) after gaining authenticated access to the HopFlix dashboard.
 
 
 ### 🔐 Two-Factor Authentication (2FA) & Client-Side Inspection
