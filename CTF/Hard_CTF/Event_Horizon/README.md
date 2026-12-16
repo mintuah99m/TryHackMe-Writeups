@@ -84,6 +84,42 @@ Covenant C2 uses an initial AES key for Stage 0 negotiation, followed by RSA-enc
    mkdir keys
    python3 extract_privatekey.py -i powershell.DMP -m <MODULUS> -o keys
    ```
+```bash
+python3 -c '
+import sys
+from Crypto.PublicKey import RSA
+
+m = 23598357097748257459001522193279615790098243077434211990285035650037416854557487153041543839145873504364661260258258145982196047593600838968159942365710600229632038220683588355292857269827627629441531340138232479903170003517767232123855669480549375585351505061932112537018789849920931902515457411383729548626578732241492884821081722304066739713444522472711666829494339384950114089265103461609246287186252423812353162901012416073979549058886567219773030354506671620340699367692331670894450508006473829709777633739780055057830160764952533106717565747524530416092939471839209977509379614466680479399437631716767966582109
+data = open("powershell.DMP", "rb").read()
+for end in ["little", "big"]:
+    bm = m.to_bytes(256, end)
+    idx = 0
+    while True:
+        idx = data.find(bm, idx)
+        if idx == -1: break
+        print(f"Found modulus ({end}) at {hex(idx)}")
+        for offset in range(256, 2048, 4):
+            p = int.from_bytes(data[idx+offset:idx+offset+128], end)
+            if p > 1 and m % p == 0:
+                q = m // p
+                d = pow(65537, -1, (p-1)*(q-1))
+                key = RSA.construct((m, 65537, d, p, q))
+                open("keys/privkey1.pem", "wb").write(key.export_key())
+                print("[+] SUCCESS! Saved keys/privkey1.pem")
+                sys.exit(0)
+        idx += 256
+'
+```
+***Output***
+```bash
+Found modulus (little) at 0x245708b
+Found modulus (little) at 0x25dcb53
+Found modulus (little) at 0x2606d2f
+Found modulus (little) at 0x2610d6f
+[+] SUCCESS! Saved keys/privkey1.pem
+```
+
+
 4. **Recover Session Key:** Decrypt the Stage 0 server response (packet `4745`) using the recovered private key (`keys/privkey1.pem`).
    ```bash
    python3 decrypt_covenant_traffic.py key -i texttraffic.txt -k <INITIAL_AES_KEY> -t base64 -r keys/privkey1.pem -s 1
