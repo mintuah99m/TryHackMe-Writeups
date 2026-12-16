@@ -126,9 +126,12 @@ https://10.49.135.149:8443/requirements.txt
 
 ![2FA Inspection](PoC/Screenshot_21.png)
 
-
+*Figure 8: Inspection of the exposed `hopflix-874297.db` SQLite database revealing user email (`sbreachblocker@easterbunnies.thm`) and password hash.*
 
 ![2FA Inspection](PoC/Screenshot_8.png)
+
+
+
 
 
 
