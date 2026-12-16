@@ -7,7 +7,7 @@
 - **Difficulty:** Hard
 - **Category / Domain:** Digital Forensics & Incident Response (DFIR) / Network Analysis
 - **Author:** MD.SYFUL HAQUE
-- **Tools Used:**  Wireshark, CyberChef, ILSpy (or VS Code C# Decompiler), Python 3 (`CovenantDecryptor`)
+- **Tools Used:**  `Wireshark`, `CyberChef`, `ILSpy (or VS Code C# Decompiler)`, `Python 3` (`CovenantDecryptor`)
 ---
 
 ## Scenario & Initial Artifacts
