@@ -130,7 +130,7 @@ https://10.49.135.149:8443/requirements.txt
 
 ![2FA Inspection](PoC/Screenshot_8.png)
 
-
+*Figure 9: Publicly accessible `requirements.txt` on port 8443 revealing backend Python dependencies (`Flask 3.0.0`, `flask-cors 4.0.0`, and `pycryptodome`).*
 
 
 
