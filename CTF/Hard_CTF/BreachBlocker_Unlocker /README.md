@@ -238,8 +238,11 @@ Figure 10: Execution of `timing_attack.py` exploiting a timing side-channel vuln
 
 ![2FA Inspection](PoC/Screenshot_22.png)
 
+Figure 11: Authenticating into HopFlix using the extracted email (`sbreachblocker@easterbunnies.thm`) and recovered password.
 
 ![2FA Inspection](PoC/Screenshot_23.png)
+
+
 
 
 ### 🔐 Two-Factor Authentication (2FA) & Client-Side Inspection
