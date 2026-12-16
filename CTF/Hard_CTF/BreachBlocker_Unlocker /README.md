@@ -50,6 +50,9 @@ rustscan -a 10.49.171.136 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 
 > 8443/tcp open  ssl/http syn-ack ttl 61 nginx 1.29.3
 
+
+#### 📸 Proof of Concept (PoC):
+
 ![2FA Inspection](PoC/Screenshot_1.png)
 
 Figure 1: Initial port enumeration via RustScan revealing open ports 22, 25, and 8443.
@@ -88,6 +91,8 @@ requirements.txt      (Status: 200) [Size: 44]
 ```
 
 
+#### 📸 Proof of Concept (PoC):
+
 ![2FA Inspection](PoC/Screenshot_6.png)
 
 Figure 3: Web directory and file enumeration via Gobuster uncovering `main.py`, `main.js`, and `requirements.txt` on port 8443.
@@ -117,6 +122,8 @@ https://10.49.135.149:8443/hopflix-874297.db
 ```bash
 https://10.49.135.149:8443/requirements.txt
 ```
+
+#### 📸 Proof of Concept (PoC):
 
 ![2FA Inspection](PoC/Screenshot_19.png)
 
@@ -232,6 +239,7 @@ if __name__ == "__main__":
 * **Flag:** `THM{fluffier_t*************}`
 
 
+#### 📸 Proof of Concept (PoC):
 
 ![2FA Inspection](PoC/Screenshot_20.png)
 
@@ -277,9 +285,10 @@ While analyzing the application's **Two-Factor Authentication (2FA)** page, the 
 
 ![2FA Inspection](PoC/Screenshot_11.png)
 
-*Inspecting the page source in the browser's Inspector tab reveals a hidden `bankOtpForm` element containing hardcoded email options (`carrotbane@easterbunnies.thm` and `malhare@easterbunnies.thm`) for two-factor authentication.*
+Figure 13: Inspecting the page source in the browser's Inspector tab reveals a hidden `bankOtpForm` element containing hardcoded email options (`carrotbane@easterbunnies.thm` and `malhare@easterbunnies.thm`) for two-factor authentication.
 
 ![2FA Inspection](PoC/Screenshot_14.png)
+
 
 
 ---
