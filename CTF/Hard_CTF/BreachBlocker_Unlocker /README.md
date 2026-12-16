@@ -87,6 +87,7 @@ requirements.txt      (Status: 200) [Size: 44]
 
 
 ![2FA Inspection](PoC/Screenshot_6.png)
+*Figure 3: Web directory and file enumeration via Gobuster uncovering `main.py`, `main.js`, and `requirements.txt` on port 8443.*
 ![2FA Inspection](PoC/Screenshot_17.png)
 ![2FA Inspection](PoC/Screenshot_18.png)
 
