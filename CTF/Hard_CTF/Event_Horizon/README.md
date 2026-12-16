@@ -1,1 +1,113 @@
 
+# TryHackMe: Event Horizon — Writeup
+
+## Room Overview
+* **Platform:** TryHackMe
+* **Room:** [Event Horizon](https://tryhackme.com/room/eventhorizonroom)
+* **Difficulty:** Hard
+* **Category:** Digital Forensics & Incident Response (DFIR) / Network Analysis
+* **Tools Used:** Wireshark, CyberChef, ILSpy (or VS Code C# Decompiler), Python 3 (`CovenantDecryptor`)
+
+---
+
+## Scenario & Initial Artifacts
+The provided archive contains two forensic artifacts from a compromised environment:
+1. `traffic.pcapng` — Network packet capture containing SMTP/POP3 traffic, malicious payload delivery, and Covenant C2 communications.
+2. `powershell.DMP` — Memory minidump of the compromised PowerShell process executing the C2 implant.
+
+> **Security Note:** Always analyze untrusted forensic captures and memory dumps inside an isolated virtual machine.
+
+---
+
+## Task 1: The Event Horizon
+
+### 1. Recovering Email Service Credentials
+Filtering for `smtp` or `pop` traffic in Wireshark reveals a brute-force attack against the mail service. Following the TCP stream of the successful authentication session (around packet `4665`) exposes the Base64-encoded login credentials.
+
+* **Wireshark Filter:**
+  ```text
+  smtp || pop
+  ```
+* **Findings:** Decoding the Base64 authentication strings reveals the valid username and password pair (`dom.tho@eventhorizon.thm:<password>` / `tom.dom@eventhorizon.thm:<password>`).
+
+![SMTP Authentication Stream](./PoC/01-smtp-auth.png)
+
+---
+
+### 2. Identifying the Sent Email Body
+Continuing down the same authenticated SMTP TCP stream reveals a phishing email sent from `dom.tho@eventhorizon.thm` to `tom.dom@eventhorizon.thm` with the subject `Discovery!`.
+
+* **Findings:** The plain-text body inside the `multipart/mixed` MIME payload contains the attacker's message persuading the victim to inspect the attached file.
+
+![Phishing Email Body](./PoC/02-email-body.png)
+
+---
+
+### 3. Malicious Script Download Command
+The phishing email includes an attached PowerShell script (`eventhorizon.ps1`) encoded in Base64. Decoding this attachment in CyberChef reveals a benign-looking script designed to calculate the mass of a black hole, with a malicious stager hidden at the bottom.
+
+* **CyberChef Recipe:** `From Base64`
+* **Findings:** At the end of the decoded script, an `Invoke-WebRequest` / `IEX` download cradle fetches the next-stage payload (`radius.ps1`) from the attacker's server.
+
+![Decoded PowerShell Attachment](./PoC/03-malicious-command.png)
+
+---
+
+### 4. Extracting the Initial AES Key for C2 Traffic
+Inspecting the HTTP traffic in `traffic.pcapng` (around packet `4722`) shows the download of `radius.ps1`. Inside `radius.ps1`, a compressed and Base64-encoded .NET assembly (`evidence.exe`) is loaded reflectively into memory.
+
+1. **Extract & Decompress:** Copy the Base64 blob from `radius.ps1` into CyberChef using `From Base64` followed by `Raw Inflate`, then save the output as `evidence.exe`.
+2. **Decompile Assembly:** Open `evidence.exe` in **ILSpy** (or JetBrains dotPeek / VS Code ILSpy extension).
+3. **Locate AES Key:** Navigate to the `GruntStager` class inside the decompiled C# code to find the hardcoded Base64 initial AES key (`SetupAESKey`) used to encrypt the initial C2 key exchange.
+
+![ILSpy GruntStager AES Key](./PoC/04-initial-aes-key.png)
+
+---
+
+### 5. Decrypting Covenant C2 Traffic & Administrator NTLM Hash
+Covenant C2 uses an initial AES key for Stage 0 negotiation, followed by RSA-encrypted session key exchange, and finally an AES session key for ongoing tasking. Using [CovenantDecryptor](https://github.com/naacbin/CovenantDecryptor) alongside `powershell.DMP` and the HTTP POST traffic (`traffic.pcapng`), we can decrypt the entire C2 session:
+
+1. **Export HTTP Traffic:** Export the HTTP C2 POST requests and responses from Wireshark into a text file (`texttraffic.txt`).
+2. **Extract RSA Modulus:** Run `decrypt_covenant_traffic.py` against the Stage 0 POST request (packet `4742`) using the initial AES key to retrieve the RSA `modulus`.
+   ```bash
+   python3 decrypt_covenant_traffic.py modulus -i texttraffic.txt -k <INITIAL_AES_KEY> -t base64
+   ```
+3. **Carve RSA Private Key from Memory Dump:** Use `extract_privatekey.py` with the extracted modulus against `powershell.DMP`.
+   ```bash
+   mkdir keys
+   python3 extract_privatekey.py -i powershell.DMP -m <MODULUS> -o keys
+   ```
+4. **Recover Session Key:** Decrypt the Stage 0 server response (packet `4745`) using the recovered private key (`keys/privkey1.pem`).
+   ```bash
+   python3 decrypt_covenant_traffic.py key -i texttraffic.txt -k <INITIAL_AES_KEY> -t base64 -r keys/privkey1.pem -s 1
+   ```
+5. **Decrypt C2 Communications:** Use the recovered hex `SessionKey` to decrypt all subsequent C2 messages.
+   ```bash
+   python3 decrypt_covenant_traffic.py decrypt -i texttraffic.txt -k <SESSION_KEY> -t hex -s 2 > decrypted_c2.txt
+   ```
+6. **Findings:** Reviewing `decrypted_c2.txt` reveals the output of a credential dumping module (`LogonPasswords` / `DCSync` / `SAM`), exposing the `Administrator` NTLM hash (`13b1e64400203ecf38b1fdea2b11a09f`).
+
+![Decrypted C2 Administrator NTLM Hash](./PoC/05-ntlm-hash.png)
+
+---
+
+### 6. Capturing the Flag
+Further down in `decrypted_c2.txt` (around Message 8 / Message 15 depending on stream parsing), the attacker executed a desktop screenshot capture task (`ScreenShot`), returning a large Base64-encoded PNG image.
+
+1. Copy the Base64 string from the decrypted C2 output.
+2. Decode it in CyberChef using `From Base64` and render the image (or save it as `flag.png`).
+3. Read the flag displayed on the captured desktop screen.
+
+![Decrypted Desktop Screenshot Flag](./PoC/06-flag.png)
+
+---
+
+## Summary of Findings
+
+| Artifact / Question | Finding / Value |
+| :--- | :--- |
+| **Compromised Protocol** | SMTP / POP3 (Brute Force) |
+| **Malicious Attachment** | `eventhorizon.ps1` (loads `radius.ps1` -> `evidence.exe`) |
+| **C2 Framework** | Covenant (`GruntStager`) |
+| **Administrator NTLM Hash** | `13b1e64400203ecf38b1fdea2b11a09f` |
+| **Exfiltrated Flag Location** | Base64-encoded desktop screenshot inside decrypted C2 stream |
