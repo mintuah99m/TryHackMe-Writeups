@@ -252,7 +252,7 @@ Figure 11: Authenticating into HopFlix using the extracted email (`sbreachblocke
 
 ![2FA Inspection](PoC/Screenshot_23.png)
 
-Figure 12 : Successfully retrieving the final flag (`THM{fluffier_things_season_4}`) after gaining authenticated access to the HopFlix dashboard.
+Figure 12 : Successfully retrieving the final flag (`THM{fluffier_*******************}`) after gaining authenticated access to the HopFlix dashboard.
 
 
 ### 🔐 Two-Factor Authentication (2FA) & Client-Side Inspection
@@ -321,6 +321,7 @@ Figure 15: Running a local Python `aiosmtpd` debugging listener on port 25 inter
 
 ![OTP Interception](PoC/Screenshot_15.png)
 
+Figure 16:Authenticating into Sir BreachBlocker's HopsecBank portal using the intercepted OTP, releasing the £1,500,000.00 AoC Festival Charity Fund, and retrieving the final flag (`THM{neggative_******************}`).
 
 
 ## 🛡️ Remediation & Security Recommendations
