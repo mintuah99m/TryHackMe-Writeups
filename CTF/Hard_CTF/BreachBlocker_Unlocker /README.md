@@ -122,8 +122,11 @@ https://10.49.135.149:8443/requirements.txt
 
 ![2FA Inspection](PoC/Screenshot_16.png)
 
+*Figure 7: Exposed `main.py` source code on port 8443 revealing a hardcoded flag (`CODE_FLAG`), `BANK_ACCOUNT_ID`, and AES-GCM encryption logic.*
 
 ![2FA Inspection](PoC/Screenshot_21.png)
+
+
 
 ![2FA Inspection](PoC/Screenshot_8.png)
 
