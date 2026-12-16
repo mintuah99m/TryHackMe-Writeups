@@ -1,13 +1,13 @@
 
 # TryHackMe: Event Horizon — Writeup
 
-## Room Overview
-* **Platform:** TryHackMe
-* **Room:** [Event Horizon](https://tryhackme.com/room/eventhorizonroom)
-* **Difficulty:** Hard
-* **Category:** Digital Forensics & Incident Response (DFIR) / Network Analysis
-* **Tools Used:** Wireshark, CyberChef, ILSpy (or VS Code C# Decompiler), Python 3 (`CovenantDecryptor`)
-
+## 📋 Room Information
+- **Platform:** TryHackMe
+- **Room Name:** Event Horizon
+- **Difficulty:** Hard
+- **Category / Domain:** Digital Forensics & Incident Response (DFIR) / Network Analysis
+- **Author:** MD.SYFUL HAQUE
+- **Tools Used:**  Wireshark, CyberChef, ILSpy (or VS Code C# Decompiler), Python 3 (`CovenantDecryptor`)
 ---
 
 ## Scenario & Initial Artifacts
