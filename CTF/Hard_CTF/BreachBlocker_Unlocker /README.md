@@ -117,8 +117,14 @@ https://10.49.135.149:8443/requirements.txt
 ```
 
 ![2FA Inspection](PoC/Screenshot_19.png)
+
+*Figure 6: Simulated mobile interface hosted on `https://10.48.143.219:8443` displaying target applications (HopFlix, Hopsec Bank, Mail, and Authenticator).*
+
 ![2FA Inspection](PoC/Screenshot_16.png)
+
+
 ![2FA Inspection](PoC/Screenshot_21.png)
+
 ![2FA Inspection](PoC/Screenshot_8.png)
 
 
