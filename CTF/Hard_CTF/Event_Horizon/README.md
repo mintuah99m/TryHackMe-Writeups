@@ -19,6 +19,22 @@ The provided archive contains two forensic artifacts from a compromised environm
 
 ---
 
+## Evidence Acquisition & Extraction ##
+
+Upon downloading the challenge archive (evidence-1724741326043.zip), the contents were extracted inside a dedicated working directory to begin the investigation.
+
+```bash
+unzip evidence-1724741326043.zip
+ls -la
+```
+
+#### 📸 Proof of Concept (PoC):
+
+![SMTP Authentication Stream](./PoC/Screenshot_1.png)
+
+Figure 1: Extracting the provided forensic evidence archive (evidence-1724741326043.zip), revealing the network packet capture (traffic.pcapng) and PowerShell process memory dump (powershell.DMP).
+
+
 ## Task 1: The Event Horizon
 
 ### 1. Recovering Email Service Credentials
@@ -32,7 +48,7 @@ Filtering for `smtp` or `pop` traffic in Wireshark reveals a brute-force attack 
 
 #### 📸 Proof of Concept (PoC):
 
-![SMTP Authentication Stream](./PoC/Screenshot_1.png)
+
 
 ![SMTP Authentication Stream](./PoC/Screenshot_2.png)
 
