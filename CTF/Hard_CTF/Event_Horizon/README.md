@@ -26,9 +26,11 @@ Filtering for `smtp` or `pop` traffic in Wireshark reveals a brute-force attack 
 
 * **Wireshark Filter:**
   ```text
-  smtp || pop
+  smtp 
   ```
-* **Findings:** Decoding the Base64 authentication strings reveals the valid username and password pair (`dom.tho@eventhorizon.thm:<password>` / `tom.dom@eventhorizon.thm:<password>`).
+* **Findings:** Decoding the Base64 authentication strings reveals the valid username and password pair (`dom.tho@eventhorizon.thm:password` / `tom.dom@eventhorizon.thm:password`).
+
+#### 📸 Proof of Concept (PoC):
 
 ![SMTP Authentication Stream](./PoC/01-smtp-auth.png)
 
