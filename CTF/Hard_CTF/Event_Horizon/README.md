@@ -204,7 +204,7 @@ Found modulus (little) at 0x2610d6f
 
 4. **Recover Session Key:** Decrypt the Stage 0 server response (packet `4745`) using the recovered private key (`keys/privkey1.pem`).
    ```bash
-   python3 decrypt_covenant_traffic.py key -i texttraffic.txt -k "l86TfRDvvJMtXWxr1PSoh1QlXHnZnLwn+wz+aYy3/s8=" -t base64 -r keys/privkey1.pem -s 1
+   python3 decrypt_covenant_traffic.py key -i data.txt -k "l86TfRDvvJMtXWxr1PSoh1QlXHnZnLwn+wz+aYy3/s8=" -t base64 -r keys/privkey1.pem -s 1
    ```
 
 #### 📸 Proof of Concept (PoC):
@@ -217,11 +217,14 @@ Found modulus (little) at 0x2610d6f
 
 5. **Decrypt C2 Communications:** Use the recovered hex `SessionKey` to decrypt all subsequent C2 messages.
    ```bash
-   python3 decrypt_covenant_traffic.py decrypt -i texttraffic.txt -k <SESSION_KEY> -t hex -s 2 > decrypted_c2.txt
+   python3 decrypt_covenant_traffic.py decrypt -i data.txt -k "17cd8c53d0b0646186818913c140a201bb5cafee871e9e61ad94cb56614b2751" -t hex -s 2 > decrypted_c2.txt
    ```
 6. **Findings:** Reviewing `decrypted_c2.txt` reveals the output of a credential dumping module (`LogonPasswords` / `DCSync` / `SAM`), exposing the `Administrator` NTLM hash (`13b1e64400203ecf38b1fdea2b11a09f`).
 
-![Decrypted C2 Administrator NTLM Hash](./PoC/05-ntlm-hash.png)
+
+#### 📸 Proof of Concept (PoC):
+
+![Decrypted C2 Administrator NTLM Hash](./PoC/Screenshot_21.png)
 
 ---
 
