@@ -65,6 +65,8 @@ Figure 1.3: Decoding the captured Base64 string (dG9tLmRvbUBldmVudGhvcml6b24udGh
 
 ![SMTP Authentication Stream](./PoC/Screenshot_4.png)
 
+Figure 1.4: Decoding the SMTP server challenge string (`UGFzc3dvcmQ6`) in CyberChef using From Base64, confirming the server prompt (`Password:`) prior to receiving the client's Base64-encoded password (`cGFzc3dvcmQ=`).
+
 ---
 
 ### 2. Identifying the Sent Email Body
