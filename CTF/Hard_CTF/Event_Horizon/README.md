@@ -254,7 +254,7 @@ Further down in `decrypted_c2.txt` (around Message 8 / Message 15 depending on s
 | **Administrator NTLM Hash** | `13b1e64400203ecf38b1fdea2b11a09f` |
 | **Exfiltrated Flag Location** | Base64-encoded desktop screenshot inside decrypted C2 stream |
 
-```
+
 
 
 
