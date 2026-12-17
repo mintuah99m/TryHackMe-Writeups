@@ -52,9 +52,12 @@ Filtering for `smtp` or `pop` traffic in Wireshark reveals a brute-force attack 
 
 ![SMTP Authentication Stream](./PoC/Screenshot_2.png)
 
-Figure 1.1: Intercepted Base64-encoded SMTP authentication credentials (User and Pass) identified in traffic.pcapng using Wireshark.
+Figure 1.1: Filtering for smtp traffic in Wireshark (traffic.pcapng), revealing unencrypted AUTH LOGIN credentials (Base64-encoded username and password) transmitted during an email session.
 
 ![SMTP Authentication Stream](./PoC/Screenshot_7.png)
+
+Figure 1.2: Following the SMTP TCP stream in Wireshark, exposing the Base64-encoded AUTH LOGIN credentials (dG9tLmRvbUBldmVudGhvcml6b24udGht and cGFzc3dvcmQ=) along with the full email headers and message body sent from tom.dom@eventhorizon.thm to dom.mark@eventhorizon.thm.
+
 
 ![SMTP Authentication Stream](./PoC/Screenshot_3.png)
 
