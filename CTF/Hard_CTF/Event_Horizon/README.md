@@ -52,6 +52,8 @@ Filtering for `smtp` or `pop` traffic in Wireshark reveals a brute-force attack 
 
 ![SMTP Authentication Stream](./PoC/Screenshot_2.png)
 
+Figure 1.1: Intercepted Base64-encoded SMTP authentication credentials (User and Pass) identified in traffic.pcapng using Wireshark.
+
 ![SMTP Authentication Stream](./PoC/Screenshot_7.png)
 
 ![SMTP Authentication Stream](./PoC/Screenshot_3.png)
