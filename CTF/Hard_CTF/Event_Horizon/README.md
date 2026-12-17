@@ -130,7 +130,7 @@ Covenant C2 uses an initial AES key for Stage 0 negotiation, followed by RSA-enc
 grep -Po '^i=.*|(?<=// Hello World! ).*' traffic.txt > data.txt
 ```
 ```bash
-python3 decrypt_covenant_traffic.py modulus -i texttraffic.txt -k <INITIAL_AES_KEY> -t base64
+python3 decrypt_covenant_traffic.py modulus -i data.txt -k <INITIAL_AES_KEY> -t base64
 ```
 4. **Carve RSA Private Key from Memory Dump:** Use `extract_privatekey.py` with the extracted modulus against `powershell.DMP`.
 
