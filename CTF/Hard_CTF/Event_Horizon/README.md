@@ -76,7 +76,7 @@ Continuing down the same authenticated SMTP TCP stream reveals a phishing email 
 
 #### 📸 Proof of Concept (PoC):
 
-![SMTP Authentication Stream](./PoC/Screenshot_8.png)
+![SMTP Authentication Stream](./PoC/Screenshot_27.png)
 
 ---
 
