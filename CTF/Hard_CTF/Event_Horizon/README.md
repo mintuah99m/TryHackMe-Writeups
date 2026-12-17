@@ -204,8 +204,17 @@ Found modulus (little) at 0x2610d6f
 
 4. **Recover Session Key:** Decrypt the Stage 0 server response (packet `4745`) using the recovered private key (`keys/privkey1.pem`).
    ```bash
-   python3 decrypt_covenant_traffic.py key -i texttraffic.txt -k <INITIAL_AES_KEY> -t base64 -r keys/privkey1.pem -s 1
+   python3 decrypt_covenant_traffic.py key -i texttraffic.txt -k "l86TfRDvvJMtXWxr1PSoh1QlXHnZnLwn+wz+aYy3/s8=" -t base64 -r keys/privkey1.pem -s 1
    ```
+
+#### 📸 Proof of Concept (PoC):
+
+![Decrypted C2 Administrator NTLM Hash](./PoC/Screenshot_17.png)
+
+
+
+
+
 5. **Decrypt C2 Communications:** Use the recovered hex `SessionKey` to decrypt all subsequent C2 messages.
    ```bash
    python3 decrypt_covenant_traffic.py decrypt -i texttraffic.txt -k <SESSION_KEY> -t hex -s 2 > decrypted_c2.txt
