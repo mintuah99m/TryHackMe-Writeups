@@ -124,11 +124,12 @@ strings -el evidence.exe | grep -E "^[A-Za-z0-9+/]{43}=$"
 ### 5. Decrypting Covenant C2 Traffic & Administrator NTLM Hash
 Covenant C2 uses an initial AES key for Stage 0 negotiation, followed by RSA-encrypted session key exchange, and finally an AES session key for ongoing tasking. Using [CovenantDecryptor](https://github.com/naacbin/CovenantDecryptor) alongside `powershell.DMP` and the HTTP POST traffic (`traffic.pcapng`), we can decrypt the entire C2 session:
 
+
 1. **Export HTTP Traffic:** Export the HTTP C2 POST requests and responses from Wireshark into a text file (`traffic.txt`).
 
 #### 📸 Proof of Concept (PoC):
 
-![Decrypted C2 Administrator NTLM Hash](./PoC/05-ntlm-hash.png)
+![Decrypted C2 Administrator NTLM Hash](./PoC/Screenshot_15.png)
 
 
 
