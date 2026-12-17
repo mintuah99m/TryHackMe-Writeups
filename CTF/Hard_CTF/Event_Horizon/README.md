@@ -235,7 +235,12 @@ Further down in `decrypted_c2.txt` (around Message 8 / Message 15 depending on s
 2. Decode it in CyberChef using `From Base64` and render the image (or save it as `flag.png`).
 3. Read the flag displayed on the captured desktop screen.
 
-![Decrypted Desktop Screenshot Flag](./PoC/06-flag.png)
+#### 📸 Proof of Concept (PoC):
+
+
+![Decrypted Desktop Screenshot Flag](./PoC/Screenshot_29.png)
+
+![Decrypted Desktop Screenshot Flag](./PoC/Screenshot_28.png)
 
 ---
 
@@ -248,3 +253,20 @@ Further down in `decrypted_c2.txt` (around Message 8 / Message 15 depending on s
 | **C2 Framework** | Covenant (`GruntStager`) |
 | **Administrator NTLM Hash** | `13b1e64400203ecf38b1fdea2b11a09f` |
 | **Exfiltrated Flag Location** | Base64-encoded desktop screenshot inside decrypted C2 stream |
+
+
+
+## ⚠️ Disclaimer
+> This write-up is documented strictly for educational purposes and authorized security research within the TryHackMe lab environment.
+
+
+
+
+
+
+
+
+
+
+
+
