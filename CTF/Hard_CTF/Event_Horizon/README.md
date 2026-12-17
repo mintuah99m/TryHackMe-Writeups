@@ -86,9 +86,19 @@ The phishing email includes an attached PowerShell script (`eventhorizon.ps1`) e
 * **CyberChef Recipe:** `From Base64`
 * **Findings:** At the end of the decoded script, an `Invoke-WebRequest` / `IEX` download cradle fetches the next-stage payload (`radius.ps1`) from the attacker's server.
 
-![Decoded PowerShell Attachment](./PoC/03-malicious-command.png)
+
+#### 📸 Proof of Concept (PoC):
+
+
+
+![Decoded PowerShell Attachment](./PoC//Screenshot_23.png)
+
+
+![Decoded PowerShell Attachment](./PoC//Screenshot_6.png)
 
 ---
+
+
 
 ### 4. Extracting the Initial AES Key for C2 Traffic
 Inspecting the HTTP traffic in `traffic.pcapng` (around packet `4722`) shows the download of `radius.ps1`. Inside `radius.ps1`, a compressed and Base64-encoded .NET assembly (`evidence.exe`) is loaded reflectively into memory.
