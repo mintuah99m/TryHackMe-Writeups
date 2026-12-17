@@ -139,6 +139,9 @@ Covenant C2 uses an initial AES key for Stage 0 negotiation, followed by RSA-enc
 grep -Po '^i=.*|(?<=// Hello World! ).*' traffic.txt > data.txt
 ```
 ```bash
+nano data.txt
+```
+```bash
 python3 decrypt_covenant_traffic.py modulus -i data.txt -k "l86TfRDvvJMtXWxr1PSoh1QlXHnZnLwn+wz+aYy3/s8=" -t base64
 ```
 
