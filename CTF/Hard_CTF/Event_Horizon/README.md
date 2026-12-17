@@ -32,7 +32,13 @@ Filtering for `smtp` or `pop` traffic in Wireshark reveals a brute-force attack 
 
 #### 📸 Proof of Concept (PoC):
 
-![SMTP Authentication Stream](./PoC/01-smtp-auth.png)
+![SMTP Authentication Stream](./PoC/Screenshot_1.png)
+
+![SMTP Authentication Stream](./PoC/Screenshot_2.png)
+
+![SMTP Authentication Stream](./PoC/Screenshot_3.png)
+
+![SMTP Authentication Stream](./PoC/Screenshot_4.png)
 
 ---
 
