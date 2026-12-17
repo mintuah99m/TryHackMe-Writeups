@@ -133,16 +133,22 @@ Covenant C2 uses an initial AES key for Stage 0 negotiation, followed by RSA-enc
 
 
 
-
-
-
 2. **Extract RSA Modulus:** Run `decrypt_covenant_traffic.py` against the Stage 0 POST request (packet `4742`) using the initial AES key to retrieve the RSA `modulus`.
+
  ```bash
 grep -Po '^i=.*|(?<=// Hello World! ).*' traffic.txt > data.txt
 ```
 ```bash
 python3 decrypt_covenant_traffic.py modulus -i data.txt -k "l86TfRDvvJMtXWxr1PSoh1QlXHnZnLwn+wz+aYy3/s8=" -t base64
 ```
+
+
+#### 📸 Proof of Concept (PoC):
+
+![Decrypted C2 Administrator NTLM Hash](./PoC/Screenshot_16.png)
+
+
+
 4. **Carve RSA Private Key from Memory Dump:** Use `extract_privatekey.py` with the extracted modulus against `powershell.DMP`.
 
 ```bash
