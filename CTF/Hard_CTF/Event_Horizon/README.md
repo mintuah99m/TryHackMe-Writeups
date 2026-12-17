@@ -91,7 +91,7 @@ The phishing email includes an attached PowerShell script (`eventhorizon.ps1`) e
 
 
 
-![Decoded PowerShell Attachment](./PoC//Screenshot_23.png)
+![Decoded PowerShell Attachment](./PoC//Screenshot_25.png)
 
 
 ![Decoded PowerShell Attachment](./PoC//Screenshot_6.png)
