@@ -114,7 +114,10 @@ strings -el evidence.exe | grep -E "^[A-Za-z0-9+/]{43}=$"
 2. **Decompile Assembly:** Open `evidence.exe` in **ILSpy** (or JetBrains dotPeek / VS Code ILSpy extension).
 3. **Locate AES Key:** Navigate to the `GruntStager` class inside the decompiled C# code to find the hardcoded Base64 initial AES key (`SetupAESKey`) used to encrypt the initial C2 key exchange.
 
-![ILSpy GruntStager AES Key](./PoC/04-initial-aes-key.png)
+
+#### 📸 Proof of Concept (PoC):
+
+![ILSpy GruntStager AES Key](./PoC/Screenshot_12.png)
 
 ---
 
