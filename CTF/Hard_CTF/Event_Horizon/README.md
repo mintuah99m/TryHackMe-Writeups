@@ -126,14 +126,18 @@ Covenant C2 uses an initial AES key for Stage 0 negotiation, followed by RSA-enc
 
 1. **Export HTTP Traffic:** Export the HTTP C2 POST requests and responses from Wireshark into a text file (`texttraffic.txt`).
 2. **Extract RSA Modulus:** Run `decrypt_covenant_traffic.py` against the Stage 0 POST request (packet `4742`) using the initial AES key to retrieve the RSA `modulus`.
-   ```bash
-   python3 decrypt_covenant_traffic.py modulus -i texttraffic.txt -k <INITIAL_AES_KEY> -t base64
-   ```
-3. **Carve RSA Private Key from Memory Dump:** Use `extract_privatekey.py` with the extracted modulus against `powershell.DMP`.
-   ```bash
-   mkdir keys
-   python3 extract_privatekey.py -i powershell.DMP -m <MODULUS> -o keys
-   ```
+ ```bash
+grep -Po '^i=.*|(?<=// Hello World! ).*' traffic.txt > data.txt
+```
+```bash
+python3 decrypt_covenant_traffic.py modulus -i texttraffic.txt -k <INITIAL_AES_KEY> -t base64
+```
+4. **Carve RSA Private Key from Memory Dump:** Use `extract_privatekey.py` with the extracted modulus against `powershell.DMP`.
+
+```bash
+mkdir keys
+python3 extract_privatekey.py -i powershell.DMP -m <MODULUS> -o keys
+```
 ```bash
 python3 -c '
 import sys
