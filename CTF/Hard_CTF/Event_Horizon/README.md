@@ -156,8 +156,10 @@ python3 decrypt_covenant_traffic.py modulus -i data.txt -k "l86TfRDvvJMtXWxr1PSo
 
 ```bash
 mkdir keys
-python3 extract_privatekey.py -i powershell.DMP -m <MODULUS> -o keys
+python3 extract_privatekey.py -i powershell.DMP -m $(cat modulus.txt) -o keys
 ```
+Or
+
 ```bash
 python3 -c '
 import sys
@@ -192,6 +194,12 @@ Found modulus (little) at 0x2606d2f
 Found modulus (little) at 0x2610d6f
 [+] SUCCESS! Saved keys/privkey1.pem
 ```
+
+#### 📸 Proof of Concept (PoC):
+
+![Decrypted C2 Administrator NTLM Hash](./PoC/Screenshot_18.png)
+
+
 
 
 4. **Recover Session Key:** Decrypt the Stage 0 server response (packet `4745`) using the recovered private key (`keys/privkey1.pem`).
