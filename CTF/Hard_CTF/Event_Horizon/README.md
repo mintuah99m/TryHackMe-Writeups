@@ -61,6 +61,8 @@ Figure 1.2: Following the SMTP TCP stream in Wireshark, exposing the Base64-enco
 
 ![SMTP Authentication Stream](./PoC/Screenshot_3.png)
 
+Figure 4: Decoding the captured Base64 string (dG9tLmRvbUBldmVudGhvcml6b24udGht) using CyberChef's From Base64 operation, revealing the plaintext email username (tom.dom@eventhorizon.thm).
+
 ![SMTP Authentication Stream](./PoC/Screenshot_4.png)
 
 ---
