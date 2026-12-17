@@ -74,7 +74,9 @@ Continuing down the same authenticated SMTP TCP stream reveals a phishing email 
 
 * **Findings:** The plain-text body inside the `multipart/mixed` MIME payload contains the attacker's message persuading the victim to inspect the attached file.
 
-![Phishing Email Body](./PoC/02-email-body.png)
+#### 📸 Proof of Concept (PoC):
+
+![SMTP Authentication Stream](./PoC/Screenshot_8.png)
 
 ---
 
