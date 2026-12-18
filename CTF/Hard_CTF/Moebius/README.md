@@ -58,7 +58,10 @@ PORT   STATE SERVICE REASON         VERSION
 
 #### 📸 Proof of Concept (PoC):
 
+![RustScan Output](PoC/rustscan_output.png)
 
+
+![RustScan Output](PoC/rustscan_output.png)
 
 
 Visiting the web application on port 80 reveals a photo album gallery utilizing URL parameters such as `album.php?short_tag=` and `image.php?hash=&path=`.
