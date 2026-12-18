@@ -70,7 +70,7 @@ PORT     STATE SERVICE           REASON          VERSION
 * Using anonymous LDAP bind and SMB Guest access, enumerate and compile a list of valid domain users (`users.txt`).
 
 ```bash
-nxc smb <TARGET_IP> -u 'guest' -p '' --rid-brute
+nxc smb 10.49.130.208 -u 'guest' -p '' --rid-brute
 ```
 
 ---
