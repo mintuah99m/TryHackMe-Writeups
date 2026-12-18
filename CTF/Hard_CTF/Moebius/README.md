@@ -12,6 +12,14 @@
 
 ---
 
+## 📌 Executive Summary
+
+**Moebius** is a hard-difficulty boot-to-root challenge demonstrating how chained web vulnerabilities and misconfigured container privileges can lead to a full host compromise. 
+
+The attack path begins with a **Nested SQL Injection** in a PHP photo gallery application (`album.php`), allowing arbitrary file read via PHP filters. Extracting the application source code exposes an internal `$SECRET_KEY`, which is used to forge valid HMAC-SHA256 signatures for `image.php` and achieve **Remote Code Execution (RCE)** through PHP filter chains. Because standard OS execution functions are restricted via `disable_functions`, a custom shared library is loaded using `putenv()` and `mail()` (`LD_PRELOAD` bypass) to establish a reverse shell inside a Docker container. Finally, leveraging passwordless `sudo` and elevated container capabilities, the host filesystem is mounted directly into the container to inject an SSH key, gain host `root` access, and recover the final flag from the backend MySQL database.
+
+
+
 ## 🔍 1. Reconnaissance & Enumeration
 
 We begin by scanning the target machine for open ports and running services using `rustscan` and `nmap`.
