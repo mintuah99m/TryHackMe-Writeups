@@ -72,6 +72,14 @@ PORT     STATE SERVICE           REASON          VERSION
 ```bash
 nxc smb 10.49.130.208 -u 'guest' -p '' --rid-brute
 ```
+```bash
+nano /etc/hosts
+cat /etc/hosts
+```
+```bash
+nxc smb ad.thm.local -u 'guest' -p '' --shares
+```
+
 
 ---
 
