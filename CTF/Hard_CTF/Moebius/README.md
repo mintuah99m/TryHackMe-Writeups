@@ -64,12 +64,16 @@ PORT   STATE SERVICE REASON         VERSION
 ![RustScan Output](PoC/Screenshot_2.png)
 
 
-
 Visiting the web application on port 80 reveals a photo album gallery utilizing URL parameters such as `album.php?short_tag=` and `image.php?hash=&path=`.
 
-![Web Enumeration](PoC/01_web_enum.png)
+
+#### 📸 Proof of Concept (PoC):
+
+
+![Web Enumeration](PoC/Screenshot_3.png)
 
 ---
+
 
 ## 💉 2. Web Exploitation (Nested SQLi & LFI)
 
