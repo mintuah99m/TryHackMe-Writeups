@@ -32,10 +32,41 @@ An internal penetration test was conducted against the `thm.local` domain to ide
 ## 🚀 Attack Chain & Walkthrough
 
 ### 1. Initial Enumeration
+Port Scan
+
 First, scan the target machine using `RustScan` and `Nmap` to identify open ports and running services.
 ```bash
-rustscan -a <TARGET_IP> -- -sC -sV -oN nmap_scan.txt
+rustscan -a 10.49.130.208 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt 
 ```
+```bash
+nmap -sS -sV -sC -vv -T5 10.49.130.208 -oN scan.txt -A
+```
+***Output***
+
+`PORT     STATE SERVICE           REASON          VERSION
+53/tcp   open  domain?           syn-ack ttl 126
+80/tcp   open  http              syn-ack ttl 126 Microsoft-IIS/10.0
+|_http-server-header: Microsoft-IIS/10.0
+88/tcp   open  kerberos-sec?     syn-ack ttl 126
+135/tcp  open  msrpc?            syn-ack ttl 126
+139/tcp  open  netbios-ssn?      syn-ack ttl 126
+389/tcp  open  ldap?             syn-ack ttl 126
+443/tcp  open  https?            syn-ack ttl 126
+445/tcp  open  microsoft-ds?     syn-ack ttl 126
+464/tcp  open  kpasswd5?         syn-ack ttl 126
+593/tcp  open  ncacn_http        syn-ack ttl 126 Microsoft Windows RPC over HTTP 1.0
+636/tcp  open  ldapssl?          syn-ack ttl 126
+3268/tcp open  globalcatLDAP?    syn-ack ttl 126
+3269/tcp open  globalcatLDAPssl? syn-ack ttl 126
+3389/tcp open  ms-wbt-server?    syn-ack ttl 126
+| ssl-cert: Subject: commonName=ad.thm.local`
+
+
+
+
+
+
+
 * **Findings:** The domain name is `thm.local`, and the Domain Controller is `ad.thm.local`.
 * Using anonymous LDAP bind and SMB Guest access, enumerate and compile a list of valid domain users (`users.txt`).
 
