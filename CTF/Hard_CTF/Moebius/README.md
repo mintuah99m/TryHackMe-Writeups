@@ -1,6 +1,6 @@
 # TryHackMe: Moebius — Walkthrough & Writeup
 
-![Room Banner](PoC/banner.png)
+![Room Banner](PoC/618b3fa52f0acc0061fb0172-1745604689231.png)
 
 ## 📋 Room Information
 - **Platform:** TryHackMe
