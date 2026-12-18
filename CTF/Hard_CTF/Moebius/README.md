@@ -45,7 +45,7 @@ rustscan -a 10.49.160.99 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 ```
 
 ### Scan Results
-
+```bash
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.9p1 (protocol 2.0)
 80/tcp open  http    syn-ack ttl 61 Apache httpd 2.4.62 ((Debian))
@@ -53,6 +53,7 @@ PORT   STATE SERVICE REASON         VERSION
 | http-methods: 
 |_  Supported Methods: GET HEAD POST OPTIONS
 |_http-title: Image Grid
+```
 Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
 
 
