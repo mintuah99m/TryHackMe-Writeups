@@ -1,6 +1,6 @@
 #  TryHackMe: Operation Endgame Write-up
 
-![Room Banner](PoC/618b3fa52f0acc0061fb0172-1745604689231.png)
+![Room Banner](PoC/63c131e50a24c3005eb34678-1716506240703.png)
 
 ## 📋 Room Information
 - **Platform:** TryHackMe
