@@ -75,6 +75,7 @@ nxc smb 10.49.130.208 -u 'guest' -p '' --rid-brute
 ```bash
 nano /etc/hosts
 cat /etc/hosts
+(10.49.130.208 ad.thm.local thm.local)
 ```
 ```bash
 nxc smb ad.thm.local -u 'guest' -p '' --shares
