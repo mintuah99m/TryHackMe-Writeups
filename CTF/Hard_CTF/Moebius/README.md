@@ -8,9 +8,25 @@
 - **Difficulty:** Hard
 - **Category / Domain:**  Web Exploitation, Privilege Escalation, Container Escape
 - **Author:** MD.SYFUL HAQUE
-- **Tools Used:** `impacket-secretsdump`, `hashcat`, `impacket-dpapi` / `dpapick3`, `cryptsetup` / `VeraCrypt`
+- **Tools Used:** `RustScan`, `Nmap`, `Python`, `php_filter_chain_generator.py`, `GCC`, `Netcat`, `SSH`, `and MySQL`
 
 ---
+
+## 🛠️ Tools Used & Environment
+
+* **Reconnaissance & Scanning:**
+  * `rustscan` / `nmap` — Fast port discovery and service enumeration.
+  * `curl` / Web Browser — Inspecting HTTP endpoints, parameters, and responses.
+* **Web Exploitation & RCE:**
+  * `xxd` / Python — Hex-encoding Nested SQL Injection payloads and generating valid HMAC-SHA256 signatures.
+  * `php_filter_chain_generator.py` — Generating PHP filter chain payloads for arbitrary code execution via LFI.
+  * `gcc` — Compiling the custom malicious shared object (`shell.so`) for the `LD_PRELOAD` `disable_functions` bypass.
+  * `netcat` (`nc`) — Catching the incoming reverse shell connection.
+* **Privilege Escalation & Post-Exploitation:**
+  * `sudo` & `mount` — Escalating privileges inside the Docker container and mounting the host disk partition (`/dev/nvme0n1p1`).
+  * `ssh-keygen` & `ssh` — Generating an SSH key pair to inject into the host's `authorized_keys` and logging in as `root`.
+  * `mysql` — Querying the backend database on the host to retrieve the final root flag.
+
 
 ## 📌 Executive Summary
 
