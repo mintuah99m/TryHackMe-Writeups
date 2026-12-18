@@ -43,7 +43,8 @@ nmap -sS -sV -sC -vv -T5 10.49.130.208 -oN scan.txt -A
 ```
 ***Output***
 
-`PORT     STATE SERVICE           REASON          VERSION
+```bash
+PORT     STATE SERVICE           REASON          VERSION
 53/tcp   open  domain?           syn-ack ttl 126
 80/tcp   open  http              syn-ack ttl 126 Microsoft-IIS/10.0
 |_http-server-header: Microsoft-IIS/10.0
@@ -59,10 +60,8 @@ nmap -sS -sV -sC -vv -T5 10.49.130.208 -oN scan.txt -A
 3268/tcp open  globalcatLDAP?    syn-ack ttl 126
 3269/tcp open  globalcatLDAPssl? syn-ack ttl 126
 3389/tcp open  ms-wbt-server?    syn-ack ttl 126
-| ssl-cert: Subject: commonName=ad.thm.local`
-
-
-
+| ssl-cert: Subject: commonName=ad.thm.local
+```
 
 
 
