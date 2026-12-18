@@ -45,6 +45,7 @@ rustscan -a 10.49.160.99 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 ```
 
 ### Scan Results
+
 ```bash
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.9p1 (protocol 2.0)
@@ -54,7 +55,10 @@ PORT   STATE SERVICE REASON         VERSION
 |_  Supported Methods: GET HEAD POST OPTIONS
 |_http-title: Image Grid
 ```
-Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+
+#### 📸 Proof of Concept (PoC):
+
+
 
 
 Visiting the web application on port 80 reveals a photo album gallery utilizing URL parameters such as `album.php?short_tag=` and `image.php?hash=&path=`.
