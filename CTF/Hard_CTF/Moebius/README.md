@@ -3,10 +3,12 @@
 ![Room Banner](PoC/banner.png)
 
 ## 📋 Room Information
-* **Platform:** [TryHackMe](https://tryhackme.com)
-* **Room Name:** Moebius
-* **Category:** Web Exploitation, Privilege Escalation, Container Escape
-* **Difficulty:** Hard
+- **Platform:** TryHackMe
+- **Room Name:**  Moebius
+- **Difficulty:** Hard
+- **Category / Domain:**  Web Exploitation, Privilege Escalation, Container Escape
+- **Author:** MD.SYFUL HAQUE
+- **Tools Used:** `impacket-secretsdump`, `hashcat`, `impacket-dpapi` / `dpapick3`, `cryptsetup` / `VeraCrypt`
 
 ---
 
