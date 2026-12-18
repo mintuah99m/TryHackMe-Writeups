@@ -1,18 +1,25 @@
-# 🛡️ TryHackMe: Operation Endgame Write-up
+#  TryHackMe: Operation Endgame Write-up
 
-## 📌 Room Overview
-* **Platform:** TryHackMe
-* **Room Name:** [Operation Endgame](https://tryhackme.com/room/operationendgame)
-* **Category:** Active Directory Exploitation
-* **Difficulty:** Hard
-* **Estimated Time:** 60 minutes
+![Room Banner](PoC/618b3fa52f0acc0061fb0172-1745604689231.png)
 
+## 📋 Room Information
+- **Platform:** TryHackMe
+- **Room Name:** Operation Endgame
+- **Difficulty:** Hard
+- **Category / Domain:** Active Directory Exploitation
+- **Author:** MD.SYFUL HAQUE
+- **Tools Used:** `RustScan` | `Nmap` | `enum4linux-ng` | `NetExec (nxc)` | `ldapsearch` | `Impacket` | `bloodyAD` | `BloodHound` | `John the Ripper` | `Hashcat` | `xFreeRDP`
 ---
 
 ## 🎯 Scenario & Objective
 The primary objective of this challenge is to identify misconfigurations within an **Active Directory (`thm.local`)** environment and escalate privileges step-by-step to gain full control over the **Domain Controller (`ad.thm.local`)**.
 
 ---
+
+## 📋 Executive Summary
+An internal penetration test was conducted against the `thm.local` domain to identify privilege escalation paths. Initial access was achieved via anonymous SMB/LDAP enumeration and Kerberoasting using Guest privileges, followed by password spraying and a `GenericWrite` ACL abuse (`Targeted Kerberoasting`) to compromise a privileged user. Hardcoded credentials discovered in a local PowerShell script (`C:\Scripts\syncer.ps1`) ultimately led to full **Domain Controller** compromise.
+
+
 
 ## 🛠️ Tools Used
 * **Enumeration:** `RustScan`, `Nmap`, `enum4linux-ng`, `NetExec (nxc)` / `CrackMapExec`, `ldapsearch`
