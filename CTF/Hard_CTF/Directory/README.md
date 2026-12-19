@@ -77,7 +77,7 @@ tshark -r traffic-1725627206938.pcap -c 4000 -T fields -e tcp.srcport -Y "tcp.fl
 Inspecting SMB/Kerberos/HTTP traffic reveals valid domain usernames tested by the attacker. Using `Krb5RoastParser` on the captured PCAP file (`traffic-1725627206938.pcap`), an AS-REP hash was extracted for the foothold account.
 
 * **Valid Usernames Found:** `larry.doe`, `user2`, `user3`, `user4` *(Update remaining usernames from SMB/HTTP traffic)*
-* **Foothold Account (`directory.thm\\username`):** `directory.thm\\larry.doe`
+* **Foothold Account (`directory.thm\username`):** `directory.thm\larry.doe`
 
 #### Command Used (Kerberos AS-REP Extraction)
 ```bash
