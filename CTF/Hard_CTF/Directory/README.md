@@ -153,6 +153,32 @@ john --wordlist=/usr/share/wordlists/rockyou.txt larry_asrep.hash
 ### 5. Post-Exploitation & Executed Commands
 Following the TCP/SMB/WinRM/HTTP streams after authentication reveals the commands executed by the attacker on the compromised host.
 
+```bash
+python3 winrm_decrypt.py -p 'Password1!' traffic-1725627206938.pcap > output.txt
+cat output.txt
+head output.txt
+tail output.txt
+```
+#### Extracting Encoded Arguments
+
+```bash
+grep -oP '(?<=<rsp:Arguments>).*?(?=</rsp:Arguments>)' output.txt > encoded_arguments.txt
+cat encoded_arguments.txt
+head encoded_arguments.txt
+tail encoded_arguments.txt
+```
+
+![Extract Encoded Arguments](PoC/step5_extract_arguments.png)
+
+
+
+
+
+
+
+
+
+
 * **Command 1:** `[First Command]`
 * **Command 2:** `[REDACTED_SECOND_COMMAND]`
 * **Command 3:** `[REDACTED_THIRD_COMMAND]`
