@@ -141,13 +141,13 @@ or
 john --wordlist=/usr/share/wordlists/rockyou.txt larry_asrep.hash 
 ```
 
-#### Proof of Concept (PoC)
+#### Proof of Concept (PoC):
 
-![Hashcat Cracked Password Screenshot](PoC/step3_hashcat_crack.png)
+![Hashcat Cracked Password Screenshot](PoC/Screenshot_5.png)
 
-![Hashcat Cracked Password Screenshot](PoC/step3_hashcat_crack.png)
+![Hashcat Cracked Password Screenshot](PoC/Screenshot_6.png)
 
-![John the Ripper Cracked Password Screenshot](PoC/step3_john_crack.png)
+![John the Ripper Cracked Password Screenshot](PoC/Screenshot_9.png)
 
 
 ### 5. Post-Exploitation & Executed Commands
