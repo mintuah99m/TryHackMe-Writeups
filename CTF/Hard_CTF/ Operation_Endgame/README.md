@@ -134,9 +134,15 @@ nxc ldap ad.thm.local -u 'cody_roy' -p 'MKO)mko0' --users | grep "LDAP" | awk '{
 
 ![Kerberoasting via Guest Account](./PoC/nxc_ldap_kerberoasting.png)
 
+Figure X: Performing unauthenticated/Guest LDAP Kerberoasting using NetExec (nxc) to request and dump TGS service ticket hashes.
+
 ![Kerberoasting Hash Cracked via John the Ripper](PoC/kerberoasting_hash_cracked.png)
 
+Figure X: Cracking the Kerberoastable TGS hash using John the Ripper and rockyou.txt wordlist.
+
 ![LDAP Domain User Enumeration using NetExec](PoC/ldap_user_enumeration.png)
+
+Figure X: Enumerating Active Directory domain users via LDAP using NetExec (nxc) and saving the parsed list to users.txt.
 
 
 ### 4. Lateral Movement & Domain Admin Access (RDP to Domain Admin)
