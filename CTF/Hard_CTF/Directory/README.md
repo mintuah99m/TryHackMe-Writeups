@@ -3,12 +3,14 @@
 
 ![Room Banner](PoC/banner.png)
 
-## 📌 Room Information
-* **Room Name:** Directory
-* **Platform:** TryHackMe
-* **Difficulty:** Hard
-* **Category:** Digital Forensics & Incident Response (DFIR) / Network Forensics
-* **Room Link:** `https://tryhackme.com`
+
+## 📋 Room Information
+- **Platform:** TryHackMe
+- **Room Name:** Directory
+- **Difficulty:** Hard
+- **Category / Domain:** Digital Forensics & Incident Response (DFIR) / Network Forensics
+- **Author:** MD.SYFUL HAQUE
+- **Tools Used:** `Wireshark` | `Tshark` | `Hashcat` | `Python (decrypt_winrm.py)` | `CyberChef`
 
 ---
 
@@ -21,6 +23,20 @@ Our goal is to analyze the provided packet capture (`traffic.pcap`) to reconstru
 * **MD5 Checksum:** `23393189b3cb22f7ac01ce10427886de`
 
 ---
+
+## 📋 Executive Summary
+
+An incident response investigation was conducted following a suspected security breach at a small music company, where Art Director Larry discovered an unauthorized note on his desktop. Due to the absence of endpoint detection tools, forensic analysis relied entirely on a captured network packet trace (`traffic.pcap`) collected prior to system isolation.
+
+### Key Findings & Attack Chain
+1. **Reconnaissance:** The threat actor initiated the attack by performing a network port scan against the target Domain Controller/server (`10.0.2.74`) to map exposed Active Directory and remote management services.
+2. **User Enumeration & AS-REP Roasting:** By querying the Kerberos service, the attacker enumerated four valid domain accounts and identified an account (`directory.thm\larry.doe`) vulnerable to **AS-REP Roasting** (Kerberos pre-authentication disabled).
+3. **Credential Compromise:** The attacker captured the encrypted AS-REP ticket hash from the network traffic and cracked it offline to obtain the user's plaintext password.
+4. **Remote Execution & Post-Exploitation:** Leveraging the compromised credentials, the attacker established an authenticated **Windows Remote Management (WinRM)** session over HTTP (`port 5985`) and executed Base64-encoded PowerShell commands to enumerate the system and drop the final artifact.
+
+### Impact & Remediation Priority
+The compromise of a valid domain user account allowed the threat actor to achieve remote code execution via WinRM. Immediate remediation requires enforcing **Kerberos Pre-Authentication** across all Active Directory accounts, resetting compromised credentials, enforcing strong password policies, and restricting WinRM access to authorized administrative subnets.
+
 
 ## 🛠️ Tools Used
 * **Wireshark** – Packet inspection, stream following, and traffic filtering
