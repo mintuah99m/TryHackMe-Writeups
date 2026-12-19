@@ -61,7 +61,7 @@ tshark -r traffic-1725627206938.pcap -c 4000 -T fields -e tcp.srcport -Y "tcp.fl
 ```
 
 
-* **Open Ports Identified:** `[Insert Open Ports, 53,80,88,135,139,389,443,445,464,593,636,3268,3269,5357]`
+* **Open Ports Identified:** `[53,80,88,135,139,389,443,445,464,593,636,3268,3269,5357]`
 
 ![Open Ports Screenshot](PoC/01_open_ports.png)
 
