@@ -93,22 +93,29 @@ python3 krb5_roast_parser.py ../traffic-1725627206938.pcap as_rep
 
 ---
 
-### 3. Credential Capture & Hash Cracking
-Analyzing the authentication handshake (such as NTLMSSP over SMB/HTTP) exposes a captured challenge-response hash for the compromised user.
+### 3. AS-REP Hash Cracking & Password Recovery
 
-* **Captured Hash (Last 30 Characters):** `...[REDACTED_LAST_30_CHARS]`
+After extracting the Kerberos AS-REP hash (`$krb5asrep$23$`) for the `larry.doe` account, an offline dictionary attack was performed using `Hashcat` (or `John the Ripper`) with the `rockyou.txt` wordlist to recover the plaintext password.
 
-Using **Hashcat** (Mode `5600` for NetNTLMv2) with `rockyou.txt`:
+* **Target Account:** `directory.thm\\larry.doe`
+* **Hash Type:** Kerberos 5, etype 23, AS-REP (Hashcat Mode: `18200`)
+* **Recovered Password:** `Password1!` *(Update with cracked password)*
+
+#### Command Used (Hashcat)
 
 ```bash
-hashcat -m 5600 captured_hash.txt /usr/share/wordlists/rockyou.txt
+python3 krb5_roast_parser.py ../traffic-1725627206938.pcap as_rep > larry_asrep.hash
+```
+Then
+```bash
+hashcat -m 18200 larry_asrep.hash /usr/share/wordlists/rockyou.txt
 ```
 
-* **Cracked Password:** `[REDACTED_PASSWORD]`
+#### Proof of Concept (PoC)
+![Hashcat Cracked Password Screenshot](PoC/step3_hashcat_crack.png)
 
-![Hash Cracking Screenshot](PoC/03_hash_cracked.png)
 
----
+
 
 ### 4. Post-Exploitation & Executed Commands
 Following the TCP/SMB/WinRM/HTTP streams after authentication reveals the commands executed by the attacker on the compromised host.
