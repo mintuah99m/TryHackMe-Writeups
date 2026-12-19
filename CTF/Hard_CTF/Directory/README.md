@@ -164,7 +164,7 @@ tail output.txt
 
 #### Proof of Concept (PoC):
 
-![Decrypt WinRM Traffic](PoC/step4_decrypt_winrm.png)
+![Decrypt WinRM Traffic](PoC/Screenshot_19.png)
 
 
 #### Extracting Encoded Arguments
@@ -178,8 +178,9 @@ tail encoded_arguments.txt
 
 #### Proof of Concept (PoC):
 
-![Extract Encoded Arguments](PoC/step5_extract_arguments.png)
+![Extract Encoded Arguments](PoC/Screenshot_17.png)
 
+![Extract Encoded Arguments](PoC/Screenshot_18.png)
 
 #### Decoding Base64 Arguments
 
