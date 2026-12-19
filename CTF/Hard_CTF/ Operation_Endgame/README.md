@@ -65,14 +65,14 @@ PORT     STATE SERVICE           REASON          VERSION
 
 #### 📸 Proof of Concept (PoC):
 
- ![Nmap Scan](./PoC/nmap.png)
-*Figure X: Performing an initial Nmap scan to identify open ports and running services on the target host.*
+ ![Nmap Scan](./PoC/Screenshot_1.png)
+*Figure 1.1: Performing an initial Nmap scan to identify open ports and running services on the target host.*
 
- ![Nmap Scan](./PoC/nmap.png)
-*Figure Y: Running Nmap service version detection (-sV) and default scripts (-sC) to enumerate Active Directory services.*
+ ![Nmap Scan](./PoC/Screenshot_2.png)
+*Figure 1.2: Running Nmap service version detection (-sV) and default scripts (-sC) to enumerate Active Directory services.*
  
- ![Nmap Scan](./PoC/nmap.png)
-*Figure Z: Reviewing additional open ports and Nmap script output confirming the target domain name (ad.thm.local).*
+ ![Nmap Scan](./PoC/Screenshot_3.png)
+*Figure 1.3: Reviewing additional open ports and Nmap script output confirming the target domain name (ad.thm.local).*
 
 
 * **Findings:** The domain name is `thm.local`, and the Domain Controller is `ad.thm.local`.
@@ -95,17 +95,17 @@ nxc ldap ad.thm.local -u 'guest' -p ''
 ---
 #### 📸 Proof of Concept (PoC):
 
-![SMB RID Brute-Force](./PoC/smb_rid_brute.png)
-*Figure X: Enumerating Active Directory domain users and groups via SMB RID brute-forcing using NetExec (nxc).*
+![SMB RID Brute-Force](./PoC/Screenshot_4.png)
+*Figure 1.4: Enumerating Active Directory domain users and groups via SMB RID brute-forcing using NetExec (nxc).*
 
-![Edit /etc/hosts using nano](./PoC/nano_etc_hosts.png)
-*Figure X: Adding the target domain controller IP and hostname (ad.thm.local) to the local /etc/hosts file for proper DNS resolution.*
+![Edit /etc/hosts using nano](./PoC/Screenshot_5.png)
+*Figure 1.5: Adding the target domain controller IP and hostname (ad.thm.local) to the local /etc/hosts file for proper DNS resolution.*
 
-![SMB Share Enumeration via Guest](./PoC/nxc_smb_guest_shares.png)
-*Figure X: Enumerating accessible SMB shares on the target host using a Guest account via NetExec (nxc).*
+![SMB Share Enumeration via Guest](./PoC/Screenshot_6.png)
+*Figure 1.6: Enumerating accessible SMB shares on the target host using a Guest account via NetExec (nxc).*
 
-![LDAP Anonymous/Guest Bind Check](./PoC/nxc_ldap_guest_bind.png)
-*Figure X: Testing for anonymous and Guest LDAP bind access on the domain controller using NetExec (nxc).*
+![LDAP Anonymous/Guest Bind Check](./PoC/Screenshot_7.png)
+*Figure 1.7: Testing for anonymous and Guest LDAP bind access on the domain controller using NetExec (nxc).*
 
 
 ### 2. Initial Access (Kerberoasting & Password Spraying)
@@ -137,20 +137,20 @@ nxc ldap ad.thm.local -u 'cody_roy' -p 'MKO)mko0' --users | grep "LDAP" | awk '{
 
 #### 📸 Proof of Concept (PoC):
 
-![Kerberoasting via Guest Account](./PoC/nxc_ldap_kerberoasting.png)
+![Kerberoasting via Guest Account](./PoC/Screenshot_8.png)
 
-*Figure X: Performing unauthenticated/Guest LDAP Kerberoasting using NetExec (nxc) to request and dump TGS service ticket hashes.*
+*Figure 2.1: Performing unauthenticated/Guest LDAP Kerberoasting using NetExec (nxc) to request and dump TGS service ticket hashes.*
 
-![Kerberoasting Hash Cracked via John the Ripper](PoC/kerberoasting_hash_cracked.png)
+![Kerberoasting Hash Cracked via John the Ripper](PoC/Screenshot_9.png)
 
-*Figure X: Cracking the Kerberoastable TGS hash using John the Ripper and rockyou.txt wordlist.*
+*Figure 2.2: Cracking the Kerberoastable TGS hash using John the Ripper and rockyou.txt wordlist.*
 
-![LDAP Domain User Enumeration using NetExec](PoC/ldap_user_enumeration.png)
+![LDAP Domain User Enumeration using NetExec](PoC/Screenshot_12.png)
 
-*Figure X: Enumerating Active Directory domain users via LDAP using NetExec (nxc) and saving the parsed list to users.txt.*
+*Figure 2.3: Enumerating Active Directory domain users via LDAP using NetExec (nxc) and saving the parsed list to users.txt.*
 
 
-### 4. Lateral Movement & Domain Admin Access (RDP to Domain Admin)
+### 3. Lateral Movement & Domain Admin Access (RDP to Domain Admin)
 Install `xFreeRDP` (if not already installed) and log into the target machine via RDP using `jerri_lancaster`'s credentials:
 ```bash
 apt install freerdp3-x11
@@ -169,13 +169,13 @@ type C:\Users\Administrator\Desktop\flag.txt.txt
 
 #### 📸 Proof of Concept (PoC):
 
-![Establishing RDP Session using xfreerdp](PoC/rdp_access_jerri_lancaster.png)
+![Establishing RDP Session using xfreerdp](PoC/Screenshot_13.png)
 
-*Figure X: Connecting to the target host via RDP using xfreerdp with valid credentials for user jerri_lancaster.*
+*Figure 3.1: Connecting to the target host via RDP using xfreerdp with valid credentials for user jerri_lancaster.*
 
-![SYSTEM Shell via smbexec and Root Flag](PoC/smbexec_admin_flag.png)
+![SYSTEM Shell via smbexec and Root Flag](PoC/Screenshot_14.png)
 
-*Figure X: Gaining semi-interactive SYSTEM shell via Impacket's smbexec.py and retrieving the Administrator flag.*
+*Figure 3.2: Gaining semi-interactive SYSTEM shell via Impacket's smbexec.py and retrieving the Administrator flag.*
 
 ---
 
