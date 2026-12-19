@@ -48,7 +48,7 @@ The compromise of a valid domain user account allowed the threat actor to achiev
 
 ## 🔍 Investigation & Walkthrough
 
-### 1. Reconnaissance & Initial Open Ports
+### 🚩 First Flag 1. Reconnaissance & Initial Open Ports
 Filtering out the initial SYN scan noise in Wireshark (`tcp.flags.syn == 1 and tcp.flags.ack == 1`) reveals the open ports on the target machine (`10.0.2.74`):
 
 ```text
@@ -72,7 +72,7 @@ tshark -r traffic-1725627206938.pcap -c 4000 -T fields -e tcp.srcport -Y "tcp.fl
 
 ---
 
-### 2. User Enumeration & Foothold Account
+### 🚩 2nd Flag 2. User Enumeration & Foothold Account
 
 Inspecting SMB/Kerberos/HTTP traffic reveals valid domain usernames tested by the attacker. Using `Krb5RoastParser` on the captured PCAP file (`traffic-1725627206938.pcap`), an AS-REP hash was extracted for the foothold account.
 
@@ -93,7 +93,31 @@ python3 krb5_roast_parser.py ../traffic-1725627206938.pcap as_rep
 
 ---
 
-### 3. AS-REP Hash Cracking & Password Recovery
+
+### 🚩 3rd Flag 3: AS-REP Roasting Hash Extraction
+
+The packet capture file (`traffic-1725627206938.pcap`) was analyzed to extract **AS-REP Roasting** hashes.
+
+#### 🔍 Command Used:
+```bash
+python3 krb5_roast_parser.py ../traffic-1725627206938.pcap as_rep
+```
+
+#### 📄 Extracted Hashes:
+
+```bash
+$krb5asrep$23$larry.doe@DIRECTORY.THM:9599e2beedd8cf7a66b7503ecdd8766c$8c768439deb9f6a20a27b8a0ab448f32f85eff02728223adee0b6012932b4476970897de488f5ada58aaef2e84cc0bec94627507f5c3b0757eda541bda3d74103371f5fcc66d89b8451ca9d9a533f70f972f3beab974340bf2c3b50c8e2adb3a68a2b80ad7998ba9a79d7471a96449011231589d9e4fbb2babcf479c369d607c31725a5c22593f98364ed816e140f1ec7c62bce3f6d4edbf93f0073d633000a12c6f158a980be55ee4154c6aed6550458fd6f357648811a4a55c1189c652b8fc203104be9494913fd8ca9b3189b9e113bd62e76eb8bf2e7cdbd6aeacb1112e2070087fb820f2f0a04c5e6162d76a6e4b756bfa9ff98953c790b12c7408ff56678493
+$krb5asrep$23$larry.doe@DIRECTORY.THM:f8716efbaa984508ddde606756441480$805ab8be8cfb018a282718f7c040cd43924c6f9afeb6171230bbd3dccc79294dcf2f877a44c1a0981aadb7bb7a9510dd52d8dda4039ef4dcb444f18c9902be1623035e10aebf16ce4bdf5f7064f480e67e96ec2eb32bad95c5a1247bd7a241273fe80e281f4e6a99926f7969fcf803190c7096b947a33407f8578d4c0fb8b52d2aa8d0405a44b72bd21e014563cb71e82aee0e12538d0d440c930b98abf766e18ddc99a964e6e812ecf8dc8994a912a02074d40e5e6906915c1d216653d45df88636b51656f2c37de2020a2fd86ee7ecf6f0afe3f509fd31144e1573f9587155616532b664cd0b50cda8d4ba469f
+```
+
+#### 🎯 Flag 3 (Highlighted Portion):
+```text
+55616532b664cd0b50cda8d4ba469f
+```
+
+
+
+### 🚩 4th Flag 4. AS-REP Hash Cracking & Password Recovery
 
 After extracting the Kerberos AS-REP hash (`$krb5asrep$23$`) for the `larry.doe` account, an offline dictionary attack was performed using `Hashcat` (or `John the Ripper`) with the `rockyou.txt` wordlist to recover the plaintext password.
 
@@ -110,6 +134,10 @@ Then
 ```bash
 hashcat -m 18200 larry_asrep.hash /usr/share/wordlists/rockyou.txt
 ```
+or
+```bash
+john --wordlist=/usr/share/wordlists/rockyou.txt larry_asrep.hash 
+```
 
 #### Proof of Concept (PoC)
 ![Hashcat Cracked Password Screenshot](PoC/step3_hashcat_crack.png)
@@ -117,7 +145,7 @@ hashcat -m 18200 larry_asrep.hash /usr/share/wordlists/rockyou.txt
 
 
 
-### 4. Post-Exploitation & Executed Commands
+### 5. Post-Exploitation & Executed Commands
 Following the TCP/SMB/WinRM/HTTP streams after authentication reveals the commands executed by the attacker on the compromised host.
 
 * **Command 1:** `[First Command]`
