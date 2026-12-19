@@ -203,7 +203,7 @@ grep -a '<S N="V">' arguments.txt | awk -F'[<>]' '{print \$3}'
 
 #### Proof of Concept (PoC):
 
-![Extract Decoded Values](PoC/Screenshot_14.png)
+![Extract Decoded Values](PoC/Screenshot_15.png)
 
 
 
