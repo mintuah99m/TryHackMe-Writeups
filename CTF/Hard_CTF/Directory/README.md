@@ -53,7 +53,7 @@ Filtering out the initial SYN scan noise in Wireshark (`tcp.flags.syn == 1 and t
 
 ```text
 # Example Wireshark Display Filter
-ip.src == 10.0.2.74 && tcp.flags.syn == 1 && tcp.flags.ack == 1
+ip.src == 10.0.2.74 && tcp.flags.syn && tcp.flags.ack
 ```
 ```bash
 # Terminal
