@@ -171,6 +171,17 @@ tail encoded_arguments.txt
 ![Extract Encoded Arguments](PoC/step5_extract_arguments.png)
 
 
+#### Decoding Base64 Arguments
+
+```bash
+while read line; do
+  echo "\$line" | base64 --decode >> arguments.txt
+  echo "" >> arguments.txt
+done < encoded_arguments.txt
+```
+
+
+![Decode Base64 Arguments](PoC/step6_decode_arguments.png)
 
 
 
