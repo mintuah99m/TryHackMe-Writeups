@@ -192,7 +192,7 @@ done < encoded_arguments.txt
 
 #### Proof of Concept (PoC):
 
-![Decode Base64 Arguments](PoC/step6_decode_arguments.png)
+![Decode Base64 Arguments](PoC/Screenshot_16.png)
 
 
 #### Extracting Decoded Values
