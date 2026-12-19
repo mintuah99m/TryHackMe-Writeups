@@ -112,6 +112,7 @@ $krb5asrep$23$larry.doe@DIRECTORY.THM:f8716efbaa984508ddde606756441480$805ab8be8
 
 ***Flag*** 3 : `55616532b664cd0b50cda8d4ba469f`
 
+
 #### 📸 Proof of Concept (PoC):
 
 ![Foothold User Screenshot](PoC/Screenshot_10.png)
