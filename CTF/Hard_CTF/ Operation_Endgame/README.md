@@ -94,13 +94,16 @@ nxc ldap ad.thm.local -u 'guest' -p ''
 #### 📸 Proof of Concept (PoC):
 
 ![SMB RID Brute-Force](./PoC/smb_rid_brute.png)
+*Figure X: Enumerating Active Directory domain users and groups via SMB RID brute-forcing using NetExec (nxc).*
 
 ![Edit /etc/hosts using nano](./PoC/nano_etc_hosts.png)
+*Figure X: Adding the target domain controller IP and hostname (ad.thm.local) to the local /etc/hosts file for proper DNS resolution.*
 
 ![SMB Share Enumeration via Guest](./PoC/nxc_smb_guest_shares.png)
+*Figure X: Enumerating accessible SMB shares on the target host using a Guest account via NetExec (nxc).*
 
 ![LDAP Anonymous/Guest Bind Check](./PoC/nxc_ldap_guest_bind.png)
-
+*Figure X: Testing for anonymous and Guest LDAP bind access on the domain controller using NetExec (nxc).*
 
 
 ### 2. Initial Access (Kerberoasting & Password Spraying)
