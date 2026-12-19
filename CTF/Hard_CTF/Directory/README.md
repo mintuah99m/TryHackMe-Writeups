@@ -83,6 +83,10 @@ Inspecting SMB/Kerberos/HTTP traffic reveals valid domain usernames tested by th
 ```bash
 python3 krb5_roast_parser.py ../traffic-1725627206938.pcap as_rep
 ```
+```bash
+#Terminal Command
+tshark -r traffic-1725627206938.pcap -Y "kerberos" -T fields -e kerberos.CNameString -e kerberos.crealm
+```
 
 #### 📸 Proof of Concept (PoC):
 
@@ -90,6 +94,8 @@ python3 krb5_roast_parser.py ../traffic-1725627206938.pcap as_rep
 ![Foothold User Screenshot](PoC/Screenshot_3.png)
 
 ![Foothold User Screenshot](PoC/Screenshot_4.png)
+
+![Foothold User Screenshot](PoC/Screenshot_20.png)
 
 ---
 
