@@ -1,7 +1,7 @@
 
 # TryHackMe: Directory — Network Forensics & DFIR Writeup
 
-![Room Banner](PoC/banner.png)
+![Room Banner](PoC/618b3fa52f0acc0061fb0172-1747083914218.png)
 
 
 ## 📋 Room Information
