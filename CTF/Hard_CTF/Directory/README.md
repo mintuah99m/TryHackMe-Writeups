@@ -203,7 +203,7 @@ grep -a '<S N="V">' arguments.txt | awk -F'[<>]' '{print \$3}'
 
 #### Proof of Concept (PoC):
 
-![Extract Decoded Values](PoC/step7_extract_values.png)
+![Extract Decoded Values](PoC/Screenshot_14.png)
 
 
 
@@ -226,7 +226,7 @@ Tracing the final data exfiltration or command output stream reveals the hidden 
 
 #### Proof of Concept (PoC):
 
-![Flag Screenshot](PoC/05_flag.png)
+![Flag Screenshot](PoC/Screenshot_14.png)
 
 ---
 
