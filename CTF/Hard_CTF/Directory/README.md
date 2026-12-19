@@ -214,7 +214,7 @@ grep -a '<S N="V">' arguments.txt | awk -F'[<>]' '{print \$3}'
 
 #### Proof of Concept (PoC):
 
-![Executed Commands Screenshot](PoC/04_commands.png)
+![Executed Commands Screenshot](PoC/Screenshot_13.png)
 
 ---
 
