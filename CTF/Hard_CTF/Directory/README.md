@@ -87,9 +87,9 @@ python3 krb5_roast_parser.py ../traffic-1725627206938.pcap as_rep
 #### 📸 Proof of Concept (PoC):
 
 
-![Foothold User Screenshot](screenshots/Screenshot_3.png)
+![Foothold User Screenshot](PoC/Screenshot_3.png)
 
-![Foothold User Screenshot](screenshots/Screenshot_4.png)
+![Foothold User Screenshot](PoC/Screenshot_4.png)
 
 ---
 
