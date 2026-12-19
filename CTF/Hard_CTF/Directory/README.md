@@ -184,9 +184,13 @@ done < encoded_arguments.txt
 ![Decode Base64 Arguments](PoC/step6_decode_arguments.png)
 
 
+#### Extracting Decoded Values
 
+```bash
+grep -a '<S N="V">' arguments.txt | awk -F'[<>]' '{print \$3}'
+```
 
-
+![Extract Decoded Values](PoC/step7_extract_values.png)
 
 
 
