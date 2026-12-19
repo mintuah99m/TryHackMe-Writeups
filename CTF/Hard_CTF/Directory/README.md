@@ -115,7 +115,7 @@ $krb5asrep$23$larry.doe@DIRECTORY.THM:f8716efbaa984508ddde606756441480$805ab8be8
 
 #### 📸 Proof of Concept (PoC):
 
-![AS-REP Roasting Hash Extraction](PoC/Screenshot_10.png)
+![AS-REP Roasting Hash Extraction](PoC/Screenshot_11.png)
 
 
 
