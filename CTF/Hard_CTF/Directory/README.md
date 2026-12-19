@@ -218,7 +218,7 @@ grep -a '<S N="V">' arguments.txt | awk -F'[<>]' '{print \$3}'
 
 ---
 
-### 5. Flag Retrieval
+### 6. Flag Retrieval
 Tracing the final data exfiltration or command output stream reveals the hidden flag left by the attacker.
 
 * **Flag:** `THM{Ya_G0t_*******}`
@@ -234,3 +234,18 @@ Tracing the final data exfiltration or command output stream reveals the hidden 
 1. **Disable NTLMv1/NTLMv2 Relay & Enforce SMB Signing:** Prevent credential interception and relay attacks across the internal network.
 2. **Enforce Strong Password Policies:** Implement complex passwords and account lockout policies to prevent offline dictionary attacks.
 3. **Network Segmentation & Monitoring:** Deploy an EDR/SIEM solution alongside firewalls to detect and block anomalous port scanning and lateral movement.
+
+
+
+## ⚠️ Disclaimer
+> This write-up is documented strictly for educational purposes and authorized security research within the TryHackMe lab environment.
+
+
+
+
+
+
+
+
+
+
