@@ -66,11 +66,13 @@ PORT     STATE SERVICE           REASON          VERSION
 #### 📸 Proof of Concept (PoC):
 
  ![Nmap Scan](./PoC/nmap.png)
+*Figure X: Performing an initial Nmap scan to identify open ports and running services on the target host.*
 
  ![Nmap Scan](./PoC/nmap.png)
+*Figure Y: Running Nmap service version detection (-sV) and default scripts (-sC) to enumerate Active Directory services.*
  
  ![Nmap Scan](./PoC/nmap.png)
-
+*Figure Z: Reviewing additional open ports and Nmap script output confirming the target domain name (ad.thm.local).*
 
 
 * **Findings:** The domain name is `thm.local`, and the Domain Controller is `ad.thm.local`.
@@ -137,15 +139,15 @@ nxc ldap ad.thm.local -u 'cody_roy' -p 'MKO)mko0' --users | grep "LDAP" | awk '{
 
 ![Kerberoasting via Guest Account](./PoC/nxc_ldap_kerberoasting.png)
 
-Figure X: Performing unauthenticated/Guest LDAP Kerberoasting using NetExec (nxc) to request and dump TGS service ticket hashes.
+*Figure X: Performing unauthenticated/Guest LDAP Kerberoasting using NetExec (nxc) to request and dump TGS service ticket hashes.*
 
 ![Kerberoasting Hash Cracked via John the Ripper](PoC/kerberoasting_hash_cracked.png)
 
-Figure X: Cracking the Kerberoastable TGS hash using John the Ripper and rockyou.txt wordlist.
+*Figure X: Cracking the Kerberoastable TGS hash using John the Ripper and rockyou.txt wordlist.*
 
 ![LDAP Domain User Enumeration using NetExec](PoC/ldap_user_enumeration.png)
 
-Figure X: Enumerating Active Directory domain users via LDAP using NetExec (nxc) and saving the parsed list to users.txt.
+*Figure X: Enumerating Active Directory domain users via LDAP using NetExec (nxc) and saving the parsed list to users.txt.*
 
 
 ### 4. Lateral Movement & Domain Admin Access (RDP to Domain Admin)
@@ -169,11 +171,11 @@ type C:\Users\Administrator\Desktop\flag.txt.txt
 
 ![Establishing RDP Session using xfreerdp](PoC/rdp_access_jerri_lancaster.png)
 
-Figure X: Connecting to the target host via RDP using xfreerdp with valid credentials for user jerri_lancaster.
+*Figure X: Connecting to the target host via RDP using xfreerdp with valid credentials for user jerri_lancaster.*
 
 ![SYSTEM Shell via smbexec and Root Flag](PoC/smbexec_admin_flag.png)
 
-Figure X: Gaining semi-interactive SYSTEM shell via Impacket's smbexec.py and retrieving the Administrator flag.
+*Figure X: Gaining semi-interactive SYSTEM shell via Impacket's smbexec.py and retrieving the Administrator flag.*
 
 ---
 
