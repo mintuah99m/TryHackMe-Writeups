@@ -153,12 +153,20 @@ john --wordlist=/usr/share/wordlists/rockyou.txt larry_asrep.hash
 ### 5. Post-Exploitation & Executed Commands
 Following the TCP/SMB/WinRM/HTTP streams after authentication reveals the commands executed by the attacker on the compromised host.
 
+### Decrypting WinRM Traffic
+
 ```bash
 python3 winrm_decrypt.py -p 'Password1!' traffic-1725627206938.pcap > output.txt
 cat output.txt
 head output.txt
 tail output.txt
 ```
+
+#### Proof of Concept (PoC):
+
+![Decrypt WinRM Traffic](PoC/step4_decrypt_winrm.png)
+
+
 #### Extracting Encoded Arguments
 
 ```bash
@@ -167,6 +175,8 @@ cat encoded_arguments.txt
 head encoded_arguments.txt
 tail encoded_arguments.txt
 ```
+
+#### Proof of Concept (PoC):
 
 ![Extract Encoded Arguments](PoC/step5_extract_arguments.png)
 
@@ -180,6 +190,7 @@ while read line; do
 done < encoded_arguments.txt
 ```
 
+#### Proof of Concept (PoC):
 
 ![Decode Base64 Arguments](PoC/step6_decode_arguments.png)
 
@@ -190,13 +201,18 @@ done < encoded_arguments.txt
 grep -a '<S N="V">' arguments.txt | awk -F'[<>]' '{print \$3}'
 ```
 
+#### Proof of Concept (PoC):
+
 ![Extract Decoded Values](PoC/step7_extract_values.png)
 
 
 
-* **Command 1:** `[First Command]`
-* **Command 2:** `[REDACTED_SECOND_COMMAND]`
-* **Command 3:** `[REDACTED_THIRD_COMMAND]`
+* **Command 1:** `reg save HKLM\SYSTEM C:\SYSTEM`
+* **Command 2:** `reg save HKLM\SAM C:\SAM`
+* **Command 3:** `reg save HKLM\SECURITY C:\SECURITY`
+
+
+#### Proof of Concept (PoC):
 
 ![Executed Commands Screenshot](PoC/04_commands.png)
 
@@ -205,7 +221,10 @@ grep -a '<S N="V">' arguments.txt | awk -F'[<>]' '{print \$3}'
 ### 5. Flag Retrieval
 Tracing the final data exfiltration or command output stream reveals the hidden flag left by the attacker.
 
-* **Flag:** `THM{[REDACTED]}`
+* **Flag:** `THM{Ya_G0t_*******}`
+
+
+#### Proof of Concept (PoC):
 
 ![Flag Screenshot](PoC/05_flag.png)
 
