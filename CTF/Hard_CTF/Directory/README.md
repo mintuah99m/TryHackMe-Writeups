@@ -55,8 +55,13 @@ Filtering out the initial SYN scan noise in Wireshark (`tcp.flags.syn == 1 and t
 # Example Wireshark Display Filter
 ip.src == 10.0.2.74 && tcp.flags.syn == 1 && tcp.flags.ack == 1
 ```
+```bash
+# Terminal
+tshark -r traffic-1725627206938.pcap -c 4000 -T fields -e tcp.srcport -Y "tcp.flags.syn == 1 && tcp.flags.ack == 1" | sort -n | uniq | paste -sd ','
+```
 
-* **Open Ports Identified:** `[Insert Open Ports, e.g., 21, 80, 135, 139, 445, ...]`
+
+* **Open Ports Identified:** `[Insert Open Ports, 53,80,88,135,139,389,443,445,464,593,636,3268,3269,5357]`
 
 ![Open Ports Screenshot](PoC/01_open_ports.png)
 
