@@ -68,7 +68,7 @@ tshark -r traffic-1725627206938.pcap -c 4000 -T fields -e tcp.srcport -Y "tcp.fl
 
 ![Open Ports Screenshot](PoC/Screenshot_2.png)
 
-
+![Open Ports Screenshot](PoC/Screenshot_1.png)
 
 ---
 
