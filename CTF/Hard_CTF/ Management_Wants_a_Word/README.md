@@ -1,6 +1,6 @@
 # TryHackMe - Management Wants a Word (Writeup)
 
-![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755)
+![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755.png)
 
 ## 📋 Room Information
 - **Platform:** TryHackMe
