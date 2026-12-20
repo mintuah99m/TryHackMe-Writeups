@@ -48,6 +48,7 @@ impacket-secretsdump -sam Windows/System32/config/SAM \
 
 #### 📸 Proof of Concept (PoC):
 
+![Secretsdump Output](screenshots/vera_ntlm_hash.png)
 
 
 
@@ -61,6 +62,11 @@ hashcat -m 1000 hash.txt /usr/share/wordlists/rockyou.txt
 - **Recovered Windows Password:** `minivera`
 
 ---
+
+#### 📸 Proof of Concept (PoC):
+
+![Hashcat Cracked Password](screenshots/vera_cracked_password.png)
+
 
 ### 3. Decrypting the DPAPI Master Key
 Locate Vera's DPAPI Master Key file inside `Users/vera/AppData/Roaming/Microsoft/Protect/<SID>/`. Using Vera's SID and cracked password, decrypt the Master Key with `impacket-dpapi` (or `dpapick3`):
@@ -81,6 +87,10 @@ impacket-dpapi masterkey \
 - **Decrypted Master Key:** `<INSERT_MASTER_KEY_HEX>`
 
 ---
+
+#### 📸 Proof of Concept (PoC):
+![DPAPI Master Key Decryption](screenshots/dpapi_masterkey_decrypted.png)
+
 
 ### 4. Extracting Chrome Saved Credentials
 Locate Chrome's User Data directory (`Users/vera/AppData/Local/Google/Chrome/User Data/`):
@@ -131,6 +141,11 @@ conn.close()
 
 ---
 
+#### 📸 Proof of Concept (PoC):
+
+![Chrome Saved Credentials Decrypted](screenshots/chrome_credentials_decrypted.png)
+
+
 ### 5. Mounting the VeraCrypt Volume
 Inside `Users/vera/Documents/`, there is a 100 MB file named `backup` with no file extension—identifying it as an encrypted **VeraCrypt** volume.
 
@@ -167,6 +182,12 @@ xdg-open important_invoice_byte_lotus.pdf
 ```text
 THM{1t_w4s_--------------------}
 ```
+
+#### 📸 Proof of Concept (PoC):
+
+![Mounting VeraCrypt Volume](screenshots/veracrypt_mounted.png)
+
+![Retrieved Flag from PDF](screenshots/pdf_flag_retrieved.png)
 
 
 ## ⚠️ Disclaimer
