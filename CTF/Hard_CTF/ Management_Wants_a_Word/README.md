@@ -1,5 +1,7 @@
 # TryHackMe - Management Wants a Word (Writeup)
 
+![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755)
+
 ## 📋 Room Information
 - **Platform:** TryHackMe
 - **Room Name:** Management Wants a Word
