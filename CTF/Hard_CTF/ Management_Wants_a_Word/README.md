@@ -46,6 +46,11 @@ impacket-secretsdump -sam Windows/System32/config/SAM \
 
 ---
 
+#### 📸 Proof of Concept (PoC):
+
+
+
+
 ### 2. Cracking Vera's Windows Password
 Use `hashcat` with `rockyou.txt` to crack the extracted NTLM hash:
 
