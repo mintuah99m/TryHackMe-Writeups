@@ -307,9 +307,9 @@ THM{1t_w4s_--------------------}
 
 #### 📸 Proof of Concept (PoC):
 
-![Mounting VeraCrypt Volume](screenshots/veracrypt_mounted.png)
+![Mounting VeraCrypt Volume](PoC/Screenshot_31.png)
 
-![Retrieved Flag from PDF](screenshots/pdf_flag_retrieved.png)
+![Retrieved Flag from PDF](PoC/Screenshot_32.png)
 
 
 ## ⚠️ Disclaimer
