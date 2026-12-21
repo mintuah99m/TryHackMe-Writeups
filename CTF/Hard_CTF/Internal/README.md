@@ -56,9 +56,9 @@ nmap -sS -sV -sC -vv -T5 10.48.151.143 -oN scan.txt -A
 #### 📸 Proof of Concept (PoC):
 
  ![Nmap Scan](./PoC/Screenshot_2.png)
-
  ![Nmap Scan](./PoC/Screenshot_3.png)
 
+*Figure 1.2: Aggressive Nmap service and version scan against `10.48.151.143`, identifying open ports `22/tcp` (OpenSSH 7.6p1) and `80/tcp` (Apache httpd 2.4.29).*
 
 
 ### Web Directory Enumeration
@@ -82,7 +82,7 @@ gobuster dir -u http://internal.thm -w /usr/share/wordlists/dirbuster/directory-
 ![Gobuster Directory Enumeration](./PoC/Screenshot_4.png)
 ![Gobuster Directory Enumeration](./PoC/Screenshot_5.png)
 
-*Figure 1.3: Directory brute-forcing results from `gobuster` against `http://internal.thm`, confirming the presence of `/blog` (Status: 301) and `/phpmyadmin` (Status: 301).*
+*Figure 1.2: Directory brute-forcing results from `gobuster` against `http://internal.thm`, confirming the presence of `/blog` (Status: 301) and `/phpmyadmin` (Status: 301).*
 
 
 
