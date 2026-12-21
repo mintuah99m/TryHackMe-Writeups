@@ -71,7 +71,7 @@ impacket-secretsdump -sam Windows/System32/config/SAM \
 ```
 
 - **Target User:** `vera`
-- **RID / SID:** `1000` (`S-1-5-21-<REDACTED>-1000`)
+- **RID / SID:** `1000` (S-1-5-21-2529683458-431225740-1723070931-1000)
 - **LM Hash:** `aad3b435b51404eeaad3b435b51404ee` (empty/blank password placeholder)
 - **NTLM Hash:** `1241186a4aac4f34f4bf7ace71b396a8`
 
