@@ -58,10 +58,7 @@ ls
 **Figure 1.1: Extracting the Forensics Challenge Archive (`management-wants-a-word-forensics-hh-day-14-1785854680266.zip`)**
 
 ![Directory Navigation](./PoC/Screenshot_25.png)
-
-
 ![Directory Navigation](./PoC/Screenshot_26.png)
-
 
 **Figure 1.1: Navigating the KAPE Triage Directory (`KAPE/C`) to Locate Target Windows Files**
 
