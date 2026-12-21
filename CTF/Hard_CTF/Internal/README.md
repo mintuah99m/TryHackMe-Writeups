@@ -120,14 +120,15 @@ wpscan --url http://internal.thm/blog -U admin -P /usr/share/wordlists/rockyou.t
 #### 📸 Proof of Concept (PoC):
 
 ![Users Enumeration](./PoC/Screenshot_20.png)
-
 ![Users Enumeration](./PoC/Screenshot_21.png)
+
+*Figure 2.1: Executing `wpscan --url http://internal.thm -e u` to enumerate WordPress users, identifying the valid username `admin`.*
 
 
 ![Password Brute-Force](./PoC/Screenshot_22.png)
-
 ![Password Brute-Force](./PoC/Screenshot_23.png)
 
+*Figure 2.2: Performing a dictionary brute-force attack using `wpscan` with `rockyou.txt` against `http://internal.thm/blog`, successfully recovering the credentials `admin:my2boys`.*
 
 
 ####  WordPress Login Portal Discovery
