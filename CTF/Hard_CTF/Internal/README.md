@@ -153,20 +153,33 @@ http://1internal.thm/blog/wp-admin
 
 
 
-### Reverse Shell via Theme Editor
+### Exploitation: Reverse Shell via WordPress Theme Editor
 
 After Admin page Login
-1. Authenticated to `http://internal.thm`.
-2. Navigated to **Appearance > Theme Editor** and selected the active theme's `404.php` template.
-3. Replaced the template contents with a PHP reverse shell pointing to the attacker IP on port `1234`.
-4. Started a Netcat listener (`nc -lvnp 1234`) and triggered the payload by visiting `http://internal.thm`.
+**Target URL:** `http://internal.thm`  
+**Modified File:** `404.php` (`Twenty Seventeen` Theme)  
 
-Start Netcat
+#### Steps to Reproduce:
+1. From the authenticated WordPress Admin Dashboard, navigate to **Appearance** > **Theme Editor** in the left-hand menu.
+2. Confirm that the active theme (**Twenty Seventeen**) is selected in the top-right dropdown menu.
+3. Under the **Theme Files** sidebar on the right, select **404 Template (`404.php`)** to open it in the code editor.
+4. Replace the default PHP code inside `404.php` with a PHP reverse shell script (configured with the attacker's listener IP and port) and click **Update File** to save the payload.
+5. Start a Netcat listener on the attacking machine (`nc -lvnp <PORT>`) and trigger the payload by browsing to `http://internal.thm` (or any non-existent URL under `/blog/`).
+
+
+#### Impact:
+Unrestricted file editing privileges within the WordPress administrative panel allow an attacker to execute arbitrary PHP code on the underlying server, resulting in a reverse shell connection as the web server user (`www-data`).
+
+
+
+
+ Start a Netcat listener on the attacking machine
 
 ```bash
 nc -lvnp 1234
 ```
-Visit URL
+
+Trigger the payload by visiting the modified template URL directly
 
 ```bash
 http://internal.thm/blog/wp-content/themes/twentyseventeen/404.php
@@ -174,11 +187,29 @@ http://internal.thm/blog/wp-content/themes/twentyseventeen/404.php
 
  Shell access was obtained as `www-data`, and the shell was stabilized using Python:
 
+
+Once the reverse shell connects as `www-data`, stabilize the interactive TTY shell using Python
+
 ```bash
 python3 -c 'import pty; pty.spawn("/bin/bash")'
 ```
 
 ---
+
+#### 📸 Proof of Concept (PoC):
+
+![Figure X: Successful WordPress Administrative Login & Email Verification Bypass](./PoC/Screenshot_25.png)
+
+*Figure X: Successful administrative authentication on `internal.thm/blog/` displaying the post-login email verification prompt.*
+
+
+![Figure X: Injecting PHP Reverse Shell Payload into WordPress 404.php Template](./PoC/Screenshot_8.png)
+
+*Figure X: Modifying the `404.php` template within the WordPress Theme Editor to inject a PHP reverse shell payload.*
+
+
+
+
 
 ## 🔄 3. Lateral Movement (`www-data` ➔ `aubreanna`)
 
