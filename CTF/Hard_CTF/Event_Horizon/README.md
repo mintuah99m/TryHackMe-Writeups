@@ -80,7 +80,11 @@ Continuing down the same authenticated SMTP TCP stream reveals a phishing email 
 
 ![SMTP Authentication Stream](./PoC/Screenshot_27.png)
 
+**Figure 2.1: Raw email MIME source revealing the social engineering lure in the plain-text body and the Base64-encoded malicious attachment (eventhorizon.ps1).**
+
 ---
+
+
 
 ### 3. Malicious Script Download Command
 The phishing email includes an attached PowerShell script (`eventhorizon.ps1`) encoded in Base64. Decoding this attachment in CyberChef reveals a benign-looking script designed to calculate the mass of a black hole, with a malicious stager hidden at the bottom.
