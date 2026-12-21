@@ -54,6 +54,7 @@ ls
 
 📸 **Proof of Concept (PoC):**
 
+![Directory Navigation](./PoC/Screenshot_62.png)
 ![Directory Navigation](./PoC/Screenshot_25.png)
 ![Directory Navigation](./PoC/Screenshot_26.png)
 
