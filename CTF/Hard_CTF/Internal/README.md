@@ -252,18 +252,18 @@ Authenticate as `aubreanna` via `su` (or connect directly over SSH for a fully i
   cat user.txt
   ```
 
-
+* **User Flag:** `THM{d0ck3r_d************}`
 
 #### 📸 Proof of Concept (PoC):
 
 
-![Figure X: Lateral Movement to aubreanna and User Flag Retrieval](./PoC/Screenshot_10.png)
+![Figure x: Lateral Movement to aubreanna and User Flag Retrieval](./PoC/Screenshot_10.png)
 
-*Figure X: Reading plaintext credentials from `/opt/wp-save.txt`, authenticating as `aubreanna`, and capturing `user.txt`.*
+*Figure 4.1: Reading plaintext credentials from `/opt/wp-save.txt`, authenticating as `aubreanna`, and capturing `user.txt`.*
 
 
 
-## 🚇 4. Internal Enumeration & Pivoting
+## 🚇 5. Internal Enumeration & Pivoting
 
 Checking network interfaces and active connections revealed an internal Docker subnet (`172.17.0.0/16`) with an internal service listening on `172.17.0.2:8080`:
 
@@ -281,7 +281,19 @@ ssh -L 8080:172.17.0.2:8080 aubreanna@internal.thm
 Navigating to `http://127.0.0.1:8080` in a local browser revealed a **Jenkins** login dashboard.
 
 
-## 🚀 5. Privilege Escalation (Container ➔ Host `root`)
+#### 📸 Proof of Concept (PoC):
+
+![Internal Listening Ports Enumeration via ss](./PoC/Screenshot_11.png)
+
+*Figure 5.1: Output of `ss -tulpn` showing an internal service listening on `127.0.0.1:8080` under the `aubreanna` user session.*
+
+
+![SSH Local Port Forwarding to Internal Docker Service](./PoC/Screenshot_12.pn)
+
+*Figure 5.2: Establishing an SSH local port forward (`-L 8080:172.17.0.2:8080`) as `aubreanna` and identifying the `docker0` network interface (`172.17.0.1`).*
+
+
+## 🚀 6. Privilege Escalation (Container ➔ Host `root`)
 
 ### Jenkins Exploitation
 1. Brute-forced the Jenkins `admin` login using `hydra` / Burp Suite Intruder with `rockyou.txt`:
