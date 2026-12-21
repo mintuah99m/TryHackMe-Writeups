@@ -77,6 +77,15 @@ gobuster dir -u http://internal.thm -w /usr/share/wordlists/dirbuster/directory-
 
 ---
 
+#### 📸 Proof of Concept (PoC):
+
+![Gobuster Directory Enumeration](./PoC/Screenshot_4.png)
+![Gobuster Directory Enumeration](./PoC/Screenshot_5.png)
+
+*Figure 1.3: Directory brute-forcing results from `gobuster` against `http://internal.thm`, confirming the presence of `/blog` (Status: 301) and `/phpmyadmin` (Status: 301).*
+
+
+
 ## 🌐 2. Web Application Exploitation (Initial Foothold)
 
 ### WordPress User & Password Enumeration
