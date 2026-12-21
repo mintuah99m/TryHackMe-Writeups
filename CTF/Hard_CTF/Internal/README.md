@@ -79,6 +79,7 @@ gobuster dir -u http://internal.thm -w /usr/share/wordlists/dirbuster/directory-
 
 #### 📸 Proof of Concept (PoC):
 
+![Web Directory Enumeration](./PoC/Screenshot_18.png)
 ![Gobuster Directory Enumeration](./PoC/Screenshot_4.png)
 ![Gobuster Directory Enumeration](./PoC/Screenshot_5.png)
 
