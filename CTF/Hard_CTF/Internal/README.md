@@ -252,7 +252,7 @@ Authenticate as `aubreanna` via `su` (or connect directly over SSH for a fully i
   cat user.txt
   ```
 
-* **User Flag:** `THM{d0ck3r_d************}`
+* **User Flag:** `THM{integer_d************}`
 
 #### 📸 Proof of Concept (PoC):
 
