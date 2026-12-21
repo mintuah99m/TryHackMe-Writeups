@@ -57,6 +57,7 @@ ls
 ![Directory Navigation](./PoC/Screenshot_26.png)
 
 
+**Figure 1.1: Navigating the KAPE Triage Directory (`KAPE/C`) to Locate Target Windows Files**
 
 
 ### 2. Extracting Local Password Hashes (SAM & SYSTEM)
