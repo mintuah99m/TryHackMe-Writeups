@@ -55,7 +55,11 @@ ls
 📸 **Proof of Concept (PoC):**
 
 ![Directory Navigation](./PoC/Screenshot_62.png)
+**Figure 1.1: Extracting the Forensics Challenge Archive (`management-wants-a-word-forensics-hh-day-14-1785854680266.zip`)**
+
 ![Directory Navigation](./PoC/Screenshot_25.png)
+
+
 ![Directory Navigation](./PoC/Screenshot_26.png)
 
 
