@@ -130,7 +130,7 @@ http://1internal.thm/blog/wp-admin
 
 #### 📸 Proof of Concept (PoC):
 
-![WordPress Login Page](./PoC/Screenshot_18.png)
+![WordPress Login Page](./PoC/Screenshot_24.png)
 
 *Figure X: Accessing `http://internal.thm` in the browser confirms an exposed WordPress administrative login portal.*
 
