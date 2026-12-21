@@ -119,9 +119,9 @@ ls
 * **Protect Directory Path:** `Users/vera/AppData/Roaming/Microsoft/Protect/`
 * **Discovered User SID:** `S-1-5-21-2529683458-431225740-1723070931-1000`
 
-📸 **Proof of Concept (PoC):**
+#### 📸 Proof of Concept (PoC):
 
-![Figure 4.1: Navigating to Protect Directory](/PoC/Screenshot_27.png)
+![Navigating to Protect Directory](/PoC/Screenshot_27.png)
 
 **Figure 4.1: Navigating to `AppData/Roaming/Microsoft/Protect` to Identify Vera's SID**
 
