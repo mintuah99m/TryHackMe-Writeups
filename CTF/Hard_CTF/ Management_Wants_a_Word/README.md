@@ -30,7 +30,39 @@ The goal of this investigation is to reconstruct Vera's activities and uncover e
 
 ## 🔍 Walkthrough
 
-### 1. Extracting Local Password Hashes (SAM & SYSTEM)
+## 1. Initial Triage & Directory Enumeration
+
+First, inspect the extracted challenge archive and navigate into the KAPE triage directory (`KAPE/C`) to locate the target Windows file system (`Users` and `Windows` directories).
+
+```bash
+ls
+cd management-wants-a-word-forensics-hh-day-14
+ls
+cd KAPE
+ls
+cd C
+ls
+```
+
+* **Challenge Archive:** `management-wants-a-word-forensics-hh-day-14-1785854680266.zip`
+* **Triage Root Path:** `management-wants-a-word-forensics-hh-day-14/KAPE/C/`
+* **Key Directories Discovered:**
+  * `Users/` — Contains local user profiles (`vera`) and browser/app data.
+  * `Windows/` — Contains system registry hives (`System32/config/`) for credential extraction.
+
+📸 **Proof of Concept (PoC):**
+
+![Directory Navigation](./PoC/directory_navigation.png)
+![Directory Navigation](./PoC/directory_navigation.png)
+
+
+
+
+
+
+
+
+### 2. Extracting Local Password Hashes (SAM & SYSTEM)
 Navigate to the registry hives inside the KAPE triage folder (`Windows/System32/config/`) and dump the local NTLM hashes using `impacket-secretsdump`:
 
 ```bash
@@ -53,7 +85,7 @@ impacket-secretsdump -sam Windows/System32/config/SAM \
 
 
 
-### 2. Cracking Vera's Windows Password
+### 3. Cracking Vera's Windows Password
 Use `hashcat` with `rockyou.txt` to crack the extracted NTLM hash:
 
 ```bash
@@ -69,7 +101,7 @@ hashcat -m 1000 hash.txt /usr/share/wordlists/rockyou.txt
 ![Hashcat Cracked Password](screenshots/vera_cracked_password.png)
 
 
-### 3. Decrypting the DPAPI Master Key
+### 4. Decrypting the DPAPI Master Key
 Locate Vera's DPAPI Master Key file inside `Users/vera/AppData/Roaming/Microsoft/Protect/<SID>/`. Using Vera's SID and cracked password, decrypt the Master Key with `impacket-dpapi` (or `dpapick3`):
 
 ```bash
@@ -93,7 +125,7 @@ impacket-dpapi masterkey \
 ![DPAPI Master Key Decryption](screenshots/dpapi_masterkey_decrypted.png)
 
 
-### 4. Extracting Chrome Saved Credentials
+### 5. Extracting Chrome Saved Credentials
 Locate Chrome's User Data directory (`Users/vera/AppData/Local/Google/Chrome/User Data/`):
 
 ```bash
@@ -147,7 +179,7 @@ conn.close()
 ![Chrome Saved Credentials Decrypted](screenshots/chrome_credentials_decrypted.png)
 
 
-### 5. Mounting the VeraCrypt Volume
+### 6. Mounting the VeraCrypt Volume
 Inside `Users/vera/Documents/`, there is a 100 MB file named `backup` with no file extension—identifying it as an encrypted **VeraCrypt** volume.
 
 1. Unlock the VeraCrypt container using `cryptsetup` and enter the password recovered from Chrome:
