@@ -79,7 +79,7 @@ impacket-secretsdump -sam Windows/System32/config/SAM \
 
 #### 📸 Proof of Concept (PoC):
 
-![Secretsdump Output](screenshots/vera_ntlm_hash.png)
+![Secretsdump Output](PoC/Screenshot_21.png)
 
 
 
