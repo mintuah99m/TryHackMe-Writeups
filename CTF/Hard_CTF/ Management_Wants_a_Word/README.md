@@ -155,7 +155,7 @@ find . -path "*Protect/S-1-5-*" -type f
 
 ![DPAPI Master Key Location](PoC/Screenshot_28.png)
 
-*Figure 1: Locating the DPAPI Master Key (`c90719ef-5b98-474e-b934-136d606a702a`) inside the KAPE triage directory.*
+*Figure 5.1: Locating the DPAPI Master Key (`c90719ef-5b98-474e-b934-136d606a702a`) inside the KAPE triage directory.*
 
 
 
@@ -201,7 +201,7 @@ Decrypted key: 0x5e5715ec9b6df5a86e97902692a66d28e691f05d5bc1e04d0159cfe960e94c9
 
 ![Decrypting the DPAPI Master Key using impacket-dpapi](PoC/Screenshot_29.png)
 
-*Figure 2: Successfully decrypting the DPAPI Master Key for user `vera` using `impacket-dpapi`.*
+*Figure 6.1: Successfully decrypting the DPAPI Master Key for user `vera` using `impacket-dpapi`.*
 
 
 
@@ -263,6 +263,9 @@ conn.close()
 #### 📸 Proof of Concept (PoC):
 
 ![Chrome Saved Credentials Decrypted](PoC/Screenshot_30.png)
+
+*Figure 7.1: Executing `chrome_decrypt6.py` to decrypt Chrome's `Login Data` and recover the `VeraSecretVault` password.*
+
 
 
 ### 8. Mounting the VeraCrypt Volume
