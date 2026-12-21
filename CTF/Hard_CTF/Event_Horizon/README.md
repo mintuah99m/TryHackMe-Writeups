@@ -97,11 +97,12 @@ The phishing email includes an attached PowerShell script (`eventhorizon.ps1`) e
 
 ![Decoded PowerShell Attachment](./PoC//Screenshot_25.png)
 
-*Figure X: Base64-encoded PowerShell payload (`eventhorizon.ps1`) extracted from the email's MIME attachment section prior to decoding.*
+*Figure 3.1: Base64-encoded PowerShell payload (`eventhorizon.ps1`) extracted from the email's MIME attachment section prior to decoding.*
 
 
 ![Decoded PowerShell Attachment](./PoC//Screenshot_6.png)
 
+*Figure 3.2: Decoding the Base64 payload (`eventhorizon.ps1`) in CyberChef to uncover the hidden PowerShell download cradle (`IEX`) fetching `radius.ps1`.*
 
 
 ---
