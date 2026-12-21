@@ -81,6 +81,7 @@ impacket-secretsdump -sam Windows/System32/config/SAM \
 
 ![Secretsdump Output](PoC/Screenshot_21.png)
 
+**Figure 2.1: Dumping Local SAM Hashes and LSA Secrets with `impacket-secretsdump`**
 
 
 ### 3. Cracking Vera's Windows Password
