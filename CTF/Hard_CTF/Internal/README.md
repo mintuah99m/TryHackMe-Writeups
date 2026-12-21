@@ -160,17 +160,17 @@ After Admin page Login
 **Modified File:** `404.php` (`Twenty Seventeen` Theme)  
 
 #### Steps to Reproduce:
+
+```bash
 1. From the authenticated WordPress Admin Dashboard, navigate to **Appearance** > **Theme Editor** in the left-hand menu.
 2. Confirm that the active theme (**Twenty Seventeen**) is selected in the top-right dropdown menu.
 3. Under the **Theme Files** sidebar on the right, select **404 Template (`404.php`)** to open it in the code editor.
 4. Replace the default PHP code inside `404.php` with a PHP reverse shell script (configured with the attacker's listener IP and port) and click **Update File** to save the payload.
 5. Start a Netcat listener on the attacking machine (`nc -lvnp <PORT>`) and trigger the payload by browsing to `http://internal.thm` (or any non-existent URL under `/blog/`).
-
+```
 
 #### Impact:
-Unrestricted file editing privileges within the WordPress administrative panel allow an attacker to execute arbitrary PHP code on the underlying server, resulting in a reverse shell connection as the web server user (`www-data`).
-
-
+`Unrestricted file editing privileges within the WordPress administrative panel allow an attacker to execute arbitrary PHP code on the underlying server, resulting in a reverse shell connection as the web server user (`www-data`).`
 
 
  Start a Netcat listener on the attacking machine
