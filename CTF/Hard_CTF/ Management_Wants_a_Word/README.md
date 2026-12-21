@@ -54,11 +54,11 @@ ls
 
 📸 **Proof of Concept (PoC):**
 
-![Directory Navigation](./PoC/Screenshot_62.png)
+![Directory Navigation](PoC/Screenshot_62.png)
 **Figure 1.1: Extracting the Forensics Challenge Archive (`management-wants-a-word-forensics-hh-day-14-1785854680266.zip`)**
 
-![Directory Navigation](./PoC/Screenshot_25.png)
-![Directory Navigation](./PoC/Screenshot_26.png)
+![Directory Navigation](PoC/Screenshot_25.png)
+![Directory Navigation](PoC/Screenshot_26.png)
 
 **Figure 1.1: Navigating the KAPE Triage Directory (`KAPE/C`) to Locate Target Windows Files**
 
@@ -81,7 +81,7 @@ impacket-secretsdump -sam Windows/System32/config/SAM \
 
 #### 📸 Proof of Concept (PoC):
 
-![Secretsdump Output](.PoC/Screenshot_21.png)
+![Secretsdump Output](PoC/Screenshot_21.png)
 
 **Figure 2.1: Dumping Local SAM Hashes and LSA Secrets with `impacket-secretsdump`**
 
