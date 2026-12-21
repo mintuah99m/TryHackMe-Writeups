@@ -101,8 +101,8 @@ gobuster dir -u http://internal.thm -w /usr/share/wordlists/dirbuster/directory-
 ### WordPress User & Password Enumeration
 Using `wpscan` against `http://internal.thm/blog`, the valid username `admin` was identified, followed by a dictionary attack using `rockyou.txt`:
 
-
 Users Enumeration
+
 ```bash
 wpscan --url http://internal.thm/blog -e u
 ```
@@ -116,7 +116,21 @@ wpscan --url http://internal.thm/blog -U admin -P /usr/share/wordlists/rockyou.t
 * **Discovered Credentials:** `admin : my2boys`
 
 
-#### 🔍 WordPress Login Portal Discovery
+
+#### 📸 Proof of Concept (PoC):
+
+![Users Enumeration](./PoC/Screenshot_20.png)
+
+![Users Enumeration](./PoC/Screenshot_21.png)
+
+
+![Password Brute-Force](./PoC/Screenshot_22.png)
+
+![Password Brute-Force](./PoC/Screenshot_23.png)
+
+
+
+####  WordPress Login Portal Discovery
 
 Upon enumerating the `/blog` directory, the administrative authentication endpoint was identified at `/blog/wp-login.php`. Navigating to this URL confirms a publicly accessible WordPress login portal, which serves as a potential attack vector for credential brute-forcing or username enumeration.
 
@@ -135,19 +149,6 @@ http://1internal.thm/blog/wp-admin
 *Figure X: Accessing `http://internal.thm` in the browser confirms an exposed WordPress administrative login portal.*
 
 
-
-
-#### 📸 Proof of Concept (PoC):
-
-![Users Enumeration](./PoC/Screenshot_18.png)
-![Users Enumeration](./PoC/Screenshot_18.png)
-
-
-![Password Brute-Force](./PoC/Screenshot_18.png)
-![Password Brute-Force](./PoC/Screenshot_18.png)
-
-
-![Password Brute-Force](./PoC/Screenshot_18.png)
 
 
 
