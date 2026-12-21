@@ -95,12 +95,14 @@ The phishing email includes an attached PowerShell script (`eventhorizon.ps1`) e
 
 #### 📸 Proof of Concept (PoC):
 
-
-
 ![Decoded PowerShell Attachment](./PoC//Screenshot_25.png)
+
+*Figure X: Base64-encoded PowerShell payload (`eventhorizon.ps1`) extracted from the email's MIME attachment section prior to decoding.*
 
 
 ![Decoded PowerShell Attachment](./PoC//Screenshot_6.png)
+
+
 
 ---
 
