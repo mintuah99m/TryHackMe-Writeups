@@ -250,7 +250,11 @@ for url, user, enc_pass in cursor.fetchall():
 conn.close()
 ```
 
-- **Recovered Password from Chrome:** `Wh4t1sV3raD0inG0nTh1sH0st`
+#### Extracted Credentials:
+
+* **URL:** `http://bytelotus.thm:8080/`
+* **Username:** `VeraSecretVault`
+* **Password:** `Wh4t1sV3raD0inG0nTh1sH0st`
 
 ---
 
