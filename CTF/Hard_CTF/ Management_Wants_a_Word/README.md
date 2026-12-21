@@ -104,8 +104,38 @@ hashcat -m 1000 hash.txt /usr/share/wordlists/rockyou.txt
 **Figure 3.1: Cracking Vera's Extracted NTLM Hash Using Hashcat and `rockyou.txt`**
 
 
+### 4.Identifying Vera's Security Identifier (SID)
 
-### 4. Decrypting the DPAPI Master Key
+Before decrypting the DPAPI Master Key, navigate into Vera's `AppData\Roaming\Microsoft\Protect` directory to retrieve her full Windows SID from the folder name:
+
+```bash
+cd Users/vera/AppData/Roaming/Microsoft/Protect
+ls
+```
+
+* **Target User:** `vera`
+* **Protect Directory Path:** `Users/vera/AppData/Roaming/Microsoft/Protect/`
+* **Discovered User SID:** `S-1-5-21-2529683458-431225740-1723070931-1000`
+
+📸 **Proof of Concept (PoC):**
+
+
+![Figure 4.1: Navigating to Protect Directory](./PoC/figure4_1_protect_navigation.png)
+
+**Figure 4.1: Navigating to `AppData/Roaming/Microsoft/Protect` to Identify Vera's SID**
+
+
+![Figure 4.2: Vera's SID Folder](./PoC/figure4_2_vera_sid.png)
+
+**Figure 4.2: Extracting Vera's Full Windows SID (`S-1-5-21-2529683458-431225740-1723070931-1000`)**
+
+
+
+
+
+
+
+### 5. Decrypting the DPAPI Master Key
 Locate Vera's DPAPI Master Key file inside `Users/vera/AppData/Roaming/Microsoft/Protect/<SID>/`. Using Vera's SID and cracked password, decrypt the Master Key with `impacket-dpapi` (or `dpapick3`):
 
 ```bash
@@ -129,7 +159,7 @@ impacket-dpapi masterkey \
 ![DPAPI Master Key Decryption](screenshots/dpapi_masterkey_decrypted.png)
 
 
-### 5. Extracting Chrome Saved Credentials
+### 6. Extracting Chrome Saved Credentials
 Locate Chrome's User Data directory (`Users/vera/AppData/Local/Google/Chrome/User Data/`):
 
 ```bash
@@ -183,7 +213,7 @@ conn.close()
 ![Chrome Saved Credentials Decrypted](screenshots/chrome_credentials_decrypted.png)
 
 
-### 6. Mounting the VeraCrypt Volume
+### 7. Mounting the VeraCrypt Volume
 Inside `Users/vera/Documents/`, there is a 100 MB file named `backup` with no file extension—identifying it as an encrypted **VeraCrypt** volume.
 
 1. Unlock the VeraCrypt container using `cryptsetup` and enter the password recovered from Chrome:
