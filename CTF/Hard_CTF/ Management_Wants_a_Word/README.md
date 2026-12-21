@@ -50,9 +50,11 @@ ls
   * `Users/` — Contains local user profiles (`vera`) and browser/app data.
   * `Windows/` — Contains system registry hives (`System32/config/`) for credential extraction.
 
+
 📸 **Proof of Concept (PoC):**
 
 ![Directory Navigation](./PoC/directory_navigation.png)
+
 ![Directory Navigation](./PoC/directory_navigation.png)
 
 
