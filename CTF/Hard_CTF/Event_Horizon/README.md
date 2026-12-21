@@ -1,5 +1,7 @@
 
 # TryHackMe: Event Horizon — Writeup
+![Room Banner](PoC/618b3fa52f0acc0061fb0172-1749651774451.png)
+
 
 ## 📋 Room Information
 - **Platform:** TryHackMe
