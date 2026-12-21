@@ -35,6 +35,12 @@ This report documents a black-box penetration test conducted against the **Inter
   ```bash
   echo "10.48.151.143 internal.thm" | sudo tee -a /etc/hosts
   ```
+#### 📸 Proof of Concept (PoC):
+
+ ![Host Configuration](./PoC/Screenshot_19.png)
+
+*Figure 1.0: Modifying and verifying `/etc/hosts` to map the target IP address `10.49.167.94` to the local domain `internal.thm` for virtual host resolution.*
+
 
 ---
 
@@ -58,7 +64,7 @@ nmap -sS -sV -sC -vv -T5 10.48.151.143 -oN scan.txt -A
  ![Nmap Scan](./PoC/Screenshot_2.png)
  ![Nmap Scan](./PoC/Screenshot_3.png)
 
-*Figure 1.2: Aggressive Nmap service and version scan against `10.48.151.143`, identifying open ports `22/tcp` (OpenSSH 7.6p1) and `80/tcp` (Apache httpd 2.4.29).*
+*Figure 1.1: Aggressive Nmap service and version scan against `10.48.151.143`, identifying open ports `22/tcp` (OpenSSH 7.6p1) and `80/tcp` (Apache httpd 2.4.29).*
 
 
 ### Web Directory Enumeration
@@ -80,10 +86,13 @@ gobuster dir -u http://internal.thm -w /usr/share/wordlists/dirbuster/directory-
 #### 📸 Proof of Concept (PoC):
 
 ![Web Directory Enumeration](./PoC/Screenshot_18.png)
+
+*Figure 1.2: Navigating to `http://10.49.167.94` in the browser confirms an active web server hosting the default Apache2 Ubuntu landing page over unencrypted HTTP.*
+
 ![Gobuster Directory Enumeration](./PoC/Screenshot_4.png)
 ![Gobuster Directory Enumeration](./PoC/Screenshot_5.png)
 
-*Figure 1.2: Directory brute-forcing results from `gobuster` against `http://internal.thm`, confirming the presence of `/blog` (Status: 301) and `/phpmyadmin` (Status: 301).*
+*Figure 1.3: Directory brute-forcing results from `gobuster` against `http://internal.thm`, confirming the presence of `/blog` (Status: 301) and `/phpmyadmin` (Status: 301).*
 
 
 
