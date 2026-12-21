@@ -160,7 +160,7 @@ find . -path "*Protect/S-1-5-*" -type f
 
 
 ### 6. Decrypting the DPAPI Master Key
-Locate Vera's DPAPI Master Key file inside `Users/vera/AppData/Roaming/Microsoft/Protect/<SID>/`. Using Vera's SID and cracked password, decrypt the Master Key with `impacket-dpapi` (or `dpapick3`):
+Using the user's password (`minivera`) along with the User SID and Master Key file, we can decrypt the DPAPI Master Key using `impacket-dpapi`.
 
 ```bash
 impacket-dpapi masterkey \
@@ -175,12 +175,34 @@ impacket-dpapi masterkey \
 -password "minivera"
 ```
 
-- **Decrypted Master Key:** `<INSERT_MASTER_KEY_HEX>`
+#### Output:
+
+```bash
+[MASTERKEYFILE]
+Version     :        2 (2)
+Guid        : c90719ef-5b98-474e-b934-136d606a702a
+Flags       :        5 (5)
+Policy      :        0 (0)
+MasterKeyLen: 000000b0 (176)
+BackupKeyLen: 00000090 (144)
+CredHistLen : 00000014 (20)
+DomainKeyLen: 00000000 (0)
+
+Decrypted key with User Key (SHA1)
+Decrypted key: 0x5e5715ec9b6df5a86e97902692a66d28e691f05d5bc1e04d0159cfe960e94c978c07e5004a0179d3a96df2468885a28175b0b02cc064445f116a752d2b3e9d40
+```
+
+- **Decrypted Master Key:** `0x5e5715ec9b6df5a86e97902692a66d28e691f05d5bc1e04d0159cfe960e94c978c07e5004a0179d3a96df2468885a28175b0b02cc064445f116a752d2b3e9d40`
 
 ---
 
+
 #### 📸 Proof of Concept (PoC):
-![DPAPI Master Key Decryption](screenshots/dpapi_masterkey_decrypted.png)
+
+![Decrypting the DPAPI Master Key using impacket-dpapi](PoC/Screenshot_29.png)
+
+*Figure 2: Successfully decrypting the DPAPI Master Key for user `vera` using `impacket-dpapi`.*
+
 
 
 ### 7. Extracting Chrome Saved Credentials
