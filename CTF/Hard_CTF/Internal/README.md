@@ -53,6 +53,13 @@ nmap -sS -sV -sC -vv -T5 10.48.151.143 -oN scan.txt -A
 >80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.29 ((Ubuntu))
 
 
+#### 📸 Proof of Concept (PoC):
+
+ ![Nmap Scan](./PoC/Screenshot_2.png)
+
+ ![Nmap Scan](./PoC/Screenshot_3.png)
+
+
 
 ### Web Directory Enumeration
 Navigating to `http://internal.thm` displayed the default Apache2 Ubuntu page. Directory fuzzing with `gobuster` revealed hidden paths:
