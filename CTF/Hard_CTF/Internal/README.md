@@ -358,7 +358,7 @@ cat note.txt
 
 ![Jenkins Reverse Shell and Root Credential Discovery](./PoC/Screenshot_15.png)
 
-*Figure X: Reverse shell connection established as `jenkins@jenkins` on port `5555`, revealing `/opt/note.txt` containing the cleartext `root` password (`root:tr0ub13guM!@#123`).*
+*Figure 6.5: Reverse shell connection established as `jenkins@jenkins` on port `5555`, revealing `/opt/note.txt` containing the cleartext `root` password (`root:tr0ub13guM!@#123`).*
 
 
 
@@ -380,7 +380,7 @@ cat root.txt
 
 ![Root Shell Access and Flag Retrieval](./PoC/Screenshot_17.png)
 
-*Figure 6.1: Successful SSH login as the `root` user on the `internal` host (`10.48.177.46`), displaying the contents of `/root` and capturing the final `root.txt` flag (`THM{...}`).*
+*Figure 6.6: Successful SSH login as the `root` user on the `internal` host (`10.48.177.46`), displaying the contents of `/root` and capturing the final `root.txt` flag (`THM{...}`).*
 
 
 
@@ -397,5 +397,17 @@ cat root.txt
 | **Over-Privileged SSH Access** | High | Disable direct `root` login over SSH (`PermitRootLogin no` in `/etc/ssh/sshd_config`) and enforce key-based authentication. |
 
 ---
+
+
+
+## ⚠️ Disclaimer
+> This write-up is documented strictly for educational purposes and authorized security research within the TryHackMe lab environment.
+
+
+
+
+
+
+
 
 
