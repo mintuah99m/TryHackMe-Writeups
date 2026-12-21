@@ -309,7 +309,14 @@ THM{1t_w4s_--------------------}
 
 ![Mounting VeraCrypt Volume](PoC/Screenshot_31.png)
 
+Figure X: Unlocking and mounting the encrypted VeraCrypt volume (backup) via cryptsetup to access hidden financial documents (important_invoice_byte_lotus.pdf).
+
+
 ![Retrieved Flag from PDF](PoC/Screenshot_32.png)
+
+
+
+
 
 
 ## ⚠️ Disclaimer
