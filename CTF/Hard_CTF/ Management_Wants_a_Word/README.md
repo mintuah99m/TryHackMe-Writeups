@@ -81,7 +81,7 @@ impacket-secretsdump -sam Windows/System32/config/SAM \
 
 #### 📸 Proof of Concept (PoC):
 
-![Secretsdump Output](PoC/Screenshot_21.png)
+![Secretsdump Output](.PoC/Screenshot_21.png)
 
 **Figure 2.1: Dumping Local SAM Hashes and LSA Secrets with `impacket-secretsdump`**
 
