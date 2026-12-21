@@ -115,6 +115,11 @@ wpscan --url http://internal.thm/blog -U admin -P /usr/share/wordlists/rockyou.t
 
 * **Discovered Credentials:** `admin : my2boys`
 
+
+#### 🔍 WordPress Login Portal Discovery
+
+Upon enumerating the `/blog` directory, the administrative authentication endpoint was identified at `/blog/wp-login.php`. Navigating to this URL confirms a publicly accessible WordPress login portal, which serves as a potential attack vector for credential brute-forcing or username enumeration.
+
 ```bash
 http://internal.thm/blog/wp-login.php
 ```
@@ -122,6 +127,28 @@ or
 ```bash
 http://1internal.thm/blog/wp-admin
 ```
+
+#### 📸 Proof of Concept (PoC):
+
+![WordPress Login Page](./PoC/Screenshot_18.png)
+
+*Figure X: Accessing `http://internal.thm` in the browser confirms an exposed WordPress administrative login portal.*
+
+
+
+
+#### 📸 Proof of Concept (PoC):
+
+![Users Enumeration](./PoC/Screenshot_18.png)
+![Users Enumeration](./PoC/Screenshot_18.png)
+
+
+![Password Brute-Force](./PoC/Screenshot_18.png)
+![Password Brute-Force](./PoC/Screenshot_18.png)
+
+
+![Password Brute-Force](./PoC/Screenshot_18.png)
+
 
 
 ### Reverse Shell via Theme Editor
