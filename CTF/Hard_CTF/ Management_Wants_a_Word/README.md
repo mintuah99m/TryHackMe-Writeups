@@ -101,6 +101,9 @@ hashcat -m 1000 hash.txt /usr/share/wordlists/rockyou.txt
 ![Hashcat Cracked Password](PoC/Screenshot_24.png)
 
 
+**Figure 3.1: Cracking Vera's Extracted NTLM Hash Using Hashcat and `rockyou.txt`**
+
+
 
 ### 4. Decrypting the DPAPI Master Key
 Locate Vera's DPAPI Master Key file inside `Users/vera/AppData/Roaming/Microsoft/Protect/<SID>/`. Using Vera's SID and cracked password, decrypt the Master Key with `impacket-dpapi` (or `dpapick3`):
