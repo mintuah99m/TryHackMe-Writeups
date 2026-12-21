@@ -1,6 +1,6 @@
 # 🛡️ TryHackMe: Internal — Penetration Testing Write-Up
 
-![Room Banner](PoC/222b3e855f88a482c1267748f76f90e0.png)
+![Room Banner](PoC/222b3e855f88a482c1267748f76f90e0.jpeg)
 
 
 ## 📋 Room Information
