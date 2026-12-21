@@ -151,6 +151,13 @@ find . -path "*Protect/S-1-5-*" -type f
 > **Note:** The `Preferred` file indicates the currently active master key, while `c90719ef-5b98-474e-b934-136d606a702a` is the actual encrypted DPAPI Master Key file.
 
 
+#### 📸 Proof of Concept (PoC):
+
+![DPAPI Master Key Location](PoC/Screenshot_28.png)
+
+*Figure 1: Locating the DPAPI Master Key (`c90719ef-5b98-474e-b934-136d606a702a`) inside the KAPE triage directory.*
+
+
 
 ### 6. Decrypting the DPAPI Master Key
 Locate Vera's DPAPI Master Key file inside `Users/vera/AppData/Roaming/Microsoft/Protect/<SID>/`. Using Vera's SID and cracked password, decrypt the Master Key with `impacket-dpapi` (or `dpapick3`):
