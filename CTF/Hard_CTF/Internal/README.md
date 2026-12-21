@@ -171,13 +171,13 @@ http://1internal.thm/blog/wp-admin
 #### 📸 Proof of Concept (PoC):
 
 
-![WordPress Administration Email Verification Bypass](./PoC/Screenshot_25.pn)
+![WordPress Administration Email Verification Bypass](./PoC/Screenshot_25.png)
 
-*Figure X: Successful WordPress administrative login showing the administration email verification prompt with the "Remind me later" option highlighted.*
+*Figure 3.1: Successful WordPress administrative login showing the administration email verification prompt with the "Remind me later" option highlighted.*
 
 ![Figure X: Injecting PHP Reverse Shell Payload into WordPress 404.php Template](./PoC/Screenshot_8.png)
 
-*Figure X: Modifying the `404.php` template within the WordPress Theme Editor to inject a PHP reverse shell payload.*
+*Figure 3.2: Modifying the `404.php` template within the WordPress Theme Editor to inject a PHP reverse shell payload.*
 
 
 #### 2. Start Netcat Listener
@@ -199,7 +199,7 @@ http://internal.thm/blog/wp-content/themes/twentyseventeen/404.php
 
 ![Figure Y: Reverse Shell Connection Established as www-data on Port 1234](./PoC/Screenshot_9.png)
 
-*Figure Y: Netcat listener receiving the reverse shell callback from `10.49.171.185` and confirming command execution as `www-data@internal`.*
+*Figure 3.3: Netcat listener receiving the reverse shell callback from `10.49.171.185` and confirming command execution as `www-data@internal`.*
 
 
 #### 4. Stabilize the Interactive Shell
