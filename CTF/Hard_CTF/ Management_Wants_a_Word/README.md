@@ -209,6 +209,7 @@ Decrypted key: 0x5e5715ec9b6df5a86e97902692a66d28e691f05d5bc1e04d0159cfe960e94c9
 Locate Chrome's User Data directory (`Users/vera/AppData/Local/Google/Chrome/User Data/`):
 
 ```bash
+cd management-wants-a-word-forensics-hh-day-14/KAPE/C
 find . -type f -iname "Login Data" 2>/dev/null
 ```
 1. Extract the `encrypted_key` from the `Local State` JSON file.
@@ -269,6 +270,9 @@ Inside `Users/vera/Documents/`, there is a 100 MB file named `backup` with no fi
 
 1. Unlock the VeraCrypt container using `cryptsetup` and enter the password recovered from Chrome:
 
+```bash
+cd management-wants-a-word-forensics-hh-day-14/KAPE/C
+```
 ```bash
 sudo cryptsetup open --type tcrypt --veracrypt Users/vera/Documents/backup vaaault
 ```
