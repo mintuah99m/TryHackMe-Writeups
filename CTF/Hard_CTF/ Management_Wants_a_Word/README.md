@@ -121,9 +121,11 @@ ls
 
 📸 **Proof of Concept (PoC):**
 
+![Figure 4.1: Navigating to Protect Directory](/PoC/Screenshot_27.png)
+
 **Figure 4.1: Navigating to `AppData/Roaming/Microsoft/Protect` to Identify Vera's SID**
 
-![Figure 4.1: Navigating to Protect Directory](/PoC/Screenshot_27.png)
+
 
 
 
