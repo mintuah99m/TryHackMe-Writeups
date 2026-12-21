@@ -256,7 +256,7 @@ conn.close()
 
 #### 📸 Proof of Concept (PoC):
 
-![Chrome Saved Credentials Decrypted](screenshots/chrome_credentials_decrypted.png)
+![Chrome Saved Credentials Decrypted](PoC/Screenshot_30.png)
 
 
 ### 8. Mounting the VeraCrypt Volume
