@@ -106,7 +106,7 @@ hashcat -m 1000 hash.txt /usr/share/wordlists/rockyou.txt
 **Figure 3.1: Cracking Vera's Extracted NTLM Hash Using Hashcat and `rockyou.txt`**
 
 
-### 4.Identifying Vera's Security Identifier (SID)
+### 4.Identifying Vera's Security Identifier (VERA_SID)
 
 Before decrypting the DPAPI Master Key, navigate into Vera's `AppData\Roaming\Microsoft\Protect` directory to retrieve her full Windows SID from the folder name:
 
