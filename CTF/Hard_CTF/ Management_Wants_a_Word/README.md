@@ -126,10 +126,32 @@ ls
 **Figure 4.1: Navigating to `AppData/Roaming/Microsoft/Protect` to Identify Vera's SID**
 
 
+### 5. Finding the DPAPI Master Key
+
+To decrypt user credentials or browser data from the KAPE triage image, we first need to locate the target user's DPAPI Master Key file inside the `Protect` directory.
+
+#### Command Used:
+```bash
+find . -path "*Protect/S-1-5-*" -type f
+```
+
+#### Output:
+```text
+./management-wants-a-word-forensics-hh-day-14/KAPE/C/Users/vera/AppData/Roaming/Microsoft/Protect/S-1-5-21-2529683458-431225740-1723070931-1000/Preferred
+./management-wants-a-word-forensics-hh-day-14/KAPE/C/Users/vera/AppData/Roaming/Microsoft/Protect/S-1-5-21-2529683458-431225740-1723070931-1000/c90719ef-5b98-474e-b934-136d606a702a
+```
+
+#### Extracted Details:
+* **Target User:** `vera`
+* **User SID:** `S-1-5-21-2529683458-431225740-1723070931-1000`
+* **Master Key GUID:** `c90719ef-5b98-474e-b934-136d606a702a`
+* **Full Path:** `./management-wants-a-word-forensics-hh-day-14/KAPE/C/Users/vera/AppData/Roaming/Microsoft/Protect/S-1-5-21-2529683458-431225740-1723070931-1000/c90719ef-5b98-474e-b934-136d606a702a`
+
+> **Note:** The `Preferred` file indicates the currently active master key, while `c90719ef-5b98-474e-b934-136d606a702a` is the actual encrypted DPAPI Master Key file.
 
 
 
-### 5. Decrypting the DPAPI Master Key
+### 6. Decrypting the DPAPI Master Key
 Locate Vera's DPAPI Master Key file inside `Users/vera/AppData/Roaming/Microsoft/Protect/<SID>/`. Using Vera's SID and cracked password, decrypt the Master Key with `impacket-dpapi` (or `dpapick3`):
 
 ```bash
@@ -153,7 +175,7 @@ impacket-dpapi masterkey \
 ![DPAPI Master Key Decryption](screenshots/dpapi_masterkey_decrypted.png)
 
 
-### 6. Extracting Chrome Saved Credentials
+### 7. Extracting Chrome Saved Credentials
 Locate Chrome's User Data directory (`Users/vera/AppData/Local/Google/Chrome/User Data/`):
 
 ```bash
@@ -207,7 +229,7 @@ conn.close()
 ![Chrome Saved Credentials Decrypted](screenshots/chrome_credentials_decrypted.png)
 
 
-### 7. Mounting the VeraCrypt Volume
+### 8. Mounting the VeraCrypt Volume
 Inside `Users/vera/Documents/`, there is a 100 MB file named `backup` with no file extension—identifying it as an encrypted **VeraCrypt** volume.
 
 1. Unlock the VeraCrypt container using `cryptsetup` and enter the password recovered from Chrome:
