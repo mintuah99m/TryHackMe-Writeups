@@ -227,6 +227,7 @@ Found modulus (little) at 0x2610d6f
 
 ![Decrypted C2 Administrator NTLM Hash](./PoC/Screenshot_17.png)
 
+*Figure 5.4: Executing `decrypt_covenant_traffic.py` with the recovered RSA private key (`keys/privkey1.pem`) to extract the new AES session key from `stream_1490.txt`.*
 
 
 
@@ -242,7 +243,11 @@ Found modulus (little) at 0x2610d6f
 
 ![Decrypted C2 Administrator NTLM Hash](./PoC/Screenshot_21.png)
 
+*Figure 5.6: Decrypted Covenant C2 traffic (`Response message 13`) revealing the Mimikatz `lsadump::sam` execution output and the recovered Administrator NTLM hash (`13b1e64400203ecf38b1fdea2b11a09f`).*
+
+
 ---
+
 
 ### 6. Capturing the Flag
 Further down in `decrypted_c2.txt` (around Message 8 / Message 15 depending on stream parsing), the attacker executed a desktop screenshot capture task (`ScreenShot`), returning a large Base64-encoded PNG image.
@@ -256,9 +261,15 @@ Further down in `decrypted_c2.txt` (around Message 8 / Message 15 depending on s
 
 ![Decrypted Desktop Screenshot Flag](./PoC/Screenshot_29.png)
 
+*Figure 6.1: Creating and saving the extracted flag into `flag.txt` using the `nano` text editor in the working directory.*
+
 ![Decrypted Desktop Screenshot Flag](./PoC/Screenshot_28.png)
 
+*Figure 6.2: Decoding and rendering the Base64-encoded PNG screenshot from C2 Response message 15 in CyberChef (`From Base64` -> `Render Image`) to reveal the final flag.*
+
+
 ---
+
 
 ## Summary of Findings
 
