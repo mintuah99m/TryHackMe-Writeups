@@ -216,6 +216,7 @@ find . -type f -iname "Login Data" 2>/dev/null
 3. Decrypt the `password_value` blobs stored inside the `Default/Login Data` SQLite database:
 
 ```bash
+cd ../../..
 python3 chrome_decrypt6.py
 ```
 ```python
