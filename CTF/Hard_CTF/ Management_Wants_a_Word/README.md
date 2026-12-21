@@ -35,6 +35,7 @@ The goal of this investigation is to reconstruct Vera's activities and uncover e
 First, inspect the extracted challenge archive and navigate into the KAPE triage directory (`KAPE/C`) to locate the target Windows file system (`Users` and `Windows` directories).
 
 ```bash
+unzip  management-wants-a-word-forensics-hh-day-14-1785854680266.zip
 ls
 cd management-wants-a-word-forensics-hh-day-14
 ls
