@@ -128,6 +128,9 @@ strings -el evidence.exe | grep -E "^[A-Za-z0-9+/]{43}=$"
 
 ![ILSpy GruntStager AES Key](./PoC/Screenshot_12.png)
 
+*Figure 4.1: Extracting and decompressing the `radius` TCP stream from `traffic.pcapng` into `evidence.exe` via `tshark` and Python, followed by isolating the embedded Base64 string using `strings`.*
+
+
 ---
 
 ### 5. Decrypting Covenant C2 Traffic & Administrator NTLM Hash
