@@ -97,7 +97,9 @@ hashcat -m 1000 hash.txt /usr/share/wordlists/rockyou.txt
 
 #### 📸 Proof of Concept (PoC):
 
-![Hashcat Cracked Password](screenshots/vera_cracked_password.png)
+![Hashcat Cracked Password](PoC/Screenshot_22.png)
+![Hashcat Cracked Password](PoC/Screenshot_24.png)
+
 
 
 ### 4. Decrypting the DPAPI Master Key
