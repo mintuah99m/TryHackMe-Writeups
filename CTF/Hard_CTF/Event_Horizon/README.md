@@ -143,6 +143,8 @@ Covenant C2 uses an initial AES key for Stage 0 negotiation, followed by RSA-enc
 
 ![Decrypted C2 Administrator NTLM Hash](./PoC/Screenshot_15.png)
 
+*Figure 5.1: Following `tcp.stream eq 1490` in Wireshark to inspect the Covenant C2 HTTP traffic and exporting the stream content to `traffic.txt`.*
+
 
 
 2. **Extract RSA Modulus:** Run `decrypt_covenant_traffic.py` against the Stage 0 POST request (packet `4742`) using the initial AES key to retrieve the RSA `modulus`.
@@ -162,9 +164,10 @@ python3 decrypt_covenant_traffic.py modulus -i data.txt -k "l86TfRDvvJMtXWxr1PSo
 
 ![Decrypted C2 Administrator NTLM Hash](./PoC/Screenshot_16.png)
 
+*Figure 5.2: Executing `decrypt_covenant_traffic.py` with the extracted Base64 AES key to recover the RSA modulus and exponent from the Stage 0 traffic (`data.txt`).*
 
 
-4. **Carve RSA Private Key from Memory Dump:** Use `extract_privatekey.py` with the extracted modulus against `powershell.DMP`.
+3. **Carve RSA Private Key from Memory Dump:** Use `extract_privatekey.py` with the extracted modulus against `powershell.DMP`.
 
 ```bash
 mkdir keys
@@ -211,6 +214,7 @@ Found modulus (little) at 0x2610d6f
 
 ![Decrypted C2 Administrator NTLM Hash](./PoC/Screenshot_18.png)
 
+*Figure 5.3: Carving `powershell.DMP` using a custom Python script to locate the RSA modulus and prime factors (`p` and `q`), reconstructing and exporting the RSA private key to `keys/privkey1.pem`.*
 
 
 
