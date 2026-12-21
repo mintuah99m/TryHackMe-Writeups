@@ -126,7 +126,7 @@ ls
 **Figure 4.1: Navigating to `AppData/Roaming/Microsoft/Protect` to Identify Vera's SID**
 
 
-### 5. Finding the DPAPI Master Key
+### 5. Finding the DPAPI Masterkey (MASTERKEY_GUID)
 
 To decrypt user credentials or browser data from the KAPE triage image, we first need to locate the target user's DPAPI Master Key file inside the `Protect` directory.
 
