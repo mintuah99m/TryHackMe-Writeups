@@ -99,8 +99,9 @@ PORT     STATE SERVICE       REASON          VERSION
 
 #### 📸 Proof of Concept (PoC):
 
-![Figure 1: Nmap Full Port Scan](./PoC/01_nmap_scan.png)
-![Figure 1: Nmap Full Port Scan](./PoC/01_nmap_scan.png)
+![Figure 1: Nmap Full Port Scan](./PoC/Screenshot_1.png)
+![Figure 1: Nmap Full Port Scan](./PoC/Screenshot_2.png)
+![Figure 1: Nmap Full Port Scan](./PoC/Screenshot_6.png)
 *Figure 1: Nmap scan results revealing Active Directory ports (Kerberos, LDAP, SMB) and Atlassian Bitbucket on port 7990.*
 
 
@@ -119,7 +120,7 @@ cat /etc/hosts
 
 #### 📸 Proof of Concept (PoC):
 
-![Figure 1: Configuring /etc/hosts for lab.enterprise.thm](./PoC/01_etc_hosts.png)
+![Figure 1: Configuring /etc/hosts for lab.enterprise.thm](./PoC/Screenshot_7.png)
 *Figure 1: Verifying the `/etc/hosts` entry mapping target IP `10.49.147.156` to the domain `lab.enterprise.thm`.*
 
 
@@ -139,10 +140,10 @@ Information regarding developers was uncovered inside the `Docs` and `Users` sha
 
 #### 📸 Proof of Concept (PoC):
 
-![Figure 2: SMB Share Enumeration](./PoC/02_smb_enum.png)
+![Figure 2: SMB Share Enumeration](./PoC/./PoC/Screenshot_8.png)
 *Figure 2: Enumerating anonymous SMB shares (`Docs` and `Users`) revealing internal developer details.*
 
-![Figure 3: GitHub Commit History](./PoC/03_github_commit.png)
+![Figure 3: GitHub Commit History](./PoC/./PoC/Screenshot_12.png)
 *Figure 3: Inspecting the Git commit history of `management.ps1` to recover hardcoded credentials for `nik`.*
 
 ---
@@ -158,7 +159,8 @@ GetUserSPNs.py lab.enterprise.thm/nik:'ToastyBoi!' -dc-ip \$ip -request
 
 #### 📸 Proof of Concept (PoC):
 
-![Figure 2: Validating Credentials with NetExec and Running GetUserSPNs.py](./PoC/02_smb_auth_kerberoasting.png)
+![Figure 2: Validating Credentials with NetExec and Running GetUserSPNs.py](./PoC/Screenshot_10.png)
+![Figure 2: Validating Credentials with NetExec and Running GetUserSPNs.py](./PoC/Screenshot_11.png)
 *Figure 2: Confirming valid domain credentials (`LAB.ENTERPRISE.THM\nik:ToastyBoi!`) via `nxc smb` and initiating a Kerberoasting request with `GetUserSPNs.py`.*
 
 ---
@@ -174,7 +176,8 @@ hashcat -m 13100 bitbucket_hash.txt /usr/share/wordlists/rockyou.txt
 
 #### 📸 Proof of Concept (PoC):
 
-![Figure 5: Hashcat TGS Cracking](./PoC/05_hashcat_crack.png)
+![Figure 5: Hashcat TGS Cracking](./PoC/Screenshot_13.png)
+![Figure 5: Hashcat TGS Cracking](./PoC/Screenshot_15.png)
 *Figure 5: Cracking the Kerberos TGS hash (`-m 13100`) with Hashcat to reveal the password `littlebucket`.*
 
 ---
@@ -193,8 +196,9 @@ Once logged in, the `user.txt` flag was retrieved from the user's Desktop.
 
 #### 📸 Proof of Concept (PoC):
 
-![Figure 6: RDP Access and User Flag](./PoC/06_user_flag.png)
-*Figure 6: Establishing an RDP session as `bitbucket` and retrieving `user.txt` from the Desktop.*
+![Figure 6: RDP Access and User Flag](./PoC/Screenshot_17.png)
+![Figure 6: RDP Access and User Flag](./PoC/Screenshot_16.png)
+Figure 6: Establishing an RDP session as `bitbucket` and retrieving `user.txt` from the Desktop.*
 
 ---
 
