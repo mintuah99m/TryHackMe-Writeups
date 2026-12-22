@@ -123,7 +123,7 @@ cat /etc/hosts
 *Figure 1: Verifying the `/etc/hosts` entry mapping target IP `10.49.147.156` to the domain `lab.enterprise.thm`.*
 
 
-### 1.2 SMB & GitHub Enumeration
+### 1.3 SMB & GitHub Enumeration
 `smbclient` was used to enumerate accessible SMB shares:
 
 ```bash
