@@ -116,14 +116,14 @@ nano /etc/hosts
 cat /etc/hosts
 ```
 
-
-#### Proof of Concept — `/etc/hosts` Domain Mapping
+#### 📸 Proof of Concept (PoC):
 
 ![Figure 1: Configuring /etc/hosts for lab.enterprise.thm](./PoC/01_etc_hosts.png)
 *Figure 1: Verifying the `/etc/hosts` entry mapping target IP `10.49.147.156` to the domain `lab.enterprise.thm`.*
 
 
 ### 1.3 SMB & GitHub Enumeration
+
 `smbclient` was used to enumerate accessible SMB shares:
 
 ```bash
@@ -135,7 +135,9 @@ https://github.com/Nik-enterprise-dev/mgmtScript.ps1/commit/c3c239df75fefbe7563d
 
 Information regarding developers was uncovered inside the `Docs` and `Users` shares. Combining this with the Atlassian Bitbucket instance running on port `7990` and searching online for **"Enterprise THM GitHub"**, a public GitHub repository belonging to a developer named **Nick** was discovered. Inspecting the commit history of `management.ps1` inside the repository revealed hardcoded credentials for the user `nik`.
 
-#### Proof of Concept — SMB & OSINT Credential Discovery
+
+#### 📸 Proof of Concept (PoC):
+
 ![Figure 2: SMB Share Enumeration](./PoC/02_smb_enum.png)
 *Figure 2: Enumerating anonymous SMB shares (`Docs` and `Users`) revealing internal developer details.*
 
@@ -153,7 +155,7 @@ nxc smb \$ip -u 'nik' -p 'ToastyBoi!'
 GetUserSPNs.py lab.enterprise.thm/nik:'ToastyBoi!' -dc-ip \$ip -request
 ```
 
-#### Proof of Concept — SMB Validation & Kerberoasting Execution
+#### 📸 Proof of Concept (PoC):
 
 ![Figure 2: Validating Credentials with NetExec and Running GetUserSPNs.py](./PoC/02_smb_auth_kerberoasting.png)
 *Figure 2: Confirming valid domain credentials (`LAB.ENTERPRISE.THM\nik:ToastyBoi!`) via `nxc smb` and initiating a Kerberoasting request with `GetUserSPNs.py`.*
@@ -168,7 +170,9 @@ hashcat -m 13100 bitbucket_hash.txt /usr/share/wordlists/rockyou.txt
 ```
 * **Cracked Credentials:** `bitbucket : littlebucket`
 
-#### Proof of Concept — Offline Password Cracking
+
+#### 📸 Proof of Concept (PoC):
+
 ![Figure 5: Hashcat TGS Cracking](./PoC/05_hashcat_crack.png)
 *Figure 5: Cracking the Kerberos TGS hash (`-m 13100`) with Hashcat to reveal the password `littlebucket`.*
 
@@ -183,7 +187,9 @@ xfreerdp /u:bitbucket /p:littlebucket /v:<TARGET_IP> /cert:ignore
 
 Once logged in, the `user.txt` flag was retrieved from the user's Desktop.
 
-#### Proof of Concept — Initial Foothold & User Flag
+
+#### 📸 Proof of Concept (PoC):
+
 ![Figure 6: RDP Access and User Flag](./PoC/06_user_flag.png)
 *Figure 6: Establishing an RDP session as `bitbucket` and retrieving `user.txt` from the Desktop.*
 
