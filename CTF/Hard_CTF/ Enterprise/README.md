@@ -182,10 +182,12 @@ hashcat -m 13100 bitbucket_hash.txt /usr/share/wordlists/rockyou.txt
 Because WinRM access was restricted for this user, `xfreerdp` was used to establish an RDP session:
 
 ```bash
-xfreerdp /u:bitbucket /p:littlebucket /v:<TARGET_IP> /cert:ignore
+xfreerdp /u:bitbucket /p:littleredbucket /v:10.49.147.156 /cert:ignore
 ```
-
 Once logged in, the `user.txt` flag was retrieved from the user's Desktop.
+
+***User Flag*** THM{ed882d02b3424*******************}
+
 
 
 #### 📸 Proof of Concept (PoC):
