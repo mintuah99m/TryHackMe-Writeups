@@ -129,6 +129,9 @@ cat /etc/hosts
 ```bash
 smbclient -L //10.49.147.156/ -N
 ```
+```bash
+https://github.com/Nik-enterprise-dev/mgmtScript.ps1/commit/c3c239df75fefbe7563d1d29c963ba1f01e4fe5a
+```
 
 Information regarding developers was uncovered inside the `Docs` and `Users` shares. Combining this with the Atlassian Bitbucket instance running on port `7990` and searching online for **"Enterprise THM GitHub"**, a public GitHub repository belonging to a developer named **Nick** was discovered. Inspecting the commit history of `management.ps1` inside the repository revealed hardcoded credentials for the user `nik`.
 
@@ -151,6 +154,7 @@ GetUserSPNs.py lab.enterprise.thm/nik:'ToastyBoi!' -dc-ip \$ip -request
 ```
 
 #### Proof of Concept — SMB Validation & Kerberoasting Execution
+
 ![Figure 2: Validating Credentials with NetExec and Running GetUserSPNs.py](./PoC/02_smb_auth_kerberoasting.png)
 *Figure 2: Confirming valid domain credentials (`LAB.ENTERPRISE.THM\nik:ToastyBoi!`) via `nxc smb` and initiating a Kerberoasting request with `GetUserSPNs.py`.*
 
