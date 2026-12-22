@@ -24,6 +24,58 @@ The attack chain leveraged the following key vulnerabilities:
 
 ---
 
+## 🎯 Scenario & Overview
+
+> *"You just landed in an internal network. You scan the network, and there's only the Domain Controller..."*
+
+**Enterprise** is a Hard-level Windows Active Directory room simulating an internal penetration test where initial network discovery reveals only a single active host: the primary Domain Controller (`LAB-DC.lab.enterprise.thm`). With no secondary workstations or member servers available on the subnet, the assessment requires chaining multiple OSINT, Active Directory, and local privilege escalation misconfigurations to achieve full domain compromise (`NT AUTHORITY\SYSTEM`).
+
+### Attack Chain Summary
+* **Reconnaissance & OSINT:** Enumerating the `lab.enterprise.thm` domain, inspecting anonymous SMB shares (`Docs` and `Users`), and pivoting from an internal Atlassian Bitbucket instance (`7990/tcp`) to a developer's public GitHub repository to recover hardcoded credentials from commit history.
+* **Initial Access (Kerberoasting):** Using the recovered domain user credentials to query Service Principal Names (SPNs), extract the Kerberos TGS ticket for the `bitbucket` service account, and crack the password offline to gain an RDP foothold.
+* **Privilege Escalation (Unquoted Service Path):** Auditing local Windows services to exploit an unquoted executable path in `ZeroTierOneService` running as `LocalSystem`, achieving `NT AUTHORITY\SYSTEM` privileges and capturing the final root flag.
+
+
+## 🛠️ Tools Used & Lab Environment
+
+### Lab Environment
+* **Attacking Machine:** Kali Linux (OpenVPN connection to TryHackMe network)
+* **Target Machine:** Windows Server (Active Directory Domain Controller)
+* **Hostname & Domain:** `LAB-DC.lab.enterprise.thm`
+* **Target IP:** `<TARGET_IP>` *(e.g., `10.10.x.x`)*
+* **Attacker IP:** `<ATTACKER_IP>` *(e.g., `10.x.x.x`)*
+
+### Tools & Utilities
+
+| Phase | Tool / Utility | Purpose |
+| :--- | :--- | :--- |
+| **Reconnaissance** | `nmap` | Full TCP port scanning and service/version enumeration |
+| **SMB Enumeration** | `smbclient` | Listing and inspecting accessible SMB shares (`Docs`, `Users`) |
+| **OSINT** | Web Browser / GitHub | Inspecting Atlassian Bitbucket (`7990/tcp`) and developer Git commit history |
+| **Kerberoasting** | `impacket-GetUserSPNs` | Querying domain SPNs and requesting Kerberos TGS tickets |
+| **Password Cracking** | `hashcat` | Offline cracking of the Kerberos 5 TGS-REP hash (`-m 13100`) using `rockyou.txt` |
+| **Remote Access** | `xfreerdp` | Establishing an interactive RDP session as the `bitbucket` user |
+| **PrivEsc Enumeration** | `PowerUp.ps1` | Auditing Windows services and identifying the Unquoted Service Path vulnerability |
+| **Exploitation** | `msfvenom` & `netcat` | Generating a reverse shell binary (`ZeroTier.exe`) and catching the `SYSTEM` shell |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## 🔍 1. Reconnaissance & Enumeration
 
 ### 1.1 Nmap Scan
