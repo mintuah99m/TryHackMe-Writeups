@@ -3,7 +3,7 @@
 ![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755.png)
 
 
-## 📄 Room Information
+## 📋 Room Information
 - **Platform:** TryHackMe
 - **Room Name:** Enterprise
 - **Difficulty:** Hard
