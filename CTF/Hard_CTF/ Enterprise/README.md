@@ -97,18 +97,31 @@ PORT     STATE SERVICE       REASON          VERSION
 |_http-title: Log in to continue - Log in with Atlassian account
 ```
 
+#### 📸 Proof of Concept (PoC):
 
-The domain name `lab.enterprise.thm` was identified from the scan results and added to the `/etc/hosts` file.
-```bash
-nano /etc/hosts
-lab.enterprise.thm
-```
-
-#### Proof of Concept — Nmap Enumeration
 ![Figure 1: Nmap Full Port Scan](./PoC/01_nmap_scan.png)
 *Figure 1: Nmap scan results revealing Active Directory ports (Kerberos, LDAP, SMB) and Atlassian Bitbucket on port 7990.*
 
----
+
+### 1.2 Host Configuration (`/etc/hosts`)
+To ensure proper domain resolution for Active Directory services (Kerberos, LDAP, and SMB), the target IP address (`10.49.147.156`) was mapped to `lab.enterprise.thm` in the local `/etc/hosts` file:
+
+```bash
+echo "10.49.147.156   lab.enterprise.thm" | sudo tee -a /etc/hosts
+cat /etc/hosts
+```
+Or
+```bash
+nano /etc/hosts
+cat /etc/hosts
+```
+
+
+#### Proof of Concept — `/etc/hosts` Domain Mapping
+
+![Figure 1: Configuring /etc/hosts for lab.enterprise.thm](./PoC/01_etc_hosts.png)
+*Figure 1: Verifying the `/etc/hosts` entry mapping target IP `10.49.147.156` to the domain `lab.enterprise.thm`.*
+
 
 ### 1.2 SMB & GitHub Enumeration
 `smbclient` was used to enumerate accessible SMB shares:
