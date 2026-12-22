@@ -1,6 +1,6 @@
 #  TryHackMe: Enterprise — Penetration Testing Writeup
 
-![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755.png)
+![Room Banner](PoC/17a909f942e200104874be3a95802e21.png)
 
 
 ## 📋 Room Information
