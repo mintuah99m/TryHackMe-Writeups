@@ -127,7 +127,7 @@ cat /etc/hosts
 `smbclient` was used to enumerate accessible SMB shares:
 
 ```bash
-smbclient -L //<TARGET_IP>/ -N
+smbclient -L //10.49.147.156/ -N
 ```
 
 Information regarding developers was uncovered inside the `Docs` and `Users` shares. Combining this with the Atlassian Bitbucket instance running on port `7990` and searching online for **"Enterprise THM GitHub"**, a public GitHub repository belonging to a developer named **Nick** was discovered. Inspecting the commit history of `management.ps1` inside the repository revealed hardcoded credentials for the user `nik`.
