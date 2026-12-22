@@ -59,43 +59,50 @@ The attack chain leveraged the following key vulnerabilities:
 | **Exploitation** | `msfvenom` & `netcat` | Generating a reverse shell binary (`ZeroTier.exe`) and catching the `SYSTEM` shell |
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## 🔍 1. Reconnaissance & Enumeration
 
-### 1.1 Nmap Scan
+### 1.1 Port Scan
 An initial Nmap scan was performed to identify open ports and running services on the target machine:
 
 ```bash
-nmap -sC -sV -p- -T4 -oN nmap_scan.txt <TARGET_IP>
+nmap -sS -sV -sC -vv -T5 10.49.147.156 -oN scan.txt -A
+```
+Or
+```bash
+rustscan -a 10.49.147.156 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 ```
 
-**Key Open Ports:**
-* **53/tcp:** DNS
-* **80/tcp:** HTTP (IIS Default / Domain Info)
-* **88/tcp:** Kerberos
-* **135, 139, 445/tcp:** RPC & SMB
-* **389, 636/tcp:** LDAP
-* **3389/tcp:** RDP
-* **5985/tcp:** WinRM
-* **7990/tcp:** Atlassian Bitbucket
+***Output***
+```bash
+PORT     STATE SERVICE       REASON          VERSION
+53/tcp   open  domain        syn-ack ttl 126 Simple DNS Plus
+80/tcp   open  http          syn-ack ttl 126 Microsoft IIS httpd 10.0
+|_http-title: Site doesn't have a title (text/html).
+| http-methods: 
+|   Supported Methods: OPTIONS TRACE GET HEAD POST
+|_  Potentially risky methods: TRACE
+|_http-server-header: Microsoft-IIS/10.0
+88/tcp   open  kerberos-sec  syn-ack ttl 126 Microsoft Windows Kerberos (server time: 2026-12-22 19:13:28Z)
+135/tcp  open  msrpc         syn-ack ttl 126 Microsoft Windows RPC
+139/tcp  open  netbios-ssn   syn-ack ttl 126 Microsoft Windows netbios-ssn
+389/tcp  open  ldap          syn-ack ttl 126 Microsoft Windows Active Directory LDAP (Domain: ENTERPRISE.THM, Site: Default-First-Site-Name)
+445/tcp  open  microsoft-ds? syn-ack ttl 126
+464/tcp  open  kpasswd5?     syn-ack ttl 126
+593/tcp  open  ncacn_http    syn-ack ttl 126 Microsoft Windows RPC over HTTP 1.0
+636/tcp  open  tcpwrapped    syn-ack ttl 126
+3268/tcp open  ldap          syn-ack ttl 126 Microsoft Windows Active Directory LDAP (Domain: ENTERPRISE.THM, Site: Default-First-Site-Name)
+3269/tcp open  tcpwrapped    syn-ack ttl 126
+5985/tcp open  http          syn-ack ttl 126 Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
+7990/tcp  open  http          syn-ack ttl 126 Microsoft IIS httpd 10.0
+|_http-title: Log in to continue - Log in with Atlassian account
+```
+
 
 The domain name `lab.enterprise.thm` was identified from the scan results and added to the `/etc/hosts` file.
+```bash
+nano /etc/hosts
+lab.enterprise.thm
+```
 
 #### Proof of Concept — Nmap Enumeration
 ![Figure 1: Nmap Full Port Scan](./PoC/01_nmap_scan.png)
