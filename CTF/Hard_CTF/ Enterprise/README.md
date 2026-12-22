@@ -42,8 +42,8 @@ The attack chain leveraged the following key vulnerabilities:
 * **Attacking Machine:** Kali Linux (OpenVPN connection to TryHackMe network)
 * **Target Machine:** Windows Server (Active Directory Domain Controller)
 * **Hostname & Domain:** `LAB-DC.lab.enterprise.thm`
-* **Target IP:** `<TARGET_IP>` *(e.g., `10.10.x.x`)*
-* **Attacker IP:** `<ATTACKER_IP>` *(e.g., `10.x.x.x`)*
+* **Target IP:** `10.49.147.156` 
+* **Attacker IP:** `192.168.124.142` 
 
 ### Tools & Utilities
 
@@ -99,6 +99,7 @@ PORT     STATE SERVICE       REASON          VERSION
 
 #### 📸 Proof of Concept (PoC):
 
+![Figure 1: Nmap Full Port Scan](./PoC/01_nmap_scan.png)
 ![Figure 1: Nmap Full Port Scan](./PoC/01_nmap_scan.png)
 *Figure 1: Nmap scan results revealing Active Directory ports (Kerberos, LDAP, SMB) and Atlassian Bitbucket on port 7990.*
 
