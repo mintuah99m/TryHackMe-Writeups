@@ -1,10 +1,15 @@
 #  TryHackMe: Enterprise — Penetration Testing Writeup
 
-* **Platform:** TryHackMe
-* **Room:** [Enterprise](https://tryhackme.com)
-* **Difficulty:** Hard
-* **OS:** Windows (Active Directory Domain Controller)
-* **Author:** [Your Name]
+![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755.png)
+
+
+## 📄 Room Information
+- **Platform:** TryHackMe
+- **Room Name:** Enterprise
+- **Difficulty:** Hard
+- **Category / Domain:** Active Directory / Windows Penetration Testing
+- **Author:** MD.SYFUL HAQUE
+- **Tools Used:** `nmap`, `smbclient`, `impacket-GetUserSPNs`, `hashcat`, `xfreerdp`, `PowerUp.ps1`, `msfvenom`
 
 ---
 
