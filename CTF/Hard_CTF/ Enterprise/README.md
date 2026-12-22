@@ -140,10 +140,10 @@ Information regarding developers was uncovered inside the `Docs` and `Users` sha
 
 #### 📸 Proof of Concept (PoC):
 
-![Figure 2: SMB Share Enumeration](./PoC/./PoC/Screenshot_8.png)
+![Figure 2: SMB Share Enumeration](./PoC/Screenshot_8.png)
 *Figure 2: Enumerating anonymous SMB shares (`Docs` and `Users`) revealing internal developer details.*
 
-![Figure 3: GitHub Commit History](./PoC/./PoC/Screenshot_12.png)
+![Figure 3: GitHub Commit History](./PoC/Screenshot_12.png)
 *Figure 3: Inspecting the Git commit history of `management.ps1` to recover hardcoded credentials for `nik`.*
 
 ---
