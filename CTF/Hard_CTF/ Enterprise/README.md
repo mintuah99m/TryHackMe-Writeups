@@ -168,7 +168,7 @@ The extracted TGS hash was cracked offline using `hashcat`:
 ```bash
 hashcat -m 13100 bitbucket_hash.txt /usr/share/wordlists/rockyou.txt
 ```
-* **Cracked Credentials:** `bitbucket : littlebucket`
+* **Cracked Credentials:** `bitbucket : littleredbucket`
 
 
 #### 📸 Proof of Concept (PoC):
