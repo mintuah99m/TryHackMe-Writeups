@@ -124,7 +124,27 @@ cat /etc/hosts
 *Figure 1: Verifying the `/etc/hosts` entry mapping target IP `10.49.147.156` to the domain `lab.enterprise.thm`.*
 
 
-### 1.3 SMB & GitHub Enumeration
+
+
+#### 1.3 Web Service Enumeration & Information Disclosure (`lab.enterprise.thm`)
+
+1. **Enumerate Primary Web Service (Port 80):** After configuring local name resolution for `lab.enterprise.thm`, navigating to `http://enterprise.thm` returns a static page displaying the warning banner **"Enterprise Domain Controller. Keep out!"**, confirming the active web service on the Domain Controller.
+2. **Inspect Alternate Web Service (Port 7990):** Accessing the Atlassian login portal hosted on `http://enterprise.thm:7990` reveals an internal announcement directly above the sign-in form: **"Reminder to all Enterprise-THM Employees: We are moving to Github!"**.
+3. **Identify OSINT Pivot Vector:** This publicly exposed operational notice leaks the organization's migration to GitHub (`Enterprise-THM`), providing an actionable Open-Source Intelligence (OSINT) lead for external repository and source code enumeration.
+
+
+#### 📸 Proof of Concept (PoC):
+
+![Figure X: Default HTTP landing page on port 80 at http://enterprise.thm](./PoC/Screenshot_9.png)
+*Figure X: Browser response from `http://enterprise.thm` displaying the static Domain Controller warning banner.*
+
+![Figure Y: Atlassian login portal on port 7990 disclosing GitHub migration](./PoC/Screenshot_18.png)
+*Figure Y: Login interface at `http://enterprise.thm:7990` exposing the internal migration notice to GitHub for `Enterprise-THM`.*
+
+
+
+
+### 1.4 SMB & GitHub Enumeration
 
 `smbclient` was used to enumerate accessible SMB shares:
 
@@ -148,7 +168,10 @@ Information regarding developers was uncovered inside the `Docs` and `Users` sha
 
 ---
 
-### 2.1 Credential Validation & Kerberoasting
+### 2 Credential Validation & Kerberoasting
+
+### 2.1 Kerberoasting
+
 Using NetExec (`nxc`), the recovered credentials (`nik : ToastyBoi!`) were validated against the SMB service on `LAB-DC`. Once confirmed valid, `GetUserSPNs.py` (Impacket) was executed to query Service Principal Names (SPNs) and request Kerberos TGS tickets:
 
 ```bash
