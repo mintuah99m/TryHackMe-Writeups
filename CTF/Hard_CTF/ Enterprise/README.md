@@ -151,6 +151,21 @@ cat /etc/hosts
 ```bash
 smbclient -L //10.49.147.156/ -N
 ```
+***Output***
+```bash
+ Sharename       Type      Comment
+        ---------       ----      -------
+        ADMIN$          Disk      Remote Admin
+        C$              Disk      Default share
+        Docs            Disk      
+        IPC$            IPC       Remote IPC
+        NETLOGON        Disk      Logon server share 
+        SYSVOL          Disk      Logon server share 
+        Users           Disk      Users Share. Do Not Touch!
+Reconnecting with SMB1 for workgroup listing.
+do_connect: Connection to 10.48.173.96 failed (Error NT_STATUS_RESOURCE_NAME_NOT_FOUND)
+Unable to connect with SMB1 -- no workgroup available
+```
 ```bash
 https://github.com/Nik-enterprise-dev/mgmtScript.ps1/commit/c3c239df75fefbe7563d1d29c963ba1f01e4fe5a
 ```
