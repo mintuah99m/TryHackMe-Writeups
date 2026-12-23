@@ -261,7 +261,17 @@ Figure 6: Establishing an RDP session as `bitbucket` and retrieving `user.txt` f
 ### 3.1 Enumeration with PowerUp
 `PowerUp.ps1` was transferred to the target machine to enumerate local privilege escalation vectors:
 
-```powershell
+terminal
+```bash
+locate PowerUp.ps1
+cd /usr/share/windows-resources/powersploit/Privesc
+ls
+python3 -m http.server 8000
+```
+Powershell
+```bash
+
+
 Import-Module .\PowerUp.ps1
 Invoke-AllChecks
 ```
