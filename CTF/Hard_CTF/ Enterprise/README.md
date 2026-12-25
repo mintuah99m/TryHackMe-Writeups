@@ -380,6 +380,7 @@ THM{1a1fa94875421296331f145971ca4881}
 
 * **Listener Setup & Initial Session:**
   ![Listener Setup](./PoC/Screenshot_29.png)
+Figure 14: Configuring and Starting the Metasploit multi/handler Listener for a Windows Meterpreter Reverse TCP Payload.
 
 * **Process Migration & Root Flag:**
   ![Root Flag](./PoC/Screenshot_28.png)
