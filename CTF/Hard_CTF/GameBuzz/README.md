@@ -1,6 +1,6 @@
 # TryHackMe: GameBuzz — Penetration Testing Write-Up
 
-![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755.png)
+![Room Banner](./PoC/7c7cb8c35f28c371d4e89fd978608acc.png)
 
 
 ## 📋 Room Information
