@@ -74,6 +74,9 @@ PORT   STATE    SERVICE REASON              VERSION
 ## 🌐 Web Enumeration & Domain Discovery
 
 Navigating to the target IP (`http://10.48.181.11`) on Port 80 reveals a gaming portal branded as **JACKPIRO** featuring navigation menus (`GAME`, `SOFTWARE`, `ABOUT`, `TESTIMONIAL`, `CONTACT`) as well as `Login` and `Signup` functionality.
+```bash
+`http://10.48.181.11
+```
 
 ### Proof of Concept (PoC)
 
@@ -86,11 +89,26 @@ Inspecting the footer section of the landing page under **CONTACT US** exposes a
 *Figure 2: Inspecting the page footer exposes `admin@incognito.com`, identifying the target domain `incognito.com`.*
 
 
+### ⚙️ Host Configuration
 
-The domain was mapped locally in `/etc/hosts`:
+To enable virtual host routing and prepare for subdomain enumeration, the discovered domain **`incognito.com`** was mapped to the target IP address (`10.48.181.11`) inside the local `/etc/hosts` configuration file.
+
+#### Command Executed in Nano Editor
 ```bash
-echo "<TARGET_IP> incognito.com" | sudo tee -a /etc/hosts
+nano /etc/hosts
+cat /etc/hosts
 ```
+#### Command Executed in Echo
+```bash
+echo "10.48.181.11 incognito.com" | sudo tee -a /etc/hosts
+```
+
+#### Proof of Concept (PoC)
+
+![Figure 3: Mapping incognito.com to Target IP in /etc/hosts](./PoC/figure3_etc_hosts.png)
+*Figure 3: Adding `10.48.181.11 incognito.com` to `/etc/hosts` and verifying the entry to resolve the target domain locally.*
+
+
 
 ### Virtual Host & Directory Fuzzing
 Subdomain and directory brute-forcing were performed using `ffuf`:
