@@ -121,7 +121,7 @@ cat /etc/hosts
 #### 📸 Proof of Concept (PoC):
 
 ![Figure 1: Configuring /etc/hosts for lab.enterprise.thm](./PoC/Screenshot_7.png)
-*Figure 1: Verifying the `/etc/hosts` entry mapping target IP `10.49.147.156` to the domain `lab.enterprise.thm`.*
+*Figure 2: Verifying the `/etc/hosts` entry mapping target IP `10.49.147.156` to the domain `lab.enterprise.thm`.*
 
 
 
@@ -136,10 +136,10 @@ cat /etc/hosts
 #### 📸 Proof of Concept (PoC):
 
 ![Figure X: Default HTTP landing page on port 80 at http://enterprise.thm](./PoC/Screenshot_9.png)
-*Figure X: Browser response from `http://enterprise.thm` displaying the static Domain Controller warning banner.*
+*Figure 3: Browser response from `http://enterprise.thm` displaying the static Domain Controller warning banner.*
 
 ![Figure Y: Atlassian login portal on port 7990 disclosing GitHub migration](./PoC/Screenshot_18.png)
-*Figure Y: Login interface at `http://enterprise.thm:7990` exposing the internal migration notice to GitHub for `Enterprise-THM`.*
+*Figure 4: Login interface at `http://enterprise.thm:7990` exposing the internal migration notice to GitHub for `Enterprise-THM`.*
 
 
 
@@ -192,10 +192,10 @@ Information regarding developers was uncovered inside the `Docs` and `Users` sha
 #### 📸 Proof of Concept (PoC):
 
 ![Figure 2: SMB Share Enumeration](./PoC/Screenshot_8.png)
-*Figure 2: Enumerating anonymous SMB shares (`Docs` and `Users`) revealing internal developer details.*
+*Figure 5: Enumerating anonymous SMB shares (`Docs` and `Users`) revealing internal developer details.*
 
 ![Figure 3: GitHub Commit History](./PoC/Screenshot_12.png)
-*Figure 3: Inspecting the Git commit history of `management.ps1` to recover hardcoded credentials for `nik`.*
+*Figure 6: Inspecting the Git commit history of `management.ps1` to recover hardcoded credentials for `nik`.*
 
 ---
 
@@ -215,7 +215,7 @@ GetUserSPNs.py lab.enterprise.thm/nik:'ToastyBoi!' -dc-ip \$ip -request
 
 ![Figure 2: Validating Credentials with NetExec and Running GetUserSPNs.py](./PoC/Screenshot_10.png)
 ![Figure 2: Validating Credentials with NetExec and Running GetUserSPNs.py](./PoC/Screenshot_11.png)
-*Figure 2: Confirming valid domain credentials (`LAB.ENTERPRISE.THM\nik:ToastyBoi!`) via `nxc smb` and initiating a Kerberoasting request with `GetUserSPNs.py`.*
+*Figure 7: Confirming valid domain credentials (`LAB.ENTERPRISE.THM\nik:ToastyBoi!`) via `nxc smb` and initiating a Kerberoasting request with `GetUserSPNs.py`.*
 
 ---
 
@@ -232,7 +232,7 @@ hashcat -m 13100 bitbucket_hash.txt /usr/share/wordlists/rockyou.txt
 
 ![Figure 5: Hashcat TGS Cracking](./PoC/Screenshot_13.png)
 ![Figure 5: Hashcat TGS Cracking](./PoC/Screenshot_15.png)
-*Figure 5: Cracking the Kerberos TGS hash (`-m 13100`) with Hashcat to reveal the password `littlebucket`.*
+*Figure 8: Cracking the Kerberos TGS hash (`-m 13100`) with Hashcat to reveal the password `littlebucket`.*
 
 ---
 
@@ -252,7 +252,7 @@ Once logged in, the `user.txt` flag was retrieved from the user's Desktop.
 
 ![Figure 6: RDP Access and User Flag](./PoC/Screenshot_17.png)
 ![Figure 6: RDP Access and User Flag](./PoC/Screenshot_16.png)
-Figure 6: Establishing an RDP session as `bitbucket` and retrieving `user.txt` from the Desktop.*
+Figure 9: Establishing an RDP session as `bitbucket` and retrieving `user.txt` from the Desktop.*
 
 ---
 
@@ -274,7 +274,7 @@ python3 -m http.server 8000
 #### 📸 Proof of Concept (PoC):
 
 ![Hosting PowerUp.ps1 via Python HTTP Server](./PoC/Screenshot_21.png)
-*Figure X: Locating `PowerUp.ps1` and serving it over HTTP port 8000, showing successful `GET /PowerUp.ps1` requests from the target (`10.48.173.96`).*
+*Figure 10: Locating `PowerUp.ps1` and serving it over HTTP port 8000, showing successful `GET /PowerUp.ps1` requests from the target (`10.48.173.96`).*
 
 ### Generating and Hosting the Malicious Executable (`shell.exe`)
 
@@ -290,7 +290,7 @@ python3 -m http.server 8002
 
 #### 📸 Proof of Concept (PoC):
 ![Generating shell.exe with msfvenom and hosting via HTTP](./PoC/Screenshot_32.png)
-*Figure X: Generating the `shell.exe` Meterpreter payload using `msfvenom` and serving it via a Python HTTP server on port 8002.*
+*Figure 11: Generating the `shell.exe` Meterpreter payload using `msfvenom` and serving it via a Python HTTP server on port 8002.*
 
 
 
@@ -310,7 +310,7 @@ Get-UnquotedService
 
 #### Proof of Concept (PoC)
 ![Enumerating Unquoted Service Path with PowerUp.ps1](./PoC/Screenshot_26.png)
-*Figure X: Running `Get-UnquotedService` from `PowerUp.ps1` to identify the writable unquoted service path in `zerotieroneservice`.*
+*Figure 12: Running `Get-UnquotedService` from `PowerUp.ps1` to identify the writable unquoted service path in `zerotieroneservice`.*
 
 ---
 
@@ -330,7 +330,7 @@ Start-Service -name zerotieroneservice
 
 #### 📸 Proof of Concept (PoC):
 ![Downloading Zero.exe and restarting zerotieroneservice](./PoC/Screenshot_30.png)
-*Figure Y: Downloading the reverse shell payload as `Zero.exe` into `C:\Program Files (x86)\Zero Tier` and restarting `zerotieroneservice` to trigger `SYSTEM` execution.*
+*Figure 13: Downloading the reverse shell payload as `Zero.exe` into `C:\Program Files (x86)\Zero Tier` and restarting `zerotieroneservice` to trigger `SYSTEM` execution.*
 
 
 
