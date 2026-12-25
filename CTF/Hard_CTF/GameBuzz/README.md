@@ -130,7 +130,7 @@ gobuster vhost -u http://incognito.com -w /usr/share/seclists/Discovery/DNS/subd
 To resolve the newly discovered `dev.incognito.com` subdomain locally, the `/etc/hosts` file was updated by appending the subdomain to the target IP entry:
 
 ```bash
-echo "10.48.181.1 incognito.com dev.incognito.com" | sudo tee -a /etc/hosts
+echo "10.48.181.11 incognito.com dev.incognito.com" | sudo tee -a /etc/hosts
 ```
 
 *(Alternatively, edit `/etc/hosts` manually using `sudo nano /etc/hosts` and add `dev.incognito.com` next to `incognito.com`.)*
