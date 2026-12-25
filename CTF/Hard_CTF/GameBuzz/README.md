@@ -58,10 +58,18 @@ The objective of this assessment is to enumerate the web infrastructure, exploit
 ### Nmap Scan
 An initial port and service scan was conducted against the target IP:
 ```bash
-nmap -sC -sV -oN nmap_scan.txt <TARGET_IP>
+nmap -sS -sV -sC -vv -T5 10.48.181.11 -oN scan.txt -A
 ```
-* **Port 80 (HTTP):** Running a web server that redirects to `incognito.com`.
-* **Port 22 (SSH):** Filtered by firewall rules.
+***Output***
+```bash
+PORT   STATE    SERVICE REASON              VERSION
+22/tcp filtered ssh     port-unreach ttl 62
+80/tcp open     http    syn-ack ttl 62      Apache httpd 2.4.29 ((Ubuntu))
+|_http-title: Incognito
+|_http-server-header: Apache/2.4.29 (Ubuntu)
+| http-methods: 
+|_  Supported Methods: HEAD GET OPTIONS
+```
 
 The domain was mapped locally in `/etc/hosts`:
 ```bash
