@@ -4,14 +4,13 @@
 
 
 ## 📋 Room Information
-- **Platform:** TryHackMe
-- **Room Name:** GameBuzz
-- **Difficulty:** Hard
-- **Category / Domain:** Digital Forensics / Cryptography
-- **Author:** MD.SYFUL HAQUE
-- **Tools Used:** `impacket-secretsdump`, `hashcat`, `impacket-dpapi` / `dpapick3`, `cryptsetup` / `VeraCrypt`
 
-
+* **Platform:** TryHackMe
+* **Room Name:** GameBuzz
+* **Difficulty:** Hard
+* **Category / Domain:** Web Exploitation / Linux Privilege Escalation
+* **Author:** MD.SYFUL HAQUE
+* **Tools Used:** `nmap`, `ffuf`, `Burp Suite`, `python3` (`pickle`), `nc`, `knock`, `ssh`
 
 
 ## 📌 Executive Summary
