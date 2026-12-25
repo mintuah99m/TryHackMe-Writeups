@@ -21,6 +21,37 @@
 4. Abusing writable `knockd` configuration files and `sudo` service restart privileges to escalate to **Root**.
 
 ---
+## 📖 Scenario & Overview
+
+**GameBuzz** is a Hard-rated boot-to-root CTF challenge originally featured in the **Incognito 2.0 CTF** event on.The target environment simulates a game review and rating platform hosted by `incognito.com`. 
+
+The objective of this assessment is to enumerate the web infrastructure, exploit application-level flaws to gain an initial foothold, and escalate privileges across multiple local user accounts to achieve full `root` compromise.
+
+### 🎯 Key Attack Vectors & Objectives
+* **Subdomain & Endpoint Discovery:** Identify hidden development subdomains (`dev.incognito.com`) and restricted file upload endpoints.
+* **Insecure Deserialization (RCE):** Chain an arbitrary file upload vulnerability (Path Traversal) with insecure **Python `pickle` deserialization** in the game rating API (`/fetch`) to execute arbitrary code.
+* **Network Access Control Bypass:** Analyze local mail and firewall configurations to execute a **Port Knocking** (`knockd`) sequence and unlock a filtered SSH service.
+* **Linux Privilege Escalation:** Abuse misconfigured file permissions (ACLs) on `/etc/knockd.conf` combined with passwordless `sudo` service restart rights to execute commands as `root`.
+
+## 🛠️ Tools Used & Lab Environment
+
+### 💻 Attacking Environment
+* **Operating System:** Kali Linux (Virtualized via VMware / VirtualBox)
+* **Network Interface:** TryHackMe OpenVPN (`tun0`)
+* **Target Machine:** Linux (Ubuntu-based web server hosting `incognito.com`)
+
+### 🧰 Tools & Utilities
+
+| Category | Tool | Purpose in Assessment |
+| :--- | :--- | :--- |
+| **Reconnaissance** | `nmap` | Initial TCP port scanning and service version detection |
+| **Web Enumeration** | `ffuf` / `gobuster` | Virtual host (subdomain) and hidden directory fuzzing |
+| **Web Proxy** | `Burp Suite` | Intercepting HTTP requests, analyzing `/fetch` API behavior, and injecting payloads |
+| **Exploitation** | `python3` (`pickle`) | Crafting a serialized RCE payload to trigger insecure deserialization |
+| **Shell & Post-Ex** | `netcat` (`nc`) | Catching the initial `www-data` reverse shell |
+| **Network Pivot** | `knock` | Sending TCP SYN packets in sequence (`5020, 6120, 7340`) to unlock SSH |
+| **Remote Access** | `ssh` | Authenticating as `dev1` using discovered private SSH keys (`id_rsa`) |
+
 
 ## 🔍 1. Reconnaissance & Enumeration
 
