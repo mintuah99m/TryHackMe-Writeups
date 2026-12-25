@@ -383,7 +383,7 @@ THM{1a1fa94875421296331f145971ca4881}
 
 * **Process Migration & Root Flag:**
   ![Root Flag](./PoC/Screenshot_28.png)
-
+Figure 15: Privilege Confirmation, Process Migration to lsass.exe, and Retrieval of the root.txt Flag via Meterpreter.
 
 ## 🛡️ 4. Remediation & Mitigation
 
