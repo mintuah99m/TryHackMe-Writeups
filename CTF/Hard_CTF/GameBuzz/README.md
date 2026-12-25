@@ -155,6 +155,22 @@ gobuster dir -u http://dev.incognito.com -w /usr/share/wordlists/dirbuster/direc
 ![Directory Enumeration](screenshots/dir_enum.png)
 
 
+### 4. Sub-Directory Brute-Forcing (`dev.incognito.com/secret`)
+Further enumeration inside the `/secret` directory revealed an upload endpoint:
+
+```bash
+gobuster dir -u http://dev.incognito.com/secret -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
+```
+
+#### Key Findings:
+* **`/upload`** — `Status: 301` `[Size: 330]` → Redirects to `http://incognito.com`
+
+![Secret Directory Enumeration](screenshots/secret_dir_enum.png)
+
+
+
+
+
 
 ## 💥 2. Exploitation (Python Pickle Deserialization)
 
