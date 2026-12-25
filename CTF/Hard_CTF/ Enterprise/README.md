@@ -369,7 +369,7 @@ Finally, read the `root.txt` file from the Administrator's Desktop directory to 
 
 ```text
 meterpreter > cat C:\\Users\\Administrator\\Desktop\\root.txt
-THM{1a1fa94875421296331f145971ca4881}
+THM{1a1fa94875421296*****************}
 ```
 
 ---
