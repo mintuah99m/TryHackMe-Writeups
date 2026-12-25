@@ -110,15 +110,51 @@ echo "10.48.181.11 incognito.com" | sudo tee -a /etc/hosts
 
 
 
-### Virtual Host & Directory Fuzzing
-Subdomain and directory brute-forcing were performed using `ffuf`:
+## 🔍 Web Enumeration & Subdomain Discovery
+
+### 1. Virtual Host (Subdomain) Discovery
+To discover hidden virtual hosts or subdomains on `incognito.com`, `gobuster` was executed in `vhost` mode using the `subdomains-top1million-5000.txt` wordlist:
+
 ```bash
 gobuster vhost -u http://incognito.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt --append-domain
 ```
-* **Discovered Subdomain:** `https://incognito.com` (added to `/etc/hosts`).
-* **Discovered Endpoints:** Directory fuzzing on the dev subdomain revealed `/secret` and `/secret/upload`.
+
+#### Key Findings:
+* **`dev.incognito.com`** — `Status: 200` `[Size: 57]`
+
+![Virtual Host Enumeration](screenshots/vhost_enum.png)
 
 ---
+
+### 2. Updating `/etc/hosts` Configuration
+To resolve the newly discovered `dev.incognito.com` subdomain locally, the `/etc/hosts` file was updated by appending the subdomain to the target IP entry:
+
+```bash
+echo "10.48.181.1 incognito.com dev.incognito.com" | sudo tee -a /etc/hosts
+```
+
+*(Alternatively, edit `/etc/hosts` manually using `sudo nano /etc/hosts` and add `dev.incognito.com` next to `incognito.com`.)*
+```bash
+nano /etc/hosts
+dev.incognito.com
+cat /etc/hosts
+---
+
+```
+
+### 3. Directory Brute-Forcing (`dev.incognito.com`)
+After configuring local DNS resolution, directory enumeration was performed on `http://dev.incognito.com` using `dirbuster`'s medium wordlist:
+
+```bash
+gobuster dir -u http://dev.incognito.com -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
+```
+
+#### Key Findings:
+* **`/secret`** — `Status: 301` `[Size: 323]` → Redirects to `http://dev.incognito.com/secret/`
+
+![Directory Enumeration](screenshots/dir_enum.png)
+
+
 
 ## 💥 2. Exploitation (Python Pickle Deserialization)
 
