@@ -113,7 +113,7 @@ echo "10.48.181.11 incognito.com" | sudo tee -a /etc/hosts
 ### Virtual Host & Directory Fuzzing
 Subdomain and directory brute-forcing were performed using `ffuf`:
 ```bash
-ffuf -w /usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-5000.txt -u http://incognito.com -H "Host: https://incognito.com" -fs <FILTER_SIZE>
+gobuster vhost -u http://incognito.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt --append-domain
 ```
 * **Discovered Subdomain:** `https://incognito.com` (added to `/etc/hosts`).
 * **Discovered Endpoints:** Directory fuzzing on the dev subdomain revealed `/secret` and `/secret/upload`.
