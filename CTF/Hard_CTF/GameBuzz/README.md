@@ -75,7 +75,7 @@ PORT   STATE    SERVICE REASON              VERSION
 
 Navigating to the target IP (`http://10.48.181.11`) on Port 80 reveals a gaming portal branded as **JACKPIRO** featuring navigation menus (`GAME`, `SOFTWARE`, `ABOUT`, `TESTIMONIAL`, `CONTACT`) as well as `Login` and `Signup` functionality.
 ```bash
-`http://10.48.181.11
+http://10.48.181.11
 ```
 
 ### Proof of Concept (PoC)
