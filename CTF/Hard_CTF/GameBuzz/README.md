@@ -71,6 +71,22 @@ PORT   STATE    SERVICE REASON              VERSION
 |_  Supported Methods: HEAD GET OPTIONS
 ```
 
+## 🌐 Web Enumeration & Domain Discovery
+
+Navigating to the target IP (`http://10.48.181.11`) on Port 80 reveals a gaming portal branded as **JACKPIRO** featuring navigation menus (`GAME`, `SOFTWARE`, `ABOUT`, `TESTIMONIAL`, `CONTACT`) as well as `Login` and `Signup` functionality.
+
+### Proof of Concept (PoC)
+
+![Figure 1: JACKPIRO Web Application Landing Page](./PoC/figure1_landing_page.png)
+*Figure 1: Accessing `http://10.48.181.11` displays the main JACKPIRO gaming web portal with authentication options.*
+
+Inspecting the footer section of the landing page under **CONTACT US** exposes an administrative email address (`admin@incognito.com`), revealing the internal domain name **`incognito.com`** for virtual host enumeration.
+
+![Figure 2: Footer Information Disclosure Revealing incognito.com](./PoC/figure2_domain_disclosure.png)
+*Figure 2: Inspecting the page footer exposes `admin@incognito.com`, identifying the target domain `incognito.com`.*
+
+
+
 The domain was mapped locally in `/etc/hosts`:
 ```bash
 echo "<TARGET_IP> incognito.com" | sudo tee -a /etc/hosts
