@@ -2,24 +2,14 @@
 ![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755.png)
 
 ## 📋 Room Information
-- **Platform:** TryHackMe
-- **Room Name:** Uranium_CTF
-- **Difficulty:** Hard
-- **Category / Domain:** Digital Forensics / Cryptography
-- **Author:** MD.SYFUL HAQUE
-- **Tools Used:** `impacket-secretsdump`, `hashcat`, `impacket-dpapi` / `dpapick3`, `cryptsetup` / `VeraCrypt`
 
----
-
-
-
-## Overview
-* **Room:** [Uranium CTF](https://tryhackme.com/room/uranium)
+* **Platform:** TryHackMe
+* **Room Name:** Uranium CTF
 * **Difficulty:** Hard
-* **Target IP:** `<MACHINE_IP>`
-* **Key Vectors:** OSINT, Email Phishing (Reverse Shell), PCAP Forensics, SUID Binary Abuse (`/bin/dd` & `nano`)
+* **Category / Domain:** Phishing / Network Forensics / Privilege Escalation (SUID)
+* **Author:** MD.SYFUL HAQUE
+* **Tools Used:** `nmap`, `sendemail` / `swaks`, `netcat`, `wireshark` / `tshark`, `linpeas`
 
----
 
 ## 1. Reconnaissance & Enumeration
 
