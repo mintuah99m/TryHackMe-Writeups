@@ -122,10 +122,16 @@ cat /etc/hosts
 
 
 ### OSINT & Web Enumeration
-1. Inspect the website on port `80` (`http://<MACHINE_IP>`) to identify employee names and social media links.
+1. Inspect the website on port `80` (`http://10.49.162.162`) to identify employee names and social media links.
 2. Locate the Twitter profile for employee `hakanbey` (`@hakanbe40520689`) to discover his internal email address: `hakanbey@uranium.thm`.
 
----
+
+## 📸 Proof of Concept (PoC):
+![Uranium Coin Webpage](./PoC/Screenshot_5.png)  
+*Figure 1: Uranium Coin web application running on Port 80 (`10.49.162.162`).*
+
+
+
 
 ## 2. Initial Access (Phishing via SMTP)
 
