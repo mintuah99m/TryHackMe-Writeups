@@ -439,3 +439,27 @@ cd /root && cat root.txt
 * **Avoid Plaintext Credentials in Mail:** Remove sensitive credentials from local mail spools (`/var/mail`) and enforce password resets via secure out-of-band channels.
 * **Restrict Configuration File Permissions:** Ensure `/etc/knockd.conf` is owned by `root:root` with `600` (`-rw-------`) permissions so non-root users cannot modify executed commands.
 * **Principle of Least Privilege:** Avoid granting `sudo` permissions to restart daemons that parse user-writable configuration files.
+
+
+## ⚠️ Disclaimer
+> This write-up is documented strictly for educational purposes and authorized security research within the TryHackMe lab environment.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
