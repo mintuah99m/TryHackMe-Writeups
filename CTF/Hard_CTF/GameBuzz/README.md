@@ -195,6 +195,26 @@ gobuster dir -u http://dev.incognito.com/secret -w /usr/share/wordlists/dirbuste
 *Figure 9: Gobuster directory enumeration on `http://incognito.com` discovering the `/upload` endpoint (HTTP 301).*
 
 
+### Accessing the File Upload Functionality
+
+**Objective:**  
+Inspect the newly discovered `/secret/upload/` endpoint in a web browser to analyze the file upload mechanism.
+
+**URL Accessed:**
+```text
+http://incognito.com/secret/upload/
+```
+
+**Findings & Analysis:**
+* **Page Title:** `Dev File Upload`
+* **Functionality:** The page presents a basic file upload form (`Upload a File:` with `Browse...` and `Start Upload` buttons) without any visible client-side extension restrictions, making it a prime target for testing **Unrestricted File Upload** vulnerabilities to achieve Remote Code Execution (RCE).
+
+![Dev File Upload Interface](./PoC/Screenshot_26.png)
+*Figure 10: Accessing the hidden file upload interface ("Dev File Upload") at `http://incognito.com`.*
+
+
+
+
 ## 💥 2. Exploitation (Python Pickle Deserialization)
 
 Intercepting the game rating functionality on the main site revealed a POST request to `/fetch` that loads serialized files using Python's `pickle` library. Meanwhile, `https://incognito.com` allows arbitrary file uploads vulnerable to Path Traversal.
