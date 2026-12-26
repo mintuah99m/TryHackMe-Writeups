@@ -21,9 +21,25 @@
 
 
 
+## 📖 Scenario
 
+You have been tasked with conducting a simulated red-team assessment against a target organization's infrastructure. Your objective is to identify weaknesses across their public-facing web and mail services, leverage social engineering tactics against an internal employee (`hakanbey`) to gain an initial foothold, and escalate privileges to `root` to retrieve all sensitive flags (`user1.txt`, `user2.txt`, and `root.txt`).
 
+## 🛠️ Tools Used & Lab Environment
 
+### Lab Environment
+* **Attacker Machine:** Kali Linux (TryHackMe OpenVPN / AttackBox)
+* **Target Machine:** Linux Server (`uranium.thm` / Ubuntu-based host)
+* **Exposed Services:** HTTP (Port 80), SMTP (Port 25)
+* **Key Vulnerabilities:** Automated Email Execution (Phishing RCE), Cleartext Network Traffic (`.pcap`), Misconfigured SUID Binaries (`/bin/dd` & `nano`)
+
+### Tools Used
+* **`nmap`** – Port scanning and service/version enumeration.
+* **`sendemail` / `swaks`** – Crafting and sending spear-phishing emails with malicious attachments via SMTP.
+* **`netcat` (`nc`)** – Catching the reverse shell connection from the target.
+* **`wireshark` / `tshark`** – Analyzing captured network packets (`.pcap`) to extract cleartext credentials.
+* **`find` / `linpeas`** – Enumerating SUID binaries and privilege escalation vectors.
+* **`dd` & `nano`** – Exploiting SUID misconfigurations for file overwriting and root escalation.
 
 ## 1. Reconnaissance & Enumeration
 
