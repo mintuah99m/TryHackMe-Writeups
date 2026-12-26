@@ -332,7 +332,7 @@ cat user.txt
 ***User Flag*** THM{****************************}
 
 
-## Lateral Movement: `www-data` to `dev1` (Port Knocking)
+##  🔍 Lateral Movement: `www-data` to `dev1` (Port Knocking)
 
 ### 1. Internal Enumeration & Credential Discovery
 While enumerating the system as `www-data`, checking the local mail directory (`/var/mail`) revealed a mail file for the user `dev1` containing a plaintext password. Additionally, inspecting `/etc/knockd.conf` uncovered a port knocking configuration controlling SSH access.
@@ -346,8 +346,9 @@ cat /etc/knockd.conf
 * **Discovered Password (`dev1`):** `dc647eb65e6711e155375218212b3964`
 * **OpenSSH Knock Sequence:** `5020, 6120, 7340`
 
-![Enumerating /var/mail/dev1 and /etc/knockd.conf](PoC/figure_mail_knockd.png)
-*Figure 1: Retrieving the `dev1` password from `/var/mail/dev1` and identifying the port knocking sequence in `/etc/knockd.conf`.*
+### 📸 Proof of Concept (PoC):
+![Enumerating /var/mail/dev1 and /etc/knockd.conf](./PoC/Screenshot_16.png)
+*Figure 17: Retrieving the `dev1` password from `/var/mail/dev1` and identifying the port knocking sequence in `/etc/knockd.conf`.*
 
 ---
 
@@ -358,8 +359,9 @@ Using `nmap` from the Kali machine, SYN packets were sent sequentially to ports 
 for x in 5020 6120 7340; do nmap -Pn -sS --max-retries 0 -p \$x incognito.com; done && ssh dev1@incognito.com
 ```
 
-![Executing port knocking sequence with Nmap and connecting via SSH](PoC/figure_port_knocking_ssh.png)
-*Figure 2: Executing the port knocking sequence with Nmap to open SSH and authenticating as `dev1`.*
+### 📸 Proof of Concept (PoC):
+![Executing port knocking sequence with Nmap and connecting via SSH](./PoC/Screenshot_17.png)
+*Figure 18: Executing the port knocking sequence with Nmap to open SSH and authenticating as `dev1`.*
 
 ---
 
@@ -371,8 +373,8 @@ Once logged in as `dev1`, running `sudo -l` revealed that the user is permitted 
 ```bash
 sudo -l
 ```
-
-![Checking sudo privileges for user dev1](PoC/figure_dev1_sudo.png)
+### 📸 Proof of Concept (PoC):
+![Checking sudo privileges for user dev1](./PoC/Screenshot_18.png)
 *Figure 3: Output of `sudo -l` confirming `dev1` can run `/etc/init.d/knockd` with root privileges.*
 
 ---
@@ -388,7 +390,8 @@ Because `/etc/knockd.conf` was writable by `dev1` (or the `knockd` group) and th
         tcpflags    = syn
 ```
 
-![Modifying /etc/knockd.conf with a bash reverse shell payload](PoC/figure_knockd_payload.png)
+### 📸 Proof of Concept (PoC):
+![Modifying /etc/knockd.conf with a bash reverse shell payload](./PoC/Screenshot_20.png)
 *Figure 4: Injecting a Bash reverse shell payload into the `[openSSH]` section of `/etc/knockd.conf`.*
 
 ---
