@@ -1,5 +1,5 @@
 # TryHackMe: Uranium CTF — Write-up
-![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755.png)
+![Room Banner](./PoC/6e06fc3dc1d18c68538cfb064c3ec383.jpeg)
 
 ## 📋 Room Information
 
