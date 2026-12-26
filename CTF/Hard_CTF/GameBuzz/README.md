@@ -77,7 +77,7 @@ PORT   STATE    SERVICE REASON              VERSION
 *Figure 1: Executing an aggressive Nmap SYN scan against the target IP `10.48.181.11`.*
 
 
-![Nmap Scan Results](./PoC/Screenshot_1.png)
+![Nmap Scan Results](./PoC/Screenshot_2.png)
 *Figure 2: Nmap scan results showing an open HTTP service (`Apache 2.4.29`) on port 80 and a filtered SSH service on port 22.*
 
 
