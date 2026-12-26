@@ -47,7 +47,7 @@ You have been tasked with conducting a simulated red-team assessment against a t
 Run an Nmap scan to identify open ports and services:
 
 ```bash
-nmap -sC -sV -oN nmap_scan.txt <MACHINE_IP>
+nmap -sS -sV -sC -vv -T5 10.49.162.162 -oN scan.txt -A
 ```
 ***Output***
 ```bash
