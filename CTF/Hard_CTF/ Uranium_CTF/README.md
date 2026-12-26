@@ -41,9 +41,9 @@ You have been tasked with conducting a simulated red-team assessment against a t
 * **`find` / `linpeas`** – Enumerating SUID binaries and privilege escalation vectors.
 * **`dd` & `nano`** – Exploiting SUID misconfigurations for file overwriting and root escalation.
 
-## 1. Reconnaissance & Enumeration
+# 1. Reconnaissance & Enumeration
 
-###  Network Enumeration (Nmap Scan)
+##  Network Enumeration (Nmap Scan)
 
 ```bash
 nmap -sS -sV -sC -vv -T5 10.49.162.162 -oN scan.txt -A
@@ -83,7 +83,7 @@ PORT   STATE SERVICE REASON         VERSION
 
 
 
-###  OSINT & Enumeration (Social Media Discovery)
+##  OSINT & Enumeration (Social Media Discovery)
 
 During the reconnaissance phase, searching for the target domain (`uranium.thm`) on X (formerly Twitter) uncovered a relevant profile belonging to an employee named **hakanbey** (`@hakanbe40520689`).
 
@@ -101,7 +101,7 @@ During the reconnaissance phase, searching for the target domain (`uranium.thm`)
 *Figure 2: OSINT reconnaissance on X (@hakanbe40520689) revealing the target username (`hakanbey`), active mail service, and social engineering vector (`application` file).*
 
 
-### Local DNS Resolution (`/etc/hosts`)
+## Local DNS Resolution (`/etc/hosts`)
 To ensure proper domain resolution for the target web application and services, the target IP address (`10.49.162.162`) was mapped to the `uranium.thm` domain in the local `/etc/hosts` file.
 
 ```bash
