@@ -152,9 +152,9 @@ echo "10.48.181.11 incognito.com dev.incognito.com" | sudo tee -a /etc/hosts
 nano /etc/hosts
 dev.incognito.com
 cat /etc/hosts
----
-
 ```
+
+
 
 ### 📸 Proof of Concept (PoC):
 
@@ -195,13 +195,13 @@ gobuster dir -u http://dev.incognito.com/secret -w /usr/share/wordlists/dirbuste
 *Figure 9: Gobuster directory enumeration on `http://incognito.com` discovering the `/upload` endpoint (HTTP 301).*
 
 
-### Accessing the File Upload Functionality
+### 5. Accessing the File Upload Functionality
 
 **Objective:**  
 Inspect the newly discovered `/secret/upload/` endpoint in a web browser to analyze the file upload mechanism.
 
 **URL Accessed:**
-```text
+```bash
 http://incognito.com/secret/upload/
 ```
 
