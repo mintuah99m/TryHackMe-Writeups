@@ -76,13 +76,10 @@ PORT   STATE SERVICE REASON         VERSION
 ```
 
 #### 📸 Proof of Concept (PoC):
-![Nmap Initial Reconnaissance Scan](assets/nmap-scan.png)
-![Nmap Initial Reconnaissance Scan](assets/nmap-scan.png)
-![Nmap Initial Reconnaissance Scan](assets/nmap-scan.png)
+![Nmap Initial Reconnaissance Scan](./PoC/Screenshot_2.png)
+![Nmap Initial Reconnaissance Scan](./PoC/Screenshot_3.png)
+![Nmap Initial Reconnaissance Scan](./PoC/Screenshot_4.png)
 *Figure 1: Executing an aggressive Nmap service and script scan against the target (`10.49.162.162`).*
-
-
-
 
 
 
