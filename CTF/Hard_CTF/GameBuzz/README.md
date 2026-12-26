@@ -71,6 +71,16 @@ PORT   STATE    SERVICE REASON              VERSION
 |_  Supported Methods: HEAD GET OPTIONS
 ```
 
+#### 📸 Proof of Concept (PoC):
+
+![Nmap Scan Command](path/to/image_1.png)
+*Figure 1: Executing an aggressive Nmap SYN scan against the target IP `10.48.181.11`.*
+
+
+![Nmap Scan Results](path/to/image_2.png)
+*Figure 2: Nmap scan results showing an open HTTP service (`Apache 2.4.29`) on port 80 and a filtered SSH service on port 22.*
+
+
 ## 🌐 Web Enumeration & Domain Discovery
 
 Navigating to the target IP (`http://10.48.181.11`) on Port 80 reveals a gaming portal branded as **JACKPIRO** featuring navigation menus (`GAME`, `SOFTWARE`, `ABOUT`, `TESTIMONIAL`, `CONTACT`) as well as `Login` and `Signup` functionality.
