@@ -240,7 +240,6 @@ class PickleRce(object):
 print(cPickle.dumps(PickleRce()))
 ```
 ### 📸 Proof of Concept (PoC):
-
 ![Pickle Payload Template](./PoC/Screenshot_25.png)
 *Figure 11: Python Pickle RCE payload generator script.*
 
