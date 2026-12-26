@@ -172,7 +172,10 @@ gobuster dir -u http://dev.incognito.com -w /usr/share/wordlists/dirbuster/direc
 #### Key Findings:
 * **`/secret`** — `Status: 301` `[Size: 323]` → Redirects to `http://dev.incognito.com/secret/`
 
-![Directory Enumeration](screenshots/dir_enum.png)
+### 📸 Proof of Concept (PoC):
+
+![Gobuster Directory Enumeration](./PoC/Screenshot_8.png)
+*Figure 5: Gobuster directory brute-forcing on `http://incognito.com` revealing the hidden `/secret` directory (HTTP 301).*
 
 
 ### 4. Sub-Directory Brute-Forcing (`dev.incognito.com/secret`)
@@ -185,11 +188,11 @@ gobuster dir -u http://dev.incognito.com/secret -w /usr/share/wordlists/dirbuste
 #### Key Findings:
 * **`/upload`** — `Status: 301` `[Size: 330]` → Redirects to `http://incognito.com`
 
-![Secret Directory Enumeration](screenshots/secret_dir_enum.png)
 
+### 📸 Proof of Concept (PoC):
 
-
-
+![Gobuster Subdirectory Enumeration](./PoC/Screenshot_9.pn)
+*Figure 6: Gobuster directory enumeration on `http://incognito.com` discovering the `/upload` endpoint (HTTP 301).*
 
 
 ## 💥 2. Exploitation (Python Pickle Deserialization)
