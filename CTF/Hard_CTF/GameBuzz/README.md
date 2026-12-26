@@ -209,6 +209,8 @@ http://incognito.com/secret/upload/
 * **Page Title:** `Dev File Upload`
 * **Functionality:** The page presents a basic file upload form (`Upload a File:` with `Browse...` and `Start Upload` buttons) without any visible client-side extension restrictions, making it a prime target for testing **Unrestricted File Upload** vulnerabilities to achieve Remote Code Execution (RCE).
 
+### 📸 Proof of Concept (PoC):
+
 ![Dev File Upload Interface](./PoC/Screenshot_26.png)
 *Figure 10: Accessing the hidden file upload interface ("Dev File Upload") at `http://incognito.com`.*
 
@@ -324,8 +326,11 @@ cd /home/dev2
 cat user.txt
 ```
 
+### 📸 Proof of Concept (PoC):
 ![User Flag](./PoC/Screenshot_15.png)
 *Figure 16: Stabilizing the shell and retrieving `user.txt` from `/home/dev2`.*
+
+***User Flag*** THM{****************************}
 
 
 ## 🚪 3. Lateral Movement (Port Knocking)
