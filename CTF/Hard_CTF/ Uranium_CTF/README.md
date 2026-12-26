@@ -75,7 +75,7 @@ PORT   STATE SERVICE REASON         VERSION
 |_http-title: Uranium Coin
 ```
 
-#### 📸 Proof of Concept (PoC):
+## 📸 Proof of Concept (PoC):
 ![Nmap Initial Reconnaissance Scan](./PoC/Screenshot_2.png)
 ![Nmap Initial Reconnaissance Scan](./PoC/Screenshot_3.png)
 ![Nmap Initial Reconnaissance Scan](./PoC/Screenshot_4.png)
@@ -95,7 +95,9 @@ During the reconnaissance phase, searching for the target domain (`uranium.thm`)
    * **Valid System Username:** `hakanbey`
    * **Mail Spool Directory:** `/var/mail/hakanbey` (confirming local mail delivery is active and monitored).
 
-![OSINT Discovery on X Profile](assets/osint-hakanbey-x.png)
+
+## 📸 Proof of Concept (PoC):
+![OSINT Discovery on X Profile](./PoC/Screenshot_1.pn)
 *Figure 2: OSINT reconnaissance on X (@hakanbe40520689) revealing the target username (`hakanbey`), active mail service, and social engineering vector (`application` file).*
 
 
@@ -114,7 +116,8 @@ cat /etc/hosts
 10.49.162.162   uranium.thm
 ```
 
-![Local DNS Mapping](images/etc_hosts_uranium.png)
+## 📸 Proof of Concept (PoC):
+![Local DNS Mapping](./PoC/Screenshot_6.pn)
  **Figure 1:** Configuring local DNS resolution by mapping `10.49.162.162` to `uranium.thm` in `/etc/hosts`.
 
 
