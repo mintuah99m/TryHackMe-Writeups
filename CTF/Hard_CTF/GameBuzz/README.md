@@ -293,12 +293,15 @@ Content-Length: 34
 }
 ```
 
-![Burp Suite Trigger](PoC/2_burp_fetch_trigger.png)
+### 📸 Proof of Concept (PoC):
+
+![File Download](./PoC/Screenshot_12.png)
+![Burp Suite Trigger](./PoC/Screenshot_14.png)
 *Figure 13: Triggering pickle deserialization via the `/fetch` API endpoint in Burp Repeater.*
 
 As soon as the request is sent, the server deserializes `final.pkl`, executing our reverse shell command and connecting back as `www-data`:
 
-![Reverse Shell Connection](PoC/3_reverse_shell_listener.png)
+![Reverse Shell Connection](./PoC/Screenshot_28.png)
 *Figure 14: Generating the payload and catching the reverse shell via Netcat.*
 
 ---
