@@ -76,6 +76,29 @@ PORT   STATE SERVICE REASON         VERSION
 |_http-title: Uranium Coin
 ```
 
+### Local DNS Resolution (`/etc/hosts`)
+To ensure proper domain resolution for the target web application and services, the target IP address (`10.49.162.162`) was mapped to the `uranium.thm` domain in the local `/etc/hosts` file.
+
+```bash
+nano /etc/hosts
+cat /etc/hosts
+```
+
+**Output:**
+```text
+127.0.0.1       localhost
+127.0.1.1       kali
+10.49.162.162   uranium.thm
+```
+
+![Local DNS Mapping](images/etc_hosts_uranium.png)
+ **Figure 1:** Configuring local DNS resolution by mapping `10.49.162.162` to `uranium.thm` in `/etc/hosts`.
+
+
+
+
+
+
 ### OSINT & Web Enumeration
 1. Inspect the website on port `80` (`http://<MACHINE_IP>`) to identify employee names and social media links.
 2. Locate the Twitter profile for employee `hakanbey` (`@hakanbe40520689`) to discover his internal email address: `hakanbey@uranium.thm`.
