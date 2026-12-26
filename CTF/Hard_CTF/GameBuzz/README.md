@@ -90,12 +90,12 @@ http://10.48.181.11
 
 ### Proof of Concept (PoC)
 
-![Figure 1: JACKPIRO Web Application Landing Page](./PoC/figure1_landing_page.png)
+![Figure 1: JACKPIRO Web Application Landing Page](./PoC/Screenshot_3.png)
 *Figure 1: Accessing `http://10.48.181.11` displays the main JACKPIRO gaming web portal with authentication options.*
 
 Inspecting the footer section of the landing page under **CONTACT US** exposes an administrative email address (`admin@incognito.com`), revealing the internal domain name **`incognito.com`** for virtual host enumeration.
 
-![Figure 2: Footer Information Disclosure Revealing incognito.com](./PoC/figure2_domain_disclosure.png)
+![Figure 2: Footer Information Disclosure Revealing incognito.com](./PoC/Screenshot_4.png)
 *Figure 2: Inspecting the page footer exposes `admin@incognito.com`, identifying the target domain `incognito.com`.*
 
 
