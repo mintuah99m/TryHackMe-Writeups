@@ -43,8 +43,7 @@ You have been tasked with conducting a simulated red-team assessment against a t
 
 ## 1. Reconnaissance & Enumeration
 
-### Port Scan
-Run an Nmap scan to identify open ports and services:
+###  Network Enumeration (Nmap Scan)
 
 ```bash
 nmap -sS -sV -sC -vv -T5 10.49.162.162 -oN scan.txt -A
@@ -76,6 +75,33 @@ PORT   STATE SERVICE REASON         VERSION
 |_http-title: Uranium Coin
 ```
 
+#### 📸 Proof of Concept (PoC):
+![Nmap Initial Reconnaissance Scan](assets/nmap-scan.png)
+![Nmap Initial Reconnaissance Scan](assets/nmap-scan.png)
+![Nmap Initial Reconnaissance Scan](assets/nmap-scan.png)
+*Figure 1: Executing an aggressive Nmap service and script scan against the target (`10.49.162.162`).*
+
+
+
+
+
+
+###  OSINT & Enumeration (Social Media Discovery)
+
+During the reconnaissance phase, searching for the target domain (`uranium.thm`) on X (formerly Twitter) uncovered a relevant profile belonging to an employee named **hakanbey** (`@hakanbe40520689`).
+
+#### Key Findings from Posts:
+1. **Company Affiliation:** Confirmed association with the `#uranium.thm` hashtag.
+2. **Attack Vector (Phishing / Malicious Attachment):** The user explicitly states:
+   > *"Everyone can send me application files (filename: "application") from my mail account. I open and review all applications one by one in the terminal."*
+3. **Mail Service & User Verification:** The earliest post (*"Mail business started :)"*) includes a desktop screenshot revealing:
+   * **Valid System Username:** `hakanbey`
+   * **Mail Spool Directory:** `/var/mail/hakanbey` (confirming local mail delivery is active and monitored).
+
+![OSINT Discovery on X Profile](assets/osint-hakanbey-x.png)
+*Figure 2: OSINT reconnaissance on X (@hakanbe40520689) revealing the target username (`hakanbey`), active mail service, and social engineering vector (`application` file).*
+
+
 ### Local DNS Resolution (`/etc/hosts`)
 To ensure proper domain resolution for the target web application and services, the target IP address (`10.49.162.162`) was mapped to the `uranium.thm` domain in the local `/etc/hosts` file.
 
@@ -93,10 +119,6 @@ cat /etc/hosts
 
 ![Local DNS Mapping](images/etc_hosts_uranium.png)
  **Figure 1:** Configuring local DNS resolution by mapping `10.49.162.162` to `uranium.thm` in `/etc/hosts`.
-
-
-
-
 
 
 ### OSINT & Web Enumeration
