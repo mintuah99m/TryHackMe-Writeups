@@ -1,4 +1,17 @@
 # TryHackMe: Uranium CTF — Write-up
+![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755.png)
+
+## 📋 Room Information
+- **Platform:** TryHackMe
+- **Room Name:** Uranium_CTF
+- **Difficulty:** Hard
+- **Category / Domain:** Digital Forensics / Cryptography
+- **Author:** MD.SYFUL HAQUE
+- **Tools Used:** `impacket-secretsdump`, `hashcat`, `impacket-dpapi` / `dpapick3`, `cryptsetup` / `VeraCrypt`
+
+---
+
+
 
 ## Overview
 * **Room:** [Uranium CTF](https://tryhackme.com/room/uranium)
