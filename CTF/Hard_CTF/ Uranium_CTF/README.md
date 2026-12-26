@@ -97,7 +97,7 @@ During the reconnaissance phase, searching for the target domain (`uranium.thm`)
 
 
 ## 📸 Proof of Concept (PoC):
-![OSINT Discovery on X Profile](./PoC/Screenshot_1.pn)
+![OSINT Discovery on X Profile](./PoC/Screenshot_1.png)
 *Figure 2: OSINT reconnaissance on X (@hakanbe40520689) revealing the target username (`hakanbey`), active mail service, and social engineering vector (`application` file).*
 
 
@@ -117,7 +117,7 @@ cat /etc/hosts
 ```
 
 ## 📸 Proof of Concept (PoC):
-![Local DNS Mapping](./PoC/Screenshot_6.pn)
+![Local DNS Mapping](./PoC/Screenshot_6.png)
  **Figure 1:** Configuring local DNS resolution by mapping `10.49.162.162` to `uranium.thm` in `/etc/hosts`.
 
 
