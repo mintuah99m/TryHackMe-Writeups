@@ -11,6 +11,20 @@
 * **Tools Used:** `nmap`, `sendemail` / `swaks`, `netcat`, `wireshark` / `tshark`, `linpeas`
 
 
+## 🎯 Executive Summary
+
+**Uranium CTF** is a Hard-level TryHackMe challenge simulating a multi-stage targeted attack chain combining OSINT, spear-phishing, network traffic forensics, and Linux privilege escalation.
+
+* **Initial Access (Phishing & RCE):** Enumeration of exposed HTTP and SMTP services alongside OSINT on a target employee (`hakanbey`) revealed an automated email processing behavior. Sending a malicious binary attachment named `application` via SMTP resulted in Remote Code Execution and an initial shell as `hakanbey`.
+* **Lateral Movement (Network Forensics):** Analysis of an internal packet capture (`/var/log/hakanbey_network_log.pcap`) exposed plaintext credentials for a local chat binary (`chat_with_kral4`), which subsequently revealed the password for `hakanbey` and enabled lateral movement to the `kral4` user via `sudo`.
+* **Privilege Escalation (SUID Abuse):** Exploiting an SUID-bit configured `/bin/dd` binary owned by the `web` user allowed reading restricted web files and modifying `/var/www/html/index.html`. This triggered an automated root integrity check that granted SUID permissions to a local `nano` binary, enabling unauthorized modification of `/etc/passwd` (or `/etc/sudoers`) to achieve full `root` access.
+
+
+
+
+
+
+
 ## 1. Reconnaissance & Enumeration
 
 ### Port Scan
