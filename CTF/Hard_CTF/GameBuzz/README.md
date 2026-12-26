@@ -295,14 +295,17 @@ Content-Length: 34
 
 ### 📸 Proof of Concept (PoC):
 
-![File Download](./PoC/Screenshot_12.png)
+![Successful upload of malicious serialized pickle payload final.pkl](./PoC/Screenshot_12.png)
+*Figure 13: Successful upload of the serialized Python pickle payload (`final.pkl`) via the `/secret/upload/script.php` endpoint.*
+
+
 ![Burp Suite Trigger](./PoC/Screenshot_14.png)
-*Figure 13: Triggering pickle deserialization via the `/fetch` API endpoint in Burp Repeater.*
+*Figure 14: Triggering pickle deserialization via the `/fetch` API endpoint in Burp Repeater.*
 
 As soon as the request is sent, the server deserializes `final.pkl`, executing our reverse shell command and connecting back as `www-data`:
 
 ![Reverse Shell Connection](./PoC/Screenshot_28.png)
-*Figure 14: Generating the payload and catching the reverse shell via Netcat.*
+*Figure 15: Generating the payload and catching the reverse shell via Netcat.*
 
 ---
 
@@ -321,8 +324,8 @@ cd /home/dev2
 cat user.txt
 ```
 
-![User Flag](PoC/4_user_flag.png)
-*Figure 15: Stabilizing the shell and retrieving `user.txt` from `/home/dev2`.*
+![User Flag](./PoC/Screenshot_15.png)
+*Figure 16: Stabilizing the shell and retrieving `user.txt` from `/home/dev2`.*
 
 
 ## 🚪 3. Lateral Movement (Port Knocking)
