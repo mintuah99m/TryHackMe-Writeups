@@ -71,7 +71,7 @@ PORT   STATE    SERVICE REASON              VERSION
 |_  Supported Methods: HEAD GET OPTIONS
 ```
 
-#### 📸 Proof of Concept (PoC):
+### 📸 Proof of Concept (PoC):
 
 ![Nmap Scan Command](./PoC/Screenshot_1.png)
 *Figure 1: Executing an aggressive Nmap SYN scan against the target IP `10.48.181.11`.*
@@ -88,15 +88,15 @@ Navigating to the target IP (`http://10.48.181.11`) on Port 80 reveals a gaming 
 http://10.48.181.11
 ```
 
-### Proof of Concept (PoC)
+### 📸 Proof of Concept (PoC):
 
 ![Figure 1: JACKPIRO Web Application Landing Page](./PoC/Screenshot_3.png)
-*Figure 1: Accessing `http://10.48.181.11` displays the main JACKPIRO gaming web portal with authentication options.*
+*Figure 3: Accessing `http://10.48.181.11` displays the main JACKPIRO gaming web portal with authentication options.*
 
 Inspecting the footer section of the landing page under **CONTACT US** exposes an administrative email address (`admin@incognito.com`), revealing the internal domain name **`incognito.com`** for virtual host enumeration.
 
 ![Figure 2: Footer Information Disclosure Revealing incognito.com](./PoC/Screenshot_4.png)
-*Figure 2: Inspecting the page footer exposes `admin@incognito.com`, identifying the target domain `incognito.com`.*
+*Figure 4: Inspecting the page footer exposes `admin@incognito.com`, identifying the target domain `incognito.com`.*
 
 
 ### ⚙️ Host Configuration
@@ -113,10 +113,10 @@ cat /etc/hosts
 echo "10.48.181.11 incognito.com" | sudo tee -a /etc/hosts
 ```
 
-#### Proof of Concept (PoC)
+### 📸 Proof of Concept (PoC):
 
-![Figure 3: Mapping incognito.com to Target IP in /etc/hosts](./PoC/figure3_etc_hosts.png)
-*Figure 3: Adding `10.48.181.11 incognito.com` to `/etc/hosts` and verifying the entry to resolve the target domain locally.*
+![Figure 3: Mapping incognito.com to Target IP in /etc/hosts](./PoC/Screenshot_5.png)
+*Figure 5: Adding `10.48.181.11 incognito.com` to `/etc/hosts` and verifying the entry to resolve the target domain locally.*
 
 
 
@@ -132,7 +132,11 @@ gobuster vhost -u http://incognito.com -w /usr/share/seclists/Discovery/DNS/subd
 #### Key Findings:
 * **`dev.incognito.com`** — `Status: 200` `[Size: 57]`
 
-![Virtual Host Enumeration](screenshots/vhost_enum.png)
+
+### 📸 Proof of Concept (PoC):
+
+![Gobuster VHOST Enumeration](./PoC/Screenshot_7.png)
+*Figure 6: Gobuster virtual host enumeration revealing the hidden subdomain `https://incognito.com` with HTTP status 200.*
 
 ---
 
@@ -151,6 +155,12 @@ cat /etc/hosts
 ---
 
 ```
+
+### 📸 Proof of Concept (PoC):
+
+![Updating /etc/hosts](./PoC/Screenshot_6.png)
+*Figure 7: Adding `https://incognito.com` to `/etc/hosts` and verifying the entry to resolve the virtual host locally.*
+
 
 ### 3. Directory Brute-Forcing (`dev.incognito.com`)
 After configuring local DNS resolution, directory enumeration was performed on `http://dev.incognito.com` using `dirbuster`'s medium wordlist:
