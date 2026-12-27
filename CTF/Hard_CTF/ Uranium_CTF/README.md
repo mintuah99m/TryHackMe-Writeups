@@ -166,7 +166,7 @@ man sendEmail | grep "\-a"
 
 ## 📸 Proof of Concept (PoC):
 ![Verifying sendEmail Manual Flags](./PoC/Screenshot_7.png)
-![Verifying sendEmail Manual Flags](./PoC/Screenshot_8.pn)
+![Verifying sendEmail Manual Flags](./PoC/Screenshot_8.png)
 *Figure 1: Checking required flags from the `sendEmail` manual page using `grep`.*
 
 ### Step 2: Modify the Attachment File
