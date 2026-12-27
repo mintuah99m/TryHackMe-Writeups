@@ -188,6 +188,10 @@ Dec 26 15:39:06 kali sendemail: Email was sent successfully!
 ```
 
 ## 📸 Proof of Concept (PoC):
+![Phishing Email Delivery](./PoC/Screenshot_9.png)
+*Figure 3: Terminal output confirming the successful delivery of the phishing email with the `application` attachment to `hakanbey@uranium.thm`.*
+
+
 
 ### Step 4: Start a Netcat Listener
 Start a listener on port `1234` to catch the incoming reverse shell connection:
