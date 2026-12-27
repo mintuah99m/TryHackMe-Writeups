@@ -215,7 +215,7 @@ hakanbey@uranium:~\$
 ```
 
 ## 📸 Proof of Concept (PoC):
-![Reverse Shell Connection](./PoC/Screenshot_10.png)
+![Reverse Shell Connection](./PoC/Screenshot_110.png)
 *Figure 4: Netcat listener on port `1234` successfully catching the incoming reverse shell connection as `hakanbey@uranium`.*
 
 ## 3. Lateral Movement (`hakanbey` → `kral4`)
