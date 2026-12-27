@@ -165,8 +165,9 @@ man sendEmail | grep "\-a"
 * `-o tls=no` : Disable TLS encryption
 
 ## 📸 Proof of Concept (PoC):
-
-
+![Verifying sendEmail Manual Flags](./PoC/Screenshot_7.png)
+![Verifying sendEmail Manual Flags](./PoC/Screenshot_8.pn)
+*Figure 1: Checking required flags from the `sendEmail` manual page using `grep`.*
 
 ### Step 2: Modify the Attachment File
 Open and edit the `application` file using `nano` to include the reverse shell payload:
