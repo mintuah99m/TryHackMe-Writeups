@@ -83,7 +83,7 @@ PORT   STATE SERVICE REASON         VERSION
 
 
 
-##  OSINT & Enumeration (Social Media Discovery)
+## OSINT & Enumeration (Social Media Discovery)
 
 During the reconnaissance phase, searching for the target domain (`uranium.thm`) on X (formerly Twitter) uncovered a relevant profile belonging to an employee named **hakanbey** (`@hakanbe40520689`).
 
@@ -121,7 +121,7 @@ cat /etc/hosts
  **Figure 1:** Configuring local DNS resolution by mapping `10.49.162.162` to `uranium.thm` in `/etc/hosts`.
 
 
-### OSINT & Web Enumeration
+## OSINT & Web Enumeration
 1. Inspect the website on port `80` (`http://10.49.162.162`) to identify employee names and social media links.
 2. Locate the Twitter profile for employee `hakanbey` (`@hakanbe40520689`) to discover his internal email address: `hakanbey@uranium.thm`.
 
@@ -133,7 +133,7 @@ cat /etc/hosts
 
 
 
-## Initial Access: Phishing Email Delivery & Reverse Shell
+# 2. Initial Access: Phishing Email Delivery & Reverse Shell
 
 ### Step 1: Verify `sendEmail` Parameters
 Check the required flags from the `sendEmail` manual pages using `grep`:
