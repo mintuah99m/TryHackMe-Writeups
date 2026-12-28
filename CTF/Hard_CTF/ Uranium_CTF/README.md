@@ -332,7 +332,19 @@ id
 whoami
 # kral4
 ```
+### 5. Retrieve the Second User Flag (`user_2.txt`)
+Navigate to `kral4`'s home directory and list its contents:
+```bash
+cd /home/kral4
+ls
+# Output: chat_with_hakanbey  user_2.txt
+```
 
+Read the flag file:
+```bash
+cat user_2.txt
+# Output: thm{804d12e6d1618907...}
+```
 ---
 
 ## 4. Privilege Escalation (`kral4` → `web` → `root`)
