@@ -263,7 +263,9 @@ python3 -m http.server 8000
 Subsequently, the `.pcap` file was downloaded from Kali Linux using the `wget` command:
 
 ```bash
-wget http://uranium.thm
+wget http://uranium.thm:8000/hakanbey_network_log.pcap
+ls 
+wireshark hakanbey_network_log.pcap
 ```
 
 ---
