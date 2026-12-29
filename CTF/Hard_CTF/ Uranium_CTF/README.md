@@ -242,7 +242,7 @@ chat_with_kral4  mail_file  user_1.txt
 thm{2aa50e58fa8224421***************e}
 ```
 
-### 📸 Proof of Concept (PoC):
+## 📸 Proof of Concept (PoC):
 ![Reverse Shell and User 1 Flag](./PoC/Screenshot_10.png)
 *Figure 4: Establishing a reverse shell as `hakanbey`, stabilizing the TTY shell, and capturing `user_1.txt`.*
 
@@ -268,7 +268,17 @@ ls
 wireshark hakanbey_network_log.pcap
 ```
 
----
+## 📸 Proof of Concept (PoC):
+![Python HTTP Server Hosting PCAP](./PoC/Screenshot_12.png)
+*Figure 1: Locating `hakanbey_network_log.pcap` in `/var/log` and hosting it via Python HTTP server on port 8000.*
+
+
+![Downloading PCAP via Wget](./PoC/Screenshot_13.png)
+*Figure 2: Downloading `hakanbey_network_log.pcap` onto the local Kali Linux machine using `wget`.*
+
+
+
+
 
 ### 2. Analyzing the TCP Stream in Wireshark
 Opening the downloaded `hakanbey_network_log.pcap` file in **Wireshark** and selecting **Follow -> TCP Stream** (`tcp.stream eq 0`) revealed the following plain-text conversation:
@@ -285,7 +295,12 @@ Okay bro, take care !
 
 * **Chat App Password:** `MBMD1vdpjg3kGv6SsIz56VNG`
 
----
+## 📸 Proof of Concept (PoC):
+![Inspecting PCAP in Wireshark](./PoC/Screenshot_14.png)
+*Figure 3: Opening `hakanbey_network_log.pcap` in Wireshark to inspect captured network packets.*
+
+
+
 
 ### 3. Executing the Local Chat Binary (`chat_with_kral4`) and Retrieving the Password
 Running `ls -la` in the home directory (`~`) of the user `hakanbey` revealed an executable file named `chat_with_kral4`. Running the binary and providing the password obtained from Wireshark initiates an interactive chat with `kral4`:
