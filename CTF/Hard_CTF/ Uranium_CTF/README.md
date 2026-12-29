@@ -336,6 +336,18 @@ kral4 disconnected
 
 ---
 
+## 📸 Proof of Concept (PoC):
+![Enumerating Home Directory](./PoC/Screenshot_15.png)
+*Figure 1: Listing hidden files in `/home/hakanbey` and executing the `chat_with_kral4` binary.*
+
+![Authenticating to Chat App](./PoC/Screenshot_16.png)
+*Figure 2: Providing the recovered password to authenticate into `chat_with_kral4` and initiating conversation.*
+
+
+![Password Disclosure in Chat](./PoC/Screenshot_17.png)
+*Figure 3: `kral4` disclosing `hakanbey`'s password (`Mys3cr3tp4sw0rD`) inside the chat session.*
+
+
 ### 4. Checking Sudo Permissions and Privilege Escalation (Lateral Movement) to the `kral4` User
 Using the retrieved password (`Mys3cr3tp4sw0rD`) to run the `sudo -l` command reveals that the user `hakanbey` can execute `/bin/bash` as the user `kral4` by providing the password. Next, the shell for the user `kral4` is successfully accessed using the command `sudo -u kral4 /bin/bash`:
 
