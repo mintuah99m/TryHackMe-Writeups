@@ -295,6 +295,7 @@ Okay bro, take care !
 
 * **Chat App Password:** `MBMD1vdpjg3kGv6SsIz56VNG`
 
+
 ## 📸 Proof of Concept (PoC):
 ![Inspecting PCAP in Wireshark](./PoC/Screenshot_14.png)
 *Figure 3: Opening `hakanbey_network_log.pcap` in Wireshark to inspect captured network packets.*
