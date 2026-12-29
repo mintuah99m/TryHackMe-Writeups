@@ -516,7 +516,7 @@ cat /var/www/html/index.html
 hack by me
 ```
 
-Navigating to `http://10.49.162` in the browser confirms the `index.html` modification:
+Navigating to `http://10.49.162.162` in the browser confirms the `index.html` modification:
 
 *![Browser Verification of index.html Modification](./PoC/Screenshot_28.png)*
 *![Browser Verification of index.html Modification](./PoC/Screenshot_25.png)*
@@ -537,7 +537,7 @@ Once the automated monitoring job detects the change to `index.html`, it sets th
 thm{81498047439cc0426bafa1db5da699cd}
 ```
 
-*![Reading /root/root.txt via SUID nano](./PoC/Screenshot_26.pn)*
+*![Reading /root/root.txt via SUID nano](./PoC/Screenshot_26.png)*
 
 > **Root Flag Captured:** `thm{81498047439cc0426bafa1db5da699cd}`
 
@@ -546,4 +546,15 @@ thm{81498047439cc0426bafa1db5da699cd}
 * **Email Filtering & Attachment Sandboxing:** Block executable ELF attachments at the SMTP gateway and restrict internal mail relay permissions.
 * **Least Privilege (`sudo` & SUID):** Remove unnecessary `sudo` rules allowing shell execution across user accounts and strip SUID bits from system utilities like `/bin/dd` and `nano`.
 * **Secure Log Storage:** Restrict read permissions on network packet captures in `/var/log/` and avoid transmitting credentials in plaintext.
+
+
+
+# ⚠️ Disclaimer
+> This write-up is documented strictly for educational purposes and authorized security research within the TryHackMe lab environment.
+
+
+
+
+
+
 
