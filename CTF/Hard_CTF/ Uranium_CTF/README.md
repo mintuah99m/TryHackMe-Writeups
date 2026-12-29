@@ -376,7 +376,18 @@ Read the flag file:
 cat user_2.txt
 # Output: thm{804d12e6d1618907...}
 ```
----
+
+
+## 📸 Proof of Concept (PoC):
+![Lateral Movement to kral4](./PoC/Screenshot_18.png)
+*Figure 1: Checking sudo privileges via `sudo -l` and spawning a shell as `kral4` using `sudo -u kral4 /bin/bash`.*
+
+
+![Retrieving user_2.txt Flag](./PoC/Screenshot_19.png)
+*Figure 2: Navigating to `/home/kral4` and reading the contents of `user_2.txt`.*
+
+
+
 
 ## 4. Privilege Escalation (`kral4` → `web` → `root`)
 
