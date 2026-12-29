@@ -389,7 +389,7 @@ cat user_2.txt
 
 
 
-## Privilege Escalation & Flag Retrieval (`web_flag.txt`)
+# 4. Privilege Escalation & Flag Retrieval (`web_flag.txt`)
 
 ### 1. Enumerate SUID Binaries
 As the user `kral4`, search the system for binaries with the SUID bit set (`-perm -4000`) to identify potential privilege escalation or arbitrary file read vectors:
