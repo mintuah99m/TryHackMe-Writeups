@@ -14,6 +14,17 @@
 
 ---
 
+## 📝 Executive Summary
+
+This report documents the penetration testing walkthrough for the **Year of the Jellyfish** machine on TryHackMe. The objective of the assessment was to identify exposed attack surfaces, exploit web application vulnerabilities to gain initial access, and escalate privileges to full `root` control.
+
+During reconnaissance, SSL certificate enumeration revealed an internal monitoring subdomain (`monitorr.robyns-petshop.thm`) running **Monitorr 1.7.6m**. By bypassing client-side verification checks and file upload extension filters, an unauthenticated Remote Code Execution (RCE) vulnerability (**CVE-2020-28871**) was exploited to obtain a low-privileged reverse shell as `www-data`. Subsequent post-exploitation enumeration identified an outdated `snapd` daemon (`2.32.5+18.04`), which was leveraged via the **dirty_sockv2** local privilege escalation exploit (**CVE-2019-7304**) to achieve full `root` access and compromise the target system.
+
+
+
+
+
+
 ## 🔍 1. Reconnaissance & Enumeration
 
 ### Nmap Scan
