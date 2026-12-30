@@ -65,24 +65,66 @@ The assessment was conducted within an isolated virtualized network environment 
 
 ## 🔍 1. Reconnaissance & Enumeration
 
-### Nmap Scan
-Start by scanning the target machine for open ports and running services using `nmap`:
-
+### Port Scan
+Start by scanning the target machine for open ports and running services using `Rustscan`:
 ```bash
-nmap -sC -sV -p- -T4 <TARGET-IP> -oN nmap_scan.txt
+ rustscan -a 10.49.114.43 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt 
+```
+```bash
+nmap -sS -sV -sC -vv -T5 10.49.114.43 -oN scan.txt -A
+```
+**Scan Results:**
+```bash
+PORT      STATE SERVICE  REASON         VERSION
+21/tcp    open  ftp      syn-ack ttl 62 vsftpd 3.0.3
+22/tcp    open  ssh      syn-ack ttl 62 OpenSSH 5.9p1 Debian 5ubuntu1.4 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   2048 46:b2:81:be:e0:bc:a7:86:39:39:82:5b:bf:e5:65:58 (RSA)
+|_ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC3op12UwFIehC/VLx5tzBbmCUO/IzJlyueCj1/qP7tq3DcrBu9iQbC1gYemElU2FhqHH2KQr9MFrWRJgU4dH0iQOFld1WU9BNjfr6VcLOI+flLQstwWf1mJXEOdDjA98Cx+blYWG62qwXLiW+aq2jLfIZkVjJlp7OueNeocxE0P7ynTqJIadMfeNqNZ1Jc+s7aCBSg0NRSh0FsABAG+BSFhybnKXtApc+RG0QQ3vFpnU0k0PVZvg/qU/Eb6Oimm67d8hjclPbPpQoyvsdyOQG7yVS9eIglTr00ddw2Jn8wrapOa4TcBJGu9cgSgITHR8+htJ1LLj3EtsmJ0pErEv0B
+80/tcp    open  http     syn-ack ttl 62 Apache httpd 2.4.29
+|_http-server-header: Apache/2.4.29 (Ubuntu)
+| http-methods: 
+|_  Supported Methods: GET HEAD POST OPTIONS
+|_http-title: Did not follow redirect to https://robyns-petshop.thm/
+443/tcp   open  ssl/http syn-ack ttl 62 Apache httpd 2.4.29 ((Ubuntu))
+| ssl-cert: Subject: commonName=robyns-petshop.thm/organizationName=Robyns Petshop/stateOrProvinceName=South West/countryName=GB/emailAddress=robyn@robyns-petshop.thm/localityName=Bristol
+| Subject Alternative Name: DNS:robyns-petshop.thm, DNS:monitorr.robyns-petshop.thm, DNS:beta.robyns-petshop.thm, DNS:dev.robyns-petshop.thm
+| Issuer: commonName=robyns-petshop.thm/organizationName=Robyns Petshop/stateOrProvinceName=South West/countryName=GB/emailAddress=robyn@robyns-petshop.thm/localityName=Bristol
+| Public Key type: rsa
+| Public Key bits: 2048
+8000/tcp  open  http-alt syn-ack ttl 62
+|_http-title: Under Development!
+| http-methods: 
+|_  Supported Methods: POST OPTIONS
+| fingerprint-strings: 
+|   GenericLines: 
+|     HTTP/1.1 400 Bad Request
+|     Content-Length: 15
+|_    Request
+8096/tcp  open  http     syn-ack ttl 62 Microsoft Kestrel httpd
+| http-title: Jellyfin
+|_Requested resource was /web/index.html
+| http-methods: 
+|_  Supported Methods: POST OPTIONS
+|_http-server-header: Kestrel
+| http-robots.txt: 1 disallowed entry 
+|_/
+22222/tcp open  ssh      syn-ack ttl 62 OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0)
+ssh-hostkey: 
+|   2048 8d:99:92:52:8e:73:ed:91:01:d3:a7:a0:87:37:f0:4f (RSA)
+| ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCpLAsRYbJYyJ+bS8pAi+HpQupaD+Oo76UbITMFLP+pZyxM5ChxwyPbCYKIitboOoa3PWRe6V4UjBcOPtNujmv2tjCcETv/tp2QyuHPW6Go6ZzFDn0V8SUGhWIqwLge79Yp9FwG7y9tUxqnViQCJBfWtY5kJh11Iy/X4Arg1ifiT9FAExpVt3fgZl3HN6bxwyfFIQfxVqySgdQxSgqpVTU4Kc3pkZM1UL+c+kzfCYwiNJL0WHAYNl3u77H+Lp5J371BSJTWpaNS/bkS2KSqG/DPafCg4qhOn/rjDldHtQ3Eukcj0AGg/jBYbrYgAhsBXLJbhHTNTt4zrQe5sRArZ8ab
+
 ```
 
-![Figure 1](PoC/figure1_nmap_scan.png)
-*Figure 1: Nmap full port scan showing open services including HTTP/HTTPS, Jellyfin, and SSH.*
+## 📸 Proof of Concept (PoC):
+![Rustscan Scan_Result](PoC/figure1_nmap_scan.png)
+![Rustscan Scan_Result](PoC/figure1_nmap_scan.png)
+![Rustscan Scan_Result](PoC/figure1_nmap_scan.png)
+*Figure 1: Rustscan full port scan showing open services including HTTP/HTTPS, Jellyfin, and SSH.*
 
-**Scan Results:**
-* `21/tcp` - FTP (vsftpd 3.0.3)
-* `22/tcp` - SSH (OpenSSH 5.9p1)
-* `80/tcp` - HTTP (Apache httpd 2.4.29 -> redirects to HTTPS)
-* `443/tcp` - HTTPS (Apache httpd 2.4.49 - Self-signed SSL Certificate)
-* `8000/tcp` - HTTP-alt
-* `8096/tcp` - HTTP (Jellyfin)
-* `22222/tcp` - SSH (OpenSSH 7.6p1)
+
+
+
 
 ### SSL Certificate & Subdomain Enumeration
 Inspecting the SSL certificate on port `443` reveals several subdomains under the Subject Alternate Names (SAN) field. Add them to `/etc/hosts`:
