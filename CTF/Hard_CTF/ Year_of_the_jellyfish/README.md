@@ -22,6 +22,44 @@ During reconnaissance, SSL certificate enumeration revealed an internal monitori
 
 
 
+## 🎯 Scenario
+
+As an external penetration tester, you have been tasked with conducting a black-box security assessment against the **Year of the Jellyfish** web infrastructure (`robyns-petshop.thm`). The primary objective is to enumerate exposed services, identify hidden web applications or administrative interfaces, and exploit any discovered vulnerabilities to establish a foothold on the underlying Linux server. Once initial access is achieved, the scope extends to performing local enumeration and privilege escalation to demonstrate full system compromise by retrieving both the `user.txt` and `root.txt` flags.
+
+---
+
+## 📋 Assessment Overview
+
+The engagement followed a structured penetration testing methodology broken down into four key phases:
+
+* **Reconnaissance & Enumeration:** Conducted active network port scanning (`nmap`) and SSL/TLS certificate inspection to map the external attack surface, uncovering the hidden `monitorr.robyns-petshop.thm` subdomain.
+* **Vulnerability Analysis:** Fingerprinted the exposed **Monitorr 1.7.6m** web application and identified an unauthenticated arbitrary file upload vulnerability (**CVE-2020-28871**) stemming from weak client-side validation and extension filtering.
+* **Initial Exploitation:** Crafted a malicious PHP payload disguised as an image file to bypass upload restrictions, triggering Remote Code Execution (RCE) to gain an initial shell as `www-data`.
+* **Post-Exploitation & Privilege Escalation:** Enumerated installed packages and system services, identifying a vulnerable version of `snapd` (`2.32.5+18.04`). Exploited **CVE-2019-7304** (`dirty_sockv2`) to create a local administrative user and elevate privileges to `root`.
+
+## 🛠️ Tools Used
+
+The following utilities and exploits were utilized across the reconnaissance, exploitation, and privilege escalation phases:
+
+| Tool / Exploit | Category | Purpose in Engagement |
+| :--- | :--- | :--- |
+| **`nmap`** | Network Reconnaissance | Service discovery, port scanning, and SSL/TLS certificate enumeration. |
+| **`curl` / Web Browser** | Web Enumeration & Exploitation | Inspecting HTTP headers, verifying virtual hosts, and interacting with the Monitorr application. |
+| **`python3`** | Scripting & Automation | Hosting a local HTTP server (`http.server`) to transfer payloads and running exploit scripts. |
+| **`nc` (Netcat)** | Post-Exploitation | Catching incoming reverse shell connections from the compromised target. |
+| **`dirty_sockv2`** | Privilege Escalation | Exploiting CVE-2019-7304 in `snapd` to create a local sudoer account and gain `root` access. |
+
+---
+
+## 💻 Lab Environment
+
+The assessment was conducted within an isolated virtualized network environment provided by TryHackMe:
+
+* **Attacker Machine:** Kali Linux (Connected via TryHackMe OpenVPN `tun0` interface)
+* **Target Machine:** Ubuntu 18.04 LTS (`robyns-petshop.thm` / `monitorr.robyns-petshop.thm`)
+* **Network Scope:** Internal VPN subnet (`10.10.x.x` — Black-box testing with local `/etc/hosts` virtual host resolution)
+
+
 
 
 
@@ -147,8 +185,8 @@ cat /root/root.txt
 
 ---
 
-## 🛠️ Tools Used
-* **Nmap** (Port Scanning & Service Enumeration)
-* **Burp Suite / Python** (Web Exploitation & File Upload Bypass)
-* **Netcat** (Reverse Shell Listener)
-* **dirty_sockv2** (Privilege Escalation Exploit)
+
+## ⚠️ Disclaimer
+> This write-up is documented strictly for educational purposes and authorized security research within the TryHackMe lab environment.
+
+
