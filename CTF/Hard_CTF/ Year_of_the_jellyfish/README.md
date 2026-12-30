@@ -1,7 +1,7 @@
 
 # TryHackMe: Year of the Jellyfish - Walkthrough
 
-![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755.png)
+![Room Banner](./PoC/31effaad1c9a1bccf77986649df555f0.png)
 
 ## 📋 Room Information
 
