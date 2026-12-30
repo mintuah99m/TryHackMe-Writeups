@@ -4,21 +4,13 @@
 ![Room Banner](PoC/5dbea226085ab6182a2ee0f7-1785252041755.png)
 
 ## 📋 Room Information
-- **Platform:** TryHackMe
-- **Room Name:**  Year of the Jellyfish
-- **Difficulty:** Hard
-- **Category / Domain:** Digital Forensics / Cryptography
-- **Author:** MD.SYFUL HAQUE
-- **Tools Used:** `impacket-secretsdump`, `hashcat`, `impacket-dpapi` / `dpapick3`, `cryptsetup` / `VeraCrypt`
 
-
-
-
-## 📋 Room Overview
 * **Platform:** TryHackMe
 * **Room Name:** Year of the Jellyfish
-* **Difficulty:** Hard (Linux)
-* **Key Vulnerabilities:** Monitorr 1.7.6m Unauthenticated RCE (CVE-2020-28871) & Snapd `dirty_sockv2` Privilege Escalation (CVE-2019-7304)
+* **Difficulty:** Hard
+* **Category / Domain:** Web Exploitation / Privilege Escalation (Linux)
+* **Author:** MD.SYFUL HAQUE
+* **Tools Used:** `nmap`, `curl` / `python3`, `nc` (Netcat), `dirty_sockv2`
 
 ---
 
