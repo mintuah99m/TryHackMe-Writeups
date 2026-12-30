@@ -117,9 +117,9 @@ ssh-hostkey:
 ```
 
 ## 📸 Proof of Concept (PoC):
-![Rustscan Scan_Result](PoC/figure1_nmap_scan.png)
-![Rustscan Scan_Result](PoC/figure1_nmap_scan.png)
-![Rustscan Scan_Result](PoC/figure1_nmap_scan.png)
+![Rustscan Scan_Result](./PoC/Screenshot_1.png)
+![Rustscan Scan_Result](./PoC/Screenshot_2.png)
+![Rustscan Scan_Result](./PoC/Screenshot_3.png)
 *Figure 1: Rustscan full port scan showing open services including HTTP/HTTPS, Jellyfin, and SSH.*
 
 
