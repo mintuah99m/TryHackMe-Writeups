@@ -129,7 +129,7 @@ ssh-hostkey:
 ### 1.2 SSL Certificate Inspection & Subdomain Discovery
 
 #### Discovered Hostnames (SANs)
-During the Nmap service enumeration on port `443/tcp` (`ssl/http`), the `ssl-cert` script revealed multiple **Subject Alternative Names (SANs)** associated with the target certificate:
+During the Rustscan service enumeration on port `443/tcp` (`ssl/http`), the `ssl-cert` script revealed multiple **Subject Alternative Names (SANs)** associated with the target certificate:
 
 * **Primary Domain:** `robyns-petshop.thm`
 * **Discovered Subdomains:**
@@ -147,9 +147,10 @@ To resolve the primary domain and newly discovered virtual hosts locally, the `/
 
 #### Proof of Concept (PoC)
 1. Open the `/etc/hosts` file with root privileges:
-   ```bash
-   sudo nano /etc/hosts
-   ```
+```bash
+sudo nano /etc/hosts
+cat /etc/hosts
+```
 
 2. Append the target IP address and discovered hostnames to the file:
    ```text
