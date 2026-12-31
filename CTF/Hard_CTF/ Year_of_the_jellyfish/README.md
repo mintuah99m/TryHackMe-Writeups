@@ -166,6 +166,7 @@ echo "10.49.87.146 robyns-petshop.thm monitorr.robyns-petshop.thm beta.robyns-pe
    curl -Ik https://robyns-petshop.thm
    ```
 
+
 ![Figure 3: Verifying HTTPS response from robyns-petshop.thm via curl](poc/figure-3-curl-verify.png)
 *Figure 3: Successful HTTP response headers confirming local hostname resolution.*
 
