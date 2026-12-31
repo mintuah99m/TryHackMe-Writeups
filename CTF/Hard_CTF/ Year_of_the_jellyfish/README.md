@@ -131,7 +131,7 @@ ssh-hostkey:
 #### Discovered Hostnames (SANs)
 During the Rustscan service enumeration on port `443/tcp` (`ssl/http`), the `ssl-cert` script revealed multiple **Subject Alternative Names (SANs)** associated with the target certificate:
 
-* **Primary Domain:** `robyns-petshop.thm` (https://robyns-petshop.thm/)
+* **Primary Domain:** `robyns-petshop.thm` (`https://robyns-petshop.thm/`)
 * **Discovered Subdomains:**
   * `monitorr.robyns-petshop.thm`
   * `beta.robyns-petshop.thm`
