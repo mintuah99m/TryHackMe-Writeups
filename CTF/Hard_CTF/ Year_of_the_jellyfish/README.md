@@ -65,8 +65,8 @@ The assessment was conducted within an isolated virtualized network environment 
 
 ## 🔍 1. Reconnaissance & Enumeration
 
-### Port Scan
-Start by scanning the target machine for open ports and running services using `Rustscan`:
+### 1.1 Port Scanning & SSL Certificate Inspection
+To quickly identify open ports on the target machine, an initial scan was performed using **RustScan**, which piped the discovered ports directly into **Nmap** for detailed service enumeration and SSL certificate inspection.
 ```bash
  rustscan -a 10.49.114.43 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt 
 ```
@@ -126,18 +126,49 @@ ssh-hostkey:
 
 
 
+### 1.2 SSL Certificate Inspection & Subdomain Discovery
 
-### SSL Certificate & Subdomain Enumeration
-Inspecting the SSL certificate on port `443` reveals several subdomains under the Subject Alternate Names (SAN) field. Add them to `/etc/hosts`:
+#### Discovered Hostnames (SANs)
+During the Nmap service enumeration on port `443/tcp` (`ssl/http`), the `ssl-cert` script revealed multiple **Subject Alternative Names (SANs)** associated with the target certificate:
 
-```bash
-echo "<TARGET-IP> robyns-petshop.thm dev.robyns-petshop.thm beta.robyns-petshop.thm monitorr.robyns-petshop.thm" | sudo tee -a /etc/hosts
-```
+* **Primary Domain:** `robyns-petshop.thm`
+* **Discovered Subdomains:**
+  * `monitorr.robyns-petshop.thm`
+  * `beta.robyns-petshop.thm`
+  * `dev.robyns-petshop.thm`
 
-![Figure 2](PoC/figure2_ssl_subdomains.png)
-*Figure 2: Discovering virtual hosts from the SSL certificate SAN entries and updating `/etc/hosts`.*
+![Figure 1: RustScan and Nmap SSL certificate enumeration revealing Subject Alternative Names](poc/figure-1-rustscan-nmap-san.png)
+*Figure 1: RustScan + Nmap `ssl-cert` script output displaying discovered subdomains in the SAN field.*
 
 ---
+
+### 1.3 Local Host Configuration (`/etc/hosts`)
+To resolve the primary domain and newly discovered virtual hosts locally, the `/etc/hosts` file was modified using the `nano` text editor.
+
+#### Proof of Concept (PoC)
+1. Open the `/etc/hosts` file with root privileges:
+   ```bash
+   sudo nano /etc/hosts
+   ```
+
+2. Append the target IP address and discovered hostnames to the file:
+   ```text
+   <TARGET_IP>    robyns-petshop.thm monitorr.robyns-petshop.thm beta.robyns-petshop.thm dev.robyns-petshop.thm
+   ```
+   *(Saved the changes with `Ctrl + O`, pressed `Enter`, and exited with `Ctrl + X`.)*
+
+![Figure 2: Updating /etc/hosts file with target IP and discovered domains using nano](poc/figure-2-etc-hosts.png)
+*Figure 2: Local DNS mapping added inside `/etc/hosts` via the `nano` editor.*
+
+3. Verify local DNS resolution and HTTPS connectivity (ignoring self-signed certificate warnings with `-k`):
+   ```bash
+   curl -Ik https://robyns-petshop.thm
+   ```
+
+![Figure 3: Verifying HTTPS response from robyns-petshop.thm via curl](poc/figure-3-curl-verify.png)
+*Figure 3: Successful HTTP response headers confirming local hostname resolution.*
+
+
 
 ## 💥 2. Initial Access (Monitorr RCE)
 
