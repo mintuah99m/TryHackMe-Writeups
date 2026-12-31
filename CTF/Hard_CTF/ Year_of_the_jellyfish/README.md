@@ -63,9 +63,9 @@ The assessment was conducted within an isolated virtualized network environment 
 
 
 
-## 🔍 1. Reconnaissance & Enumeration
+# 🔍 1. Reconnaissance & Enumeration
 
-### 1.1 Port Scanning & SSL Certificate Inspection
+## 1.1 Port Scanning & SSL Certificate Inspection
 To quickly identify open ports on the target machine, an initial scan was performed using **RustScan**, which piped the discovered ports directly into **Nmap** for detailed service enumeration and SSL certificate inspection.
 ```bash
  rustscan -a 10.49.114.43 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt 
@@ -126,7 +126,7 @@ ssh-hostkey:
 
 
 
-### 1.2 SSL Certificate Inspection & Subdomain Discovery
+## 1.2 SSL Certificate Inspection & Subdomain Discovery
 
 #### Discovered Hostnames (SANs)
 During the Rustscan service enumeration on port `443/tcp` (`ssl/http`), the `ssl-cert` script revealed multiple **Subject Alternative Names (SANs)** associated with the target certificate:
@@ -137,16 +137,15 @@ During the Rustscan service enumeration on port `443/tcp` (`ssl/http`), the `ssl
   * `beta.robyns-petshop.thm`
   * `dev.robyns-petshop.thm`
 
-#### 📸 Proof of Concept (PoC):
+##📸 Proof of Concept (PoC):
 ![Figure 1: RustScan and Nmap SSL certificate enumeration revealing Subject Alternative Names](./PoC/Screenshot_5.png)
 *Figure 1: RustScan + Nmap `ssl-cert` script output displaying discovered subdomains in the SAN field.*
 
 ---
 
-### 1.3 Local Host Configuration (`/etc/hosts`)
+## 1.3 Local Host Configuration (`/etc/hosts`)
 To resolve the primary domain and newly discovered virtual hosts locally, the `/etc/hosts` file was modified using the `nano` text editor.
 
-## Proof of Concept (PoC)
 1. Open the `/etc/hosts` file with root privileges:
 ```bash
 sudo nano /etc/hosts
