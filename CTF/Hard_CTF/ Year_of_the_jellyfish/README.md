@@ -131,13 +131,14 @@ ssh-hostkey:
 #### Discovered Hostnames (SANs)
 During the Rustscan service enumeration on port `443/tcp` (`ssl/http`), the `ssl-cert` script revealed multiple **Subject Alternative Names (SANs)** associated with the target certificate:
 
-* **Primary Domain:** `robyns-petshop.thm`
+* **Primary Domain:** `robyns-petshop.thm` (https://robyns-petshop.thm/)
 * **Discovered Subdomains:**
   * `monitorr.robyns-petshop.thm`
   * `beta.robyns-petshop.thm`
   * `dev.robyns-petshop.thm`
 
-![Figure 1: RustScan and Nmap SSL certificate enumeration revealing Subject Alternative Names](poc/figure-1-rustscan-nmap-san.png)
+#### 📸 Proof of Concept (PoC):
+![Figure 1: RustScan and Nmap SSL certificate enumeration revealing Subject Alternative Names](./PoC/Screenshot_5.png)
 *Figure 1: RustScan + Nmap `ssl-cert` script output displaying discovered subdomains in the SAN field.*
 
 ---
@@ -145,7 +146,7 @@ During the Rustscan service enumeration on port `443/tcp` (`ssl/http`), the `ssl
 ### 1.3 Local Host Configuration (`/etc/hosts`)
 To resolve the primary domain and newly discovered virtual hosts locally, the `/etc/hosts` file was modified using the `nano` text editor.
 
-#### Proof of Concept (PoC)
+## Proof of Concept (PoC)
 1. Open the `/etc/hosts` file with root privileges:
 ```bash
 sudo nano /etc/hosts
@@ -158,7 +159,8 @@ echo "10.49.87.146 robyns-petshop.thm monitorr.robyns-petshop.thm beta.robyns-pe
 ```
 *(Saved the changes with `Ctrl + O`, pressed `Enter`, and exited with `Ctrl + X`.)*
 
-![Figure 2: Updating /etc/hosts file with target IP and discovered domains using nano](poc/figure-2-etc-hosts.png)
+## 📸 Proof of Concept (PoC):
+![Figure 2: Updating /etc/hosts file with target IP and discovered domains using nano](./PoC/Screenshot_6.png)
 *Figure 2: Local DNS mapping added inside `/etc/hosts` via the `nano` editor.*
 
 3. Verify local DNS resolution and HTTPS connectivity (ignoring self-signed certificate warnings with `-k`):
@@ -166,8 +168,8 @@ echo "10.49.87.146 robyns-petshop.thm monitorr.robyns-petshop.thm beta.robyns-pe
    curl -Ik https://robyns-petshop.thm
    ```
 
-
-![Figure 3: Verifying HTTPS response from robyns-petshop.thm via curl](poc/figure-3-curl-verify.png)
+## 📸 Proof of Concept (PoC):
+![Figure 3: Verifying HTTPS response from robyns-petshop.thm via curl](./PoC/Screenshot_10.png)
 *Figure 3: Successful HTTP response headers confirming local hostname resolution.*
 
 
