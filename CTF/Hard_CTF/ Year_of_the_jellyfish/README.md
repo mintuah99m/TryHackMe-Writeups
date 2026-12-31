@@ -137,7 +137,7 @@ During the Rustscan service enumeration on port `443/tcp` (`ssl/http`), the `ssl
   * `beta.robyns-petshop.thm`
   * `dev.robyns-petshop.thm`
 
-##📸 Proof of Concept (PoC):
+## 📸 Proof of Concept (PoC):
 ![Figure 1: RustScan and Nmap SSL certificate enumeration revealing Subject Alternative Names](./PoC/Screenshot_5.png)
 *Figure 1: RustScan + Nmap `ssl-cert` script output displaying discovered subdomains in the SAN field.*
 
