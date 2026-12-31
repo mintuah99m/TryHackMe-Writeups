@@ -153,10 +153,10 @@ cat /etc/hosts
 ```
 
 2. Append the target IP address and discovered hostnames to the file:
-   ```text
-   <TARGET_IP>    robyns-petshop.thm monitorr.robyns-petshop.thm beta.robyns-petshop.thm dev.robyns-petshop.thm
-   ```
-   *(Saved the changes with `Ctrl + O`, pressed `Enter`, and exited with `Ctrl + X`.)*
+```bash
+echo "10.49.87.146 robyns-petshop.thm monitorr.robyns-petshop.thm beta.robyns-petshop.thm dev.robyns-petshop.thm" | sudo tee -a /etc/hosts
+```
+*(Saved the changes with `Ctrl + O`, pressed `Enter`, and exited with `Ctrl + X`.)*
 
 ![Figure 2: Updating /etc/hosts file with target IP and discovered domains using nano](poc/figure-2-etc-hosts.png)
 *Figure 2: Local DNS mapping added inside `/etc/hosts` via the `nano` editor.*
