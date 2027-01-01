@@ -258,7 +258,7 @@ else:
 ```
 
 ## 📸 Proof of Concept (PoC):
-![Exploit Script Configuration](./PoC/Screenshot_18.png)
+![Exploit Script Configuration](./PoC/Screenshot_22.png)
 *Figure: Inspecting `48980.py` in `nano` with Burp Suite proxy enabled.*
 
 ### 2.6 Exploitation: File Upload Bypass & Reverse Shell
@@ -283,7 +283,7 @@ Analyzing network traffic on `monitorr.robyns-petshop.thm` via Browser Developer
 - **Cookie Value:** `"1"`
 
 ## 📸 Proof of Concept (PoC):
-![Network Cookie Inspection](./PoC/Screenshot_18.png)
+![Network Cookie Inspection](./PoC/Screenshot_23.png)
 *Figure 4: Identifying the `isHuman: "1"` request cookie in Browser Developer Tools*
 
 ---
