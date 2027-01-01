@@ -324,11 +324,11 @@ Navigating to the upload directory (`/assets/data/usrimg/`) confirmed that the m
 
 Trigger the uploaded payload via browser or curl
 ```bash
-Trigger the uploaded payload via browser curl
+#Trigger the uploaded payload via browser curl
 curl -k https://robyns-petshop.thm/assets/data/usrimg/
 ```
 ```bash
-Trigger the uploaded payload via browser
+#Trigger the uploaded payload via browser
 https://robyns-petshop.thm/assets/data/usrimg/
 ```
 ```bash
