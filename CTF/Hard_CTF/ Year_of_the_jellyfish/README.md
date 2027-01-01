@@ -174,19 +174,24 @@ echo "10.49.87.146 robyns-petshop.thm monitorr.robyns-petshop.thm beta.robyns-pe
 
 # 💥 2. Initial Access (Monitorr RCE)
 
-### 2.1 Monitorr 1.7.6m RCE Exploitation
+### 2.1 Web Enumeration: Accessing Monitorr Dashboard
+
+After enumerating the virtual hosts/subdomains, we discovered `https://monitorr.robyns-petshop.thm`. 
+
+1. **Bypassing SSL Certificate Warning:**  
+   Upon navigating to the URL in Firefox, a security warning (`MOZILLA_PKIX_ERROR_SELF_SIGNED_CERT`) appeared due to a self-signed SSL certificate. We bypassed this by clicking **Advanced...** and selecting **Accept the Risk and Continue**.
+
+   ![SSL Certificate Warning Bypass](./PoC/Screenshot_11.png)
+
+2. **Identifying Monitorr Version:**  
+   Once inside, the **Monitorr** service monitoring dashboard loaded, displaying active services (`PetShop` and `Jellyfin`). Looking closely at the footer of the page, we identified the application version as **Monitorr v1.7.6m**, which is known to be vulnerable to unauthenticated Remote Code Execution (RCE).
+
+   ![Monitorr v1.7.6m Dashboard](./PoC/Screenshot_12.png)
+
+
+### 2.2 Monitorr 1.7.6m RCE Exploitation
 
 This write-up documents the exploitation of an Unauthenticated Remote Code Execution (RCE) vulnerability in **Monitorr 1.7.6m** (`monitorr.robyns-petshop.thm`), covering exploit discovery, source code analysis, cookie inspection, gaining initial foothold via reverse shell, and retrieving the first flag.
-
----
-
-### 2.2 Target Overview
-- **Platform:** TryHackMe (Hard CTF)
-- **Room Name:** Year of the Jellyfish
-- **Target IP:** `10.49.82.103`
-- **Target Subdomain:** `https://robyns-petshop.thm`
-- **Vulnerable Service:** Monitorr 1.7.6m
-- **Exploit-DB ID:** `48980` (`php/webapps/48980.py`)
 
 ---
 
