@@ -583,6 +583,7 @@ cat root.txt
 
 ## 📸 Proof of Concept (PoC):
 ![Figure: Executing exploit.py to gain root access and reading root.txt](./PoC/Screenshot_36.png)
+
 *Figure: Escalating privileges to `uid=0(root)` via `exploit.py` and retrieving the root flag from `/root/root.txt`.*
 
 
