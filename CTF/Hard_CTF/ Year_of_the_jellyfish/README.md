@@ -261,7 +261,19 @@ else:
 ![Exploit Script Configuration](./PoC/Screenshot_22.png)
 *Figure: Inspecting `48980.py` in `nano` with Burp Suite proxy enabled.*
 
-### 2.6 Exploitation: File Upload Bypass & Reverse Shell
+### 2.6 Browser Network & Cookie Inspection
+Analyzing network traffic on `monitorr.robyns-petshop.thm` via Browser Developer Tools (**Network -> Cookies**) revealed a custom cookie required by the application (`marquee.php`) to validate requests:
+
+- **Cookie Name:** `isHuman`
+- **Cookie Value:** `"1"`
+
+## 📸 Proof of Concept (PoC):
+![Network Cookie Inspection](./PoC/Screenshot_23.png)
+*Figure 4: Identifying the `isHuman: "1"` request cookie in Browser Developer Tools*
+
+---
+
+### 2.7 Exploitation: File Upload Bypass & Reverse Shell
 
 #### 1. Direct PHP Upload Rejected (Error)
 Initially, attempting to upload a standard PHP web shell (`she_ll.php`) through Burp Suite Repeater failed. The server blocked the request and returned an error stating that the file is not a valid image (`ERROR: she_ll.php is not an Image`).
@@ -276,17 +288,7 @@ Navigating to the upload directory (`/assets/data/usrimg/`) confirmed that the m
 
 ---
 
-### 2.7 Browser Network & Cookie Inspection
-Analyzing network traffic on `monitorr.robyns-petshop.thm` via Browser Developer Tools (**Network -> Cookies**) revealed a custom cookie required by the application (`marquee.php`) to validate requests:
 
-- **Cookie Name:** `isHuman`
-- **Cookie Value:** `"1"`
-
-## 📸 Proof of Concept (PoC):
-![Network Cookie Inspection](./PoC/Screenshot_23.png)
-*Figure 4: Identifying the `isHuman: "1"` request cookie in Browser Developer Tools*
-
----
 
 ### 2.8 Gaining Initial Access (Reverse Shell)
 After configuring the exploit with the required `isHuman=1` cookie/proxy setup and starting a Netcat listener on port `443`, executing the exploit successfully returned a reverse shell as `www-data`:
