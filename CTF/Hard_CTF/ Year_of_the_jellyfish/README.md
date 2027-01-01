@@ -262,15 +262,22 @@ else:
 ![Exploit Script Configuration](assets/images/exploit-script-nano.png)
 *Figure: Inspecting `48980.py` in `nano` with Burp Suite proxy enabled.*
 
+## Exploitation: File Upload Bypass & Reverse Shell
 
-### 2.5. Exploit Code Review
-Inspecting `48980.py` using `nano` revealed how the exploit operates:
-1. Sends a `POST` request to `/assets/php/upload.php` to upload a malicious PHP web shell (`she_ll.php`).
-2. Triggers the payload by sending a `GET` request to `/assets/data/usrimg/she_ll.php`.
-3. Routes traffic through a local Burp Suite proxy (`127.0.0.1:8080`) by default (`proxies=burp`).
+### 1. Direct PHP Upload Rejected (Error)
+Initially, attempting to upload a standard PHP web shell (`she_ll.php`) through Burp Suite Repeater failed. The server blocked the request and returned an error stating that the file is not a valid image (`ERROR: she_ll.php is not an Image`).
 
-![Exploit Code Review](screenshots/step3_code_review.png)
-*Figure 3: Reviewing the source code and proxy configuration inside `48980.py`*
+Figure 3: Server rejecting the direct .php file upload with an error message.
+
+### 2. Bypassing Filter via `.jpg.phtml` Modification
+To bypass the upload filter, the request was modified by changing the filename to a double extension (`she_ll.jpg.phtml`). Sending this modified request successfully bypassed the validation, and the server confirmed the file upload (`File she_ll.jpg.phtml has been uploaded`).
+
+ 4: Successful file upload after modifying the extension to .jpg.phtml.
+
+### 3. Verifying & Triggering the Reverse Shell
+Navigating to the upload directory (`/assets/data/usrimg/`) confirmed that the modified file (`she_ll.jpg.phtml`) was present on the server. Clicking on the uploaded file executed the payload and triggered a reverse shell connection on the listener.
+
+Figure 5: Verifying the uploaded file in /assets/data/usrimg/ and clicking it to gain a shell.
 
 ---
 
