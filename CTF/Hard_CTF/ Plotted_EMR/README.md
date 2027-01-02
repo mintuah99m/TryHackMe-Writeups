@@ -93,7 +93,24 @@ Accessing the secondary HTTP service at `http://10.48.140.119:8890` also renders
 > **Figure 2:** Secondary Apache2 instance running on port 8890 (`http://10.48.140.119:8890`).
 > `![Apache2 Port 8890](images/apache_8890.png)`
 
-### 4. Directory Brute-Forcing (Port 80)
+### 4. Inspecting Port 80 Endpoints (Rabbit Hole Analysis)
+Manual inspection of the `/admin`, `/shadow`, and `/passwd` files discovered earlier on port `80` revealed Base64-encoded strings. Decoding these strings in the terminal confirmed they were intentional decoys (rabbit holes):
+
+```bash
+echo 'dGhpcyBtaWdodCBiZSBhIHVzZXJuYW1l' | base64 -d
+# Output: this might be a username
+
+echo 'aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1kUXc0dzlXZ1hjUQ==' | base64 -d
+# Output: https://youtube.com
+```
+
+* **Conclusion:** The endpoints on port `80` are deliberate distractions (a classic Rickroll), confirming that the actual attack vector lies within the **OpenEMR** instance on port `8890`.
+
+> **Figure 6:** Decoding the Base64 strings from port 80, confirming a decoy/rabbit hole.
+> `![Base64 Rabbit Hole](images/base64_rabbithole.png)`
+
+
+### 5. Directory Brute-Forcing (Port 80)
 To uncover hidden files and directories on the primary web server (`http://10.48.140.119`), a directory enumeration scan was initiated using `gobuster`:
 
 ```bash
@@ -113,7 +130,7 @@ gobuster dir -u http://10.48.140.119 -w /usr/share/wordlists/dirbuster/directory
 > **Figure 3:** `gobuster` directory scan on port 80 discovering `/admin`, `/shadow`, and `/passwd`.
 > `![Gobuster Port 80](images/gobuster_port80.png)`
 
-### 5. Directory Brute-Forcing (Port 8890)
+### 6. Directory Brute-Forcing (Port 8890)
 Next, directory enumeration was performed against the secondary HTTP server on port `8890` (`http://10.48.140.119:8890`) using `gobuster`:
 
 ```bash
@@ -132,7 +149,7 @@ gobuster dir -u http://10.48.140.119:8890 -w /usr/share/wordlists/dirbuster/dire
 > **Figure 4:** `gobuster` directory scan on port 8890 discovering `/portal` and `/80`.
 > `![Gobuster Port 8890](images/gobuster_port8890.png)`
 
-### 6. Subdirectory Enumeration (`8890/portal`)
+### 7. Subdirectory Enumeration (`8890/portal`)
 To further inspect the `8890/portal` directory (`http://10.48.140.119`), a targeted `gobuster` scan was executed:
 
 ```bash
@@ -186,7 +203,7 @@ Progress: 167010 / 882236 (18.93%)^C
 
 
 
-### 4. Application Enumeration (OpenEMR)
+### 8. Application Enumeration (OpenEMR)
 Accessing `http://<TARGET_IP>:8890/portal/` redirects to an **OpenEMR** login page. Further enumeration of the `/portal` directory reveals that the installation script `setup.php` was never removed from the server:
 
 * **URL:** `http://<TARGET_IP>:8890/portal/setup.php`
