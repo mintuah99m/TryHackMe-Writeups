@@ -12,10 +12,46 @@
 * **Author:** MD.SYFUL HAQUE
 * **Tools Used:** `nmap`, `gobuster`, `python3`, `netcat`, `openssl`
 
-## 📌 Room Overview
-**Plotted-EMR** is a challenging Linux-based machine on TryHackMe. This room focuses on gaining initial access by exploiting misconfigurations and RCE (Remote Code Execution) vulnerabilities within the **OpenEMR** web application. It further demonstrates techniques for privilege escalation to `root` using `cronjob` wildcard injection and Linux Capabilities.
+
+## 📝 Executive Summary
+
+**Plotted-EMR** is a hard-difficulty Linux machine on TryHackMe that simulates a compromised healthcare management environment running a misconfigured **OpenEMR** web application. The assessment begins with port and directory enumeration, revealing an exposed `setup.php` installation script on an alternative HTTP port (`8890`). By completing the installation and leveraging a known Authenticated Remote Code Execution (RCE) vulnerability in OpenEMR, initial low-privilege access is gained as `www-data`. 
+
+Privilege escalation follows a two-stage path. First, lateral movement to the `plot_admin` user is achieved by exploiting a wildcard injection vulnerability in a scheduled `rsync` cron job. Finally, full `root` compromise is accomplished by abusing the `cap_fowner` Linux capability assigned to the `/usr/bin/perl` binary to take ownership of `/etc/passwd` and inject a privileged administrative user.
+
+
+## 🎯 Scenario & Overview
+
+### Scenario
+You have been tasked with conducting a comprehensive penetration test on a target server hosting **Plotted-EMR**, an electronic medical records (EMR) management system. Your primary objective is to identify security misconfigurations, gain initial foothold on the server, escalate privileges through the internal environment, and retrieve both the `user.txt` and `root.txt` flags to demonstrate full system compromise.
+
+### Overview
+The target machine runs a Linux environment hosting multiple web services alongside a database backend. During reconnaissance, an exposed installation script for **OpenEMR** is discovered on a non-standard port, allowing unauthorized configuration and subsequent exploitation via an Authenticated Remote Code Execution (RCE) vulnerability. Post-exploitation enumeration uncovers insecurely configured scheduled tasks (`cronjobs`) and overly permissive Linux file capabilities, which are chained together to elevate privileges from a restricted web service account (`www-data`) to `plot_admin`, and ultimately to `root`.
+
+### Attack Path Summary
+1. **Reconnaissance & Enumeration:** Port scanning (`nmap`) and web directory brute-forcing (`gobuster`) to discover the OpenEMR portal on port `8890`.
+2. **Initial Access:** Completing the exposed `setup.php` configuration and exploiting OpenEMR RCE to obtain a reverse shell as `www-data`.
+3. **Privilege Escalation (User):** Exploiting an `rsync` wildcard injection vulnerability in a scheduled cron job to pivot to `plot_admin`.
+4. **Privilege Escalation (Root):** Abusing the `cap_fowner` capability on `/usr/bin/perl` to modify `/etc/passwd` and achieve `root` access.
 
 ---
+
+## 🛠️ Tools Used & Lab Environment
+
+### Lab Environment
+* **Attacking Machine:** Kali Linux (VirtualBox / VMware)
+* **Network Connection:** TryHackMe OpenVPN (`tun0` interface)
+* **Target Machine:** Plotted-EMR (Ubuntu Linux)
+* **Target Services:** Apache HTTP (`80`, `8890`), OpenSSH (`22`), vsftpd (`21`), MariaDB/MySQL (`5900`)
+
+### Tools Used
+* **`nmap`:** Network discovery, port scanning, and service version enumeration.
+* **`gobuster`:** Web directory and file brute-forcing to locate hidden endpoints (`/portal`).
+* **`curl` / Web Browser:** Interacting with the OpenEMR web interface and completing `setup.php`.
+* **`python3`:** Executing the OpenEMR Authenticated Remote Code Execution (RCE) exploit script.
+* **`netcat` (`nc`):** Catching reverse shells across multiple privilege escalation stages.
+* **`openssl`:** Generating a salted password hash to inject a new `root` user into `/etc/passwd`.
+
 
 ## 🔍 1. Enumeration
 
