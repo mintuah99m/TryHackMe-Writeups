@@ -598,7 +598,7 @@ cat root.txt
 
 
 
-## ⚠️ Disclaimer
+# ⚠️ Disclaimer
 > This write-up is documented strictly for educational purposes and authorized security research within the TryHackMe lab environment.
 
 
