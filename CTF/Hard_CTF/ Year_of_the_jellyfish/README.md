@@ -181,7 +181,9 @@ After enumerating the virtual hosts/subdomains, we discovered `https://monitorr.
 1. **Bypassing SSL Certificate Warning:**  
    Upon navigating to the URL in Firefox, a security warning (`MOZILLA_PKIX_ERROR_SELF_SIGNED_CERT`) appeared due to a self-signed SSL certificate. We bypassed this by clicking **Advanced...** and selecting **Accept the Risk and Continue**.
 
-   ![SSL Certificate Warning Bypass](./PoC/Screenshot_11.png)
+  ![Bypassing Self-Signed SSL Certificate Warning](./PoC/Screenshot_11.png)
+*Figure X: Bypassing the self-signed SSL certificate warning (`MOZILLA_PKIX_ERROR_SELF_SIGNED_CERT`) to access the `monitorr.robyns-petshop.thm` subdomain.*
+
 
 2. **Identifying Monitorr Version:**  
    Once inside, the **Monitorr** service monitoring dashboard loaded, displaying active services (`PetShop` and `Jellyfin`). Looking closely at the footer of the page, we identified the application version as **Monitorr v1.7.6m**, which is known to be vulnerable to unauthenticated Remote Code Execution (RCE).
