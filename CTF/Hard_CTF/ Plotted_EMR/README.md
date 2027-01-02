@@ -88,7 +88,11 @@ Navigating to `http://10.48.140.119` on port `80` displays the standard **Apache
 
 
 ### 3. Web Enumeration (Port 8890)
-Navigating to `http://<TARGET_IP>:8890` reveals a standard web interface. To uncover hidden directories and files, directory brute-forcing was performed using `gobuster`:
+Accessing the secondary HTTP service at `http://10.48.140.119:8890` also renders the **Apache2 Ubuntu Default Page** on the root directory, indicating that any hosted web application resides within a hidden subdirectory.
+
+> **Figure 2:** Secondary Apache2 instance running on port 8890 (`http://10.48.140.119:8890`).
+> `![Apache2 Port 8890](images/apache_8890.png)`
+
 
 ```bash
 gobuster dir -u http://<TARGET_IP>:8890/ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt -t 50
