@@ -93,21 +93,98 @@ Accessing the secondary HTTP service at `http://10.48.140.119:8890` also renders
 > **Figure 2:** Secondary Apache2 instance running on port 8890 (`http://10.48.140.119:8890`).
 > `![Apache2 Port 8890](images/apache_8890.png)`
 
+### 4. Directory Brute-Forcing (Port 80)
+To uncover hidden files and directories on the primary web server (`http://10.48.140.119`), a directory enumeration scan was initiated using `gobuster`:
 
 ```bash
-gobuster dir -u http://<TARGET_IP>:8890/ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt -t 50
+gobuster dir -u http://10.48.140.119 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt -t 50
 ```
 
-#### Gobuster Results
+#### Discovered Endpoints
 ```text
-/portal               (Status: 301) [Size: 318] [--> http://<TARGET_IP>:8890/portal/]
-/server-status        (Status: 403) [Size: 280]
+/index.html           (Status: 200) [Size: 10918]
+/admin                (Status: 200) [Size: 33]
+/shadow               (Status: 200) [Size: 61]
+/passwd               (Status: 200) [Size: 61]
 ```
 
-> **Figure 2:** `gobuster` directory discovery revealing the `/portal` endpoint.
-> `![Gobuster Scan](images/gobuster_scan.png)`
+* **Finding:** The scan identified three intriguing endpoints (`/admin`, `/shadow`, and `/passwd`) returning HTTP `200 OK` responses with small file sizes (`33` and `61` bytes), warranting manual inspection (potential rabbit holes or encoded hints).
 
----
+> **Figure 3:** `gobuster` directory scan on port 80 discovering `/admin`, `/shadow`, and `/passwd`.
+> `![Gobuster Port 80](images/gobuster_port80.png)`
+
+### 5. Directory Brute-Forcing (Port 8890)
+Next, directory enumeration was performed against the secondary HTTP server on port `8890` (`http://10.48.140.119:8890`) using `gobuster`:
+
+```bash
+gobuster dir -u http://10.48.140.119:8890 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt -t 50
+```
+
+#### Discovered Endpoints
+```text
+/index.html           (Status: 200) [Size: 10918]
+/portal               (Status: 301) [Size: 322] [--> http://10.48.140.119]
+/80                   (Status: 301) [Size: 318] [--> http://10.48.140.119]
+```
+
+* **Finding:** The scan uncovered two redirected directories (`301 Moved Permanently`): `/portal` and `/80`. Navigating to `/portal/` leads directly to the **OpenEMR** web application.
+
+> **Figure 4:** `gobuster` directory scan on port 8890 discovering `/portal` and `/80`.
+> `![Gobuster Port 8890](images/gobuster_port8890.png)`
+
+### 6. Subdirectory Enumeration (`8890/portal`)
+To further inspect the `8890/portal` directory (`http://10.48.140.119`), a targeted `gobuster` scan was executed:
+
+```bash
+gobuster dir -u http://10.48.140.119:8890/portal -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt -t 50
+```
+
+#### Key Discovered Files & Directories
+```bash
+===============================================================
+Starting gobuster in directory enumeration mode
+===============================================================
+images               (Status: 301) [Size: 329] [--> http://10.48.140.119:8890/portal/images/]
+index.php            (Status: 302) [Size: 0] [--> interface/login/login.php?site=default]
+templates            (Status: 301) [Size: 332] [--> http://10.48.140.119:8890/portal/templates/]
+services             (Status: 301) [Size: 331] [--> http://10.48.140.119:8890/portal/services/]
+modules              (Status: 301) [Size: 330] [--> http://10.48.140.119:8890/portal/modules/]
+common               (Status: 301) [Size: 329] [--> http://10.48.140.119:8890/portal/common/]
+library              (Status: 301) [Size: 330] [--> http://10.48.140.119:8890/portal/library/]
+public               (Status: 301) [Size: 329] [--> http://10.48.140.119:8890/portal/public/]
+version.php          (Status: 200) [Size: 0]
+admin.php            (Status: 200) [Size: 937]
+portal               (Status: 403) [Size: 280]
+tests                (Status: 301) [Size: 328] [--> http://10.48.140.119:8890/portal/tests/]
+sites                (Status: 301) [Size: 328] [--> http://10.48.140.119:8890/portal/sites/]
+custom               (Status: 301) [Size: 329] [--> http://10.48.140.119:8890/portal/custom/]
+contrib              (Status: 301) [Size: 330] [--> http://10.48.140.119:8890/portal/contrib/]
+interface            (Status: 301) [Size: 332] [--> http://10.48.140.119:8890/portal/interface/]
+vendor               (Status: 301) [Size: 329] [--> http://10.48.140.119:8890/portal/vendor/]
+config               (Status: 301) [Size: 329] [--> http://10.48.140.119:8890/portal/config/]
+setup.php            (Status: 200) [Size: 1214]
+Documentation        (Status: 301) [Size: 336] [--> http://10.48.140.119:8890/portal/Documentation/]
+sql                  (Status: 301) [Size: 326] [--> http://10.48.140.119:8890/portal/sql/]
+controller.php       (Status: 403) [Size: 280]
+LICENSE              (Status: 200) [Size: 35147]
+ci                   (Status: 301) [Size: 325] [--> http://10.48.140.119:8890/portal/ci/]
+cloud                (Status: 301) [Size: 328] [--> http://10.48.140.119:8890/portal/cloud/]
+ccr                  (Status: 301) [Size: 326] [--> http://10.48.140.119:8890/portal/ccr/]
+patients             (Status: 301) [Size: 331] [--> http://10.48.140.119:8890/portal/patients/]
+Progress: 117226 / 882236 (13.29%)[ERROR] error on word 7f.txt: timeout occurred during the request
+repositories         (Status: 301) [Size: 335] [--> http://10.48.140.119:8890/portal/repositories/]
+myportal             (Status: 301) [Size: 331] [--> http://10.48.140.119:8890/portal/myportal/]
+Progress: 167010 / 882236 (18.93%)^C
+                                                                                                     
+```
+
+* **Critical Finding:** The scan revealed an exposed installation script at `/portal/setup.php` (`Status: 200`, `Size: 1214`) alongside `/admin.php` and `/Documentation`. Leaving `setup.php` accessible allows an attacker to initialize or reconfigure the **OpenEMR** instance.
+
+> **Figure 5:** `gobuster` scan on `/portal` revealing the exposed `setup.php` and `admin.php` endpoints.
+> `![Gobuster Portal Part 1](images/gobuster_portal_1.png)`
+> `![Gobuster Portal Part 2](images/gobuster_portal_2.png)`
+
+
 
 ### 4. Application Enumeration (OpenEMR)
 Accessing `http://<TARGET_IP>:8890/portal/` redirects to an **OpenEMR** login page. Further enumeration of the `/portal` directory reveals that the installation script `setup.php` was never removed from the server:
