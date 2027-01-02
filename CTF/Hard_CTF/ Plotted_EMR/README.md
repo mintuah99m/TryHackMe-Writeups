@@ -55,11 +55,11 @@ The target machine runs a Linux environment hosting multiple web services alongs
 
 ## 🔍 1. Reconnaissance & Enumeration
 
-### 1. Port Scanning (Nmap)
-To identify open ports and running services on the target machine, a full TCP port scan with default scripts and service version detection was executed using `nmap`:
+### 1. Port Scanning (Rustscan)
+To identify open ports and running services on the target machine, a full TCP port scan with default scripts and service version detection was executed using `Rustscan`:
 
 ```bash
-nmap -sC -sV -p- -Pn -T4 <TARGET_IP> -oN nmap_scan.txt
+rustscan -a 10.48.140.119 --ulimit 5000 -- -A -sS -sV -sC -oN scan_results.txt
 ```
 
 #### Scan Results
@@ -80,11 +80,14 @@ PORT     STATE SERVICE VERSION
 * **Port 8890 (HTTP):** Secondary Apache web server hosting the target application.
 
 
-![Nmap Scan Result](images/nmap_scan.png)
-**Figure 1:** `nmap` full port scan output showing open services.
----
+### 2. Web Enumeration (Port 80)
+Navigating to `http://10.48.140.119` on port `80` displays the standard **Apache2 Ubuntu Default Page**, confirming that the web server is active with no custom application hosted on the root path.
 
-### 2. Web Enumeration (Port 8890)
+> **Figure 1:** Default Apache2 Ubuntu landing page hosted on port 80 (`http://10.48.140.119`).
+> `![Apache2 Default Page](images/apache_default.png)`
+
+
+### 3. Web Enumeration (Port 8890)
 Navigating to `http://<TARGET_IP>:8890` reveals a standard web interface. To uncover hidden directories and files, directory brute-forcing was performed using `gobuster`:
 
 ```bash
@@ -102,7 +105,7 @@ gobuster dir -u http://<TARGET_IP>:8890/ -w /usr/share/wordlists/dirbuster/direc
 
 ---
 
-### 3. Application Enumeration (OpenEMR)
+### 4. Application Enumeration (OpenEMR)
 Accessing `http://<TARGET_IP>:8890/portal/` redirects to an **OpenEMR** login page. Further enumeration of the `/portal` directory reveals that the installation script `setup.php` was never removed from the server:
 
 * **URL:** `http://<TARGET_IP>:8890/portal/setup.php`
