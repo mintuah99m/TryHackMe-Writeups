@@ -303,7 +303,9 @@ A shell script should be uploaded. Now we try to execute it
 > **Note:** The `InsecureRequestWarning` appears because the target uses a self-signed SSL/TLS certificate. The script successfully uploads the payload and attempts execution to establish a reverse shell on port `443`.
 
 ## 📸 Proof of Concept (PoC):
-![Monitorr RCE Exploit Execution](./PoC/Screenshot_21.png)
+![Monitorr 1.7.6m RCE Exploit Execution](./PoC/Screenshot_21.png)
+*Figure X: Executing the Monitorr 1.7.6m unauthenticated Remote Code Execution (RCE) exploit (`48980.py` / CVE-2020-28871) against `https://robyns-petshop.thm` to upload and trigger a reverse shell payload to `192.168.132.225` on port `443`.*
+
 
 
 ### 2.8 Exploitation: File Upload Bypass & Reverse Shell
