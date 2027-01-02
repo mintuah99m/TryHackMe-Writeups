@@ -188,7 +188,9 @@ After enumerating the virtual hosts/subdomains, we discovered `https://monitorr.
 2. **Identifying Monitorr Version:**  
    Once inside, the **Monitorr** service monitoring dashboard loaded, displaying active services (`PetShop` and `Jellyfin`). Looking closely at the footer of the page, we identified the application version as **Monitorr v1.7.6m**, which is known to be vulnerable to unauthenticated Remote Code Execution (RCE).
 
-   ![Monitorr v1.7.6m Dashboard](./PoC/Screenshot_12.png)
+![Monitorr Dashboard Version Disclosure](./PoC/Screenshot_12.png)
+*Figure X: Accessing the Monitorr dashboard on `monitorr.robyns-petshop.thm` and identifying the vulnerable version (`Monitorr 1.7.6m`) in the footer.*
+
 
 
 ### 2.2 Monitorr 1.7.6m RCE Exploitation
