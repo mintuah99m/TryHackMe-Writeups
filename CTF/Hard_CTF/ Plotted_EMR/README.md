@@ -53,36 +53,64 @@ The target machine runs a Linux environment hosting multiple web services alongs
 * **`openssl`:** Generating a salted password hash to inject a new `root` user into `/etc/passwd`.
 
 
-## 🔍 1. Enumeration
+## 🔍 1. Reconnaissance & Enumeration
 
-### Nmap Scan
-First, a full `nmap` scan is performed to identify open ports and services on the target machine:
+### 1. Port Scanning (Nmap)
+To identify open ports and running services on the target machine, a full TCP port scan with default scripts and service version detection was executed using `nmap`:
 
 ```bash
 nmap -sC -sV -p- -Pn -T4 <TARGET_IP> -oN nmap_scan.txt
 ```
 
-**Results (Open Ports):**
-* **21/tcp:** FTP (`vsftpd 3.0.3` - Anonymous login allowed)
-* **22/tcp:** SSH (`OpenSSH 8.2p1`)
-* **80/tcp:** HTTP (`Apache httpd 2.4.41`)
-* **5900/tcp:** MySQL (`MariaDB`)
-* **8890/tcp:** HTTP (`Apache httpd 2.4.41` - Alternative Web Server)
+#### Scan Results
+```text
+PORT     STATE SERVICE VERSION
+21/tcp   open  ftp     vsftpd 3.0.3
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+22/tcp   open  ssh     OpenSSH 8.2p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0)
+80/tcp   open  http    Apache httpd 2.4.41 ((Ubuntu))
+5900/tcp open  mysql   MariaDB (unauthorized)
+8890/tcp open  http    Apache httpd 2.4.41 ((Ubuntu))
+```
 
-![Nmap Result](images/nmap_result.png)
+* **Port 21 (FTP):** Allows anonymous login, though it contains no sensitive files or useful credentials.
+* **Port 22 (SSH):** Standard OpenSSH service running on Ubuntu.
+* **Port 80 (HTTP):** Default Apache web server hosting a static/placeholder page.
+* **Port 5900 (MySQL):** MariaDB database service exposed externally.
+* **Port 8890 (HTTP):** Secondary Apache web server hosting the target application.
 
-### Directory Enumeration (Gobuster)
-Since there is a web service running on port `8890`, `gobuster` is used to search for hidden directories:
+
+![Nmap Scan Result](images/nmap_scan.png)
+**Figure 1:** `nmap` full port scan output showing open services.
+---
+
+### 2. Web Enumeration (Port 8890)
+Navigating to `http://<TARGET_IP>:8890` reveals a standard web interface. To uncover hidden directories and files, directory brute-forcing was performed using `gobuster`:
 
 ```bash
 gobuster dir -u http://<TARGET_IP>:8890/ -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt -t 50
 ```
 
-The scan reveals a `/portal` directory, which contains the **OpenEMR** login page and an exposed `setup.php` file.
+#### Gobuster Results
+```text
+/portal               (Status: 301) [Size: 318] [--> http://<TARGET_IP>:8890/portal/]
+/server-status        (Status: 403) [Size: 280]
+```
 
-![OpenEMR Portal](images/openemr_portal.png)
+> **Figure 2:** `gobuster` directory discovery revealing the `/portal` endpoint.
+> `![Gobuster Scan](images/gobuster_scan.png)`
 
 ---
+
+### 3. Application Enumeration (OpenEMR)
+Accessing `http://<TARGET_IP>:8890/portal/` redirects to an **OpenEMR** login page. Further enumeration of the `/portal` directory reveals that the installation script `setup.php` was never removed from the server:
+
+* **URL:** `http://<TARGET_IP>:8890/portal/setup.php`
+* **Finding:** The setup wizard is publicly accessible, allowing an unauthenticated attacker to initialize a fresh OpenEMR database configuration and create an administrative account.
+
+> **Figure 3:** Exposed OpenEMR `setup.php` installation interface on port 8890.
+> `![OpenEMR Setup Page](images/openemr_setup.png)`
+
 
 ## 💥 2. Exploitation (Initial Access)
 
