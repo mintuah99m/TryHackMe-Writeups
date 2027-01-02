@@ -4,25 +4,13 @@
 ![Plotted-EMR Banner](./PoC/)
 
 ## 📋 Room Information
-- **Platform:** TryHackMe
-- **Room Name:** Plotted-EMR
-- **Difficulty:** Hard
-- **Category / Domain:** Active Directory / Windows Penetration Testing
-- **Author:** MD.SYFUL HAQUE
-- **Tools Used:** `nmap`, `smbclient`, `impacket-GetUserSPNs`, `hashcat`, `xfreerdp`, `PowerUp.ps1`, `msfvenom`
-
-
-
-
-
-
 
 * **Platform:** TryHackMe
-* **Room Name:** [Plotted-EMR](https://tryhackme.com/room/plottedemr)
+* **Room Name:** Plotted-EMR
 * **Difficulty:** Hard
-* **Author:** [Enter Your Name]
-
----
+* **Category / Domain:** Web Exploitation / Linux Privilege Escalation
+* **Author:** MD.SYFUL HAQUE
+* **Tools Used:** `nmap`, `gobuster`, `python3`, `netcat`, `openssl`
 
 ## 📌 Room Overview
 **Plotted-EMR** is a challenging Linux-based machine on TryHackMe. This room focuses on gaining initial access by exploiting misconfigurations and RCE (Remote Code Execution) vulnerabilities within the **OpenEMR** web application. It further demonstrates techniques for privilege escalation to `root` using `cronjob` wildcard injection and Linux Capabilities.
