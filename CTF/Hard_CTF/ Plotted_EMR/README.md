@@ -1,7 +1,7 @@
 
 # TryHackMe: Plotted-EMR Walkthrough 🛡️
 
-![Plotted-EMR Banner](./PoC/)
+![Plotted-EMR Banner](./PoC/13d69de587c24fa3895fbab834b0efd1.png)
 
 ## 📋 Room Information
 
